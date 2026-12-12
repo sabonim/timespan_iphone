@@ -115,7 +115,7 @@ class TrackerViewModelTest {
     }
 
     @Test
-    fun `freedom row gone - its button disappears and the person is told, once`() = test {
+    fun `freedom row gone - its button disappears and the person is told - once`() = test {
         // Приложение открыто — сообщение снизу экрана, а не уведомлением.
         // (На iPhone до блока 5 сообщение всегда идёт снизу экрана — AppForeground не нужен.)
         backgroundScope.launch { vm.state.collect {} }
@@ -179,7 +179,7 @@ class TrackerViewModelTest {
     }
 
     @Test
-    fun `switching mid-focus asks about the pomodoro, interrupt ends it`() = test {
+    fun `switching mid-focus asks about the pomodoro - interrupt ends it`() = test {
         backgroundScope.launch { vm.state.collect {} }
         env.pomodoro.start()
 
@@ -237,7 +237,7 @@ class TrackerViewModelTest {
     }
 
     @Test
-    fun `going to sleep during a break asks about the pomodoro, in sleep words`() = test {
+    fun `going to sleep during a break asks about the pomodoro - in sleep words`() = test {
         backgroundScope.launch { vm.state.collect {} }
         env.pomodoro.start()
         env.clock.advance(25.minutes)
@@ -252,7 +252,7 @@ class TrackerViewModelTest {
     }
 
     @Test
-    fun `the third day in a row of an activity with a streak - praised once, other activities are not`() = test {
+    fun `the third day in a row of an activity with a streak - praised once - other activities are not`() = test {
         backgroundScope.launch { vm.state.collect {} }
         val run = env.activities.createAll(listOf(env.draft("🏃").copy(tracksStreak = true))).single()
         awaitReal { vm.state.first { list -> list.activities.any { it.id == run } } }
@@ -280,7 +280,7 @@ class TrackerViewModelTest {
     }
 
     @Test
-    fun `back from a mis-tap - the session goes on, its windows are not shown a second time`() = test {
+    fun `back from a mis-tap - the session goes on - its windows are not shown a second time`() = test {
         backgroundScope.launch { vm.state.collect {} }
         val run = env.activities.createAll(listOf(env.draft("🏃").copy(tracksStreak = true, needsSupport = true))).single()
         awaitReal { vm.state.first { list -> list.activities.any { it.id == run } } }

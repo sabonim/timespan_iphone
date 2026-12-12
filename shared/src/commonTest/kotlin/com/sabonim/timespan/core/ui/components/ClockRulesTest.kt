@@ -73,7 +73,7 @@ class ClockRulesTest {
     }
 
     @Test
-    fun `exactly k sixtieths left lights exactly k dots, one millisecond more lights k + 1`() {
+    fun `exactly k sixtieths left lights exactly k dots - one millisecond more lights k + 1`() {
         // В дробях 31/60 давало 31,000…04 и лишнюю точку — при любой длине
         listOf(1L, 25L, 50L, 90L, 120L).forEach { minutes ->
             val length = minutes.minutes
@@ -86,7 +86,7 @@ class ClockRulesTest {
     }
 
     @Test
-    fun `timer dots show hours and minutes, drums and cards get all three groups`() {
+    fun `timer dots show hours and minutes - drums and cards get all three groups`() {
         val elapsed = 123.hours + 4.minutes + 5.seconds
         assertEquals("123:04", ClockText.timerDots(elapsed, AppLocale.ENGLISH))
         assertEquals(listOf("123", "04", "05"), ClockText.timerGroups(elapsed, AppLocale.ENGLISH))
@@ -94,7 +94,7 @@ class ClockRulesTest {
     }
 
     @Test
-    fun `pomodoro dots always show minutes and seconds, even over an hour`() {
+    fun `pomodoro dots always show minutes and seconds - even over an hour`() {
         assertEquals("60:00", ClockText.pomodoroDots(1.hours, AppLocale.ENGLISH))
         assertEquals("59:59", ClockText.pomodoroDots(3599.seconds, AppLocale.ENGLISH))
         // Секунды вверх, как в отсчёте: 1:59:59,4 — это ещё «120:00»
@@ -152,7 +152,7 @@ class ClockRulesTest {
     }
 
     @Test
-    fun `tens of minutes and seconds go to 5, hours to 9`() {
+    fun `tens of minutes and seconds go to 5 - hours to 9`() {
         // «00:05:27»: часы, минуты, секунды
         assertEquals(10, DrumRoll.base(groupIndex = 0, groupCount = 3, digitIndex = 0, groupLength = 2))
         assertEquals(6, DrumRoll.base(groupIndex = 1, groupCount = 3, digitIndex = 0, groupLength = 2))

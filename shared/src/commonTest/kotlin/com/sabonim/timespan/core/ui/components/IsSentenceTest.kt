@@ -8,13 +8,13 @@ import kotlin.test.Test
 class IsSentenceTest {
 
     @Test
-    fun `short labels are plates, longer than three words are phrases`() {
+    fun `short labels are plates - longer than three words are phrases`() {
         assertFalse(isSentence("Per active day"))
         assertTrue(isSentence("Slept well (7h or more) — 12 nights of 14"))
     }
 
     @Test
-    fun `vietnamese counts syllables, a word is usually two of them`() {
+    fun `vietnamese counts syllables - a word is usually two of them`() {
         // Во вьетнамском пробел — между слогами: «Mỗi ngày có làm» — короткая подпись, как «PER ACTIVE DAY»
         assertFalse(isSentence("Mỗi ngày có làm"))
         assertFalse(isSentence("từ 25 tháng 10"))
