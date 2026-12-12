@@ -2,10 +2,14 @@ import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeSimulatorTes
 
 // Цели и фреймворк — по github.com/Kotlin/KMP-App-Template (прочитан 12.12.2026).
 // jvm() нужен только для тестов расчётов на Windows.
+// Room в KMP: KSP на каждую цель, свой драйвер SQLite — developer.android.com/kotlin/multiplatform/room
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.room)
 }
 
 kotlin {
@@ -21,6 +25,11 @@ kotlin {
 
     jvm()
 
+    compilerOptions {
+        // expect/actual-классы (конструктор БД Room) — kotlinlang.org/docs/multiplatform/multiplatform-expect-actual.html
+        freeCompilerArgs.add("-Xexpect-actual-classes")
+    }
+
     sourceSets {
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -29,11 +38,30 @@ kotlin {
             implementation(libs.compose.material3)
             implementation(libs.compose.components.resources)
             implementation(libs.kotlinx.datetime)
+            implementation(libs.kotlinx.coroutines.core)
+            implementation(libs.kotlinx.serialization.json)
+            implementation(libs.room.runtime)
+            implementation(libs.sqlite.bundled)
+            implementation(libs.datastore.preferences.core)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+        }
+        jvmMain.dependencies {
+            implementation(libs.icu4j)
         }
     }
+}
+
+dependencies {
+    add("kspJvm", libs.room.compiler)
+    add("kspIosArm64", libs.room.compiler)
+    add("kspIosSimulatorArm64", libs.room.compiler)
+}
+
+room {
+    schemaDirectory("$projectDir/schemas")
 }
 
 // Ресурсы: kotlinlang.org/docs/multiplatform/compose-multiplatform-resources-usage.html
