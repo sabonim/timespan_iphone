@@ -1,0 +1,101 @@
+# Сборка Timespan для iPhone: тесты → файл .ipa для Sideloadly → снимок из симулятора.
+# Источники (прочитаны 12.12.2026):
+# - сервер macos-26 (arm64; Xcode 26.0.1–26.6; JDK 17/21; xcodegen не стоит) —
+#   github.com/actions/runner-images, images/macos/macos-26-arm64-Readme.md
+# - Kotlin 2.4.2x проверен с Xcode 26.4 — kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html
+# - upload-artifact v7, archive: false и artifact-url — github.com/actions/upload-artifact
+# - сборка iOS в шаблоне — github.com/Kotlin/KMP-App-Template, .github/workflows/build-ios.yml
+name: iOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Кэш Kotlin/Native
+        uses: actions/cache@v6
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
+
+      - name: Выбрать Xcode 26.4.1
+        run: sudo xcode-select -s /Applications/Xcode_26.4.1.app/Contents/Developer
+
+      - name: Установить XcodeGen
+        run: brew install xcodegen
+
+      - name: Тесты
+        run: ./gradlew :shared:jvmTest :shared:iosSimulatorArm64Test --console=plain
+
+      - name: Создать проект Xcode
+        run: xcodegen generate --spec iosApp/project.yml
+
+      - name: Собрать для iPhone (без подписи)
+        run: |
+          set -o pipefail
+          xcodebuild -project iosApp/Timespan.xcodeproj -scheme Timespan -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/ios \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | xcbeautify
+          mkdir -p Payload
+          cp -R build/ios/Build/Products/Release-iphoneos/Timespan.app Payload/
+          ls Payload/Timespan.app/PlugIns
+          zip -qry Timespan.ipa Payload
+
+      - name: Выгрузить .ipa
+        id: ipa
+        uses: actions/upload-artifact@v7
+        with:
+          path: Timespan.ipa
+          archive: false
+          retention-days: 30
+
+      - name: Снимок экрана в симуляторе
+        id: shot
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          RUNTIME=$(xcrun simctl list runtimes | grep -m1 'iOS 26.4' | awk '{print $NF}')
+          echo "runtime: $RUNTIME"
+          UDID=$(xcrun simctl create probe "iPhone 17" "$RUNTIME")
+          xcodebuild -project iosApp/Timespan.xcodeproj -scheme Timespan -configuration Debug \
+            -sdk iphonesimulator -destination "id=$UDID" -derivedDataPath build/sim \
+            CODE_SIGNING_ALLOWED=NO build | xcbeautify
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100
+          xcrun simctl install "$UDID" build/sim/Build/Products/Debug-iphonesimulator/Timespan.app
+          xcrun simctl launch "$UDID" com.sabonim.timespan
+          sleep 10
+          xcrun simctl io "$UDID" screenshot screenshot.png
+
+      - name: Выгрузить снимок
+        id: png
+        if: steps.shot.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          path: screenshot.png
+          archive: false
+          retention-days: 30
+
+      - name: Ссылки
+        run: |
+          echo "### Файл для Sideloadly: ${{ steps.ipa.outputs.artifact-url }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Снимок экрана: ${{ steps.png.outputs.artifact-url }}" >> "$GITHUB_STEP_SUMMARY"
