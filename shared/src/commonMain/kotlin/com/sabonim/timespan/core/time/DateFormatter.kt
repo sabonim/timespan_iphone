@@ -136,7 +136,10 @@ object DateFormatter {
      */
     private fun format(date: LocalDate, skeleton: String, locale: AppLocale): String {
         val pattern = PlatformDates.bestPattern(skeleton, locale).replace(YEAR_MARK, "")
-        return PlatformDates.format(date, pattern, locale, buddhistYear = locale.language == THAI)
+        val text = PlatformDates.format(date, pattern, locale, buddhistYear = locale.language == THAI)
+        // По-русски даты строчными, как в Android-версии: «пн, 23 ноя». В словаре iOS сокращения дней —
+        // с заглавной («Пн»); заглавная там, где нужна («Сентябрь 2026»), ставится отдельно
+        return if (locale.language == RUSSIAN) text.lowercase() else text
     }
 
     /**
