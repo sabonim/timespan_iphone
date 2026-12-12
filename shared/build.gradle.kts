@@ -1,3 +1,4 @@
+import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeSimulatorTest
 
 // Цели и фреймворк — по github.com/Kotlin/KMP-App-Template (прочитан 12.12.2026).
@@ -73,4 +74,13 @@ compose.resources {
 // github.com/actions/runner-images, macos-26-arm64-Readme.md)
 tasks.withType<KotlinNativeSimulatorTest>().configureEach {
     device.set("iPhone 17")
+}
+
+// Упавший тест — с ожидаемым и полученным значением прямо в логе сборки
+// (docs.gradle.org/current/dsl/org.gradle.api.tasks.testing.logging.TestLoggingContainer.html)
+tasks.withType<AbstractTestTask>().configureEach {
+    testLogging {
+        events("failed")
+        exceptionFormat = TestExceptionFormat.FULL
+    }
 }
