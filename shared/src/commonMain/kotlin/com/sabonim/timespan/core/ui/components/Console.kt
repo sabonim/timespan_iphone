@@ -760,8 +760,14 @@ internal fun tagPlateStyle(): TextStyle = PlateStyle.copy(fontSize = 12.sp, font
 internal fun isSentence(text: String): Boolean =
     text.split(WHITESPACE).count { word -> word.any { it.isLetterOrDigit() } } >
         (if (isVietnamese(text)) PLATE_MAX_VI_SYLLABLES else PLATE_MAX_WORDS) ||
-        text.count { it.code in CJK_SCRIPTS_START..CJK_SCRIPTS_END || Character.isIdeographic(it.code) } > PLATE_MAX_CJK ||
-        text.count { it.code in THAI_START..THAI_END && Character.getType(it) != Character.NON_SPACING_MARK.toInt() } > PLATE_MAX_THAI
+        text.count { it.code in CJK_SCRIPTS_START..CJK_SCRIPTS_END || isIdeograph(it) } > PLATE_MAX_CJK ||
+        text.count { it.code in THAI_START..THAI_END && it.category != CharCategory.NON_SPACING_MARK } > PLATE_MAX_THAI
+
+/**
+ * Иероглиф (как `Character.isIdeographic` Java, которого нет в общем коде Kotlin): блоки CJK Unified
+ * Ideographs, расширение A и совместимые иероглифы (unicode.org/charts) — для подписей их хватает.
+ */
+private fun isIdeograph(c: Char): Boolean = c.code in 0x3400..0x4DBF || c.code in 0x4E00..0x9FFF || c.code in 0xF900..0xFAFF
 
 private val WHITESPACE = Regex("""\s+""")
 private const val PLATE_MAX_WORDS = 3
