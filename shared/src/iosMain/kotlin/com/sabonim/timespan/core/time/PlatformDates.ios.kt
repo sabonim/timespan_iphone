@@ -11,6 +11,7 @@ import platform.Foundation.NSDate
 import platform.Foundation.NSDateFormatter
 import platform.Foundation.NSDateFormatterNoStyle
 import platform.Foundation.NSDateFormatterShortStyle
+import platform.Foundation.NSFormattingContextMiddleOfSentence
 import platform.Foundation.NSLocale
 import platform.Foundation.NSNumber
 import platform.Foundation.NSNumberFormatter
@@ -39,6 +40,9 @@ internal actual object PlatformDates {
         formatter.calendar = calendar(if (buddhistYear) NSCalendarIdentifierBuddhist else NSCalendarIdentifierGregorian, locale)
         formatter.timeZone = UTC
         formatter.dateFormat = pattern
+        // Без заглавной в начале: iOS по умолчанию пишет «Пн, 23 ноя», Android — «пн, 23 ноя»; где заглавная
+        // нужна («Сентябрь 2026»), её ставит DateFormatter. developer.apple.com/documentation/foundation/formatter/context
+        formatter.formattingContext = NSFormattingContextMiddleOfSentence
         return formatter.stringFromDate(NSDate.dateWithTimeIntervalSince1970(date.toEpochDays() * SECONDS_PER_DAY))
     }
 
