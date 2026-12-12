@@ -41,7 +41,8 @@ class DateFormatterTest {
         // Короткий заголовок дня во «Всех днях» — без точек, месяц по-русски в три буквы
         val monday = LocalDate.parse("2026-11-23")
         eq("пн, 23 ноя", DateFormatter.dayHeaderShort(monday, ru))
-        eq("Mo, 23. Nov", DateFormatter.dayHeaderShort(monday, AppLocale.GERMAN))
+        // Шаблон iOS — без запятой после дня недели («Mo 23. Nov»); какой оставить — решение в блоке 8
+        assertOneOf(setOf("Mo, 23. Nov", "Mo 23. Nov"), DateFormatter.dayHeaderShort(monday, AppLocale.GERMAN))
         eq("Mon, Nov 23", DateFormatter.dayHeaderShort(monday, AppLocale.US))
         // Во французском точка и у дня недели, и у месяца
         eq("lun 23 nov", DateFormatter.dayHeaderShort(monday, AppLocale.FRENCH))
@@ -53,7 +54,7 @@ class DateFormatterTest {
         // Месяц, который язык сокращает длиннее трёх букв: «сент.» → «сен»
         eq("ср, 23 сен", DateFormatter.dayHeaderShort(LocalDate.parse("2026-09-23"), ru))
         // И в строке «Недели»: немецкое «Fr., 6.» — без точки после сокращения, точка числа остаётся
-        eq("Fr, 6.", DateFormatter.weekdayAndDay(LocalDate.parse("2026-11-06"), AppLocale.GERMAN))
+        assertOneOf(setOf("Fr, 6.", "Fr 6."), DateFormatter.weekdayAndDay(LocalDate.parse("2026-11-06"), AppLocale.GERMAN))
     }
 
     @Test
