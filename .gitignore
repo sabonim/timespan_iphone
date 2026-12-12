@@ -1,0 +1,17 @@
+.gradle/
+.kotlin/
+build/
+/local.properties
+.idea/
+*.iml
+.DS_Store
+xcuserdata/
+DerivedData/
+*.xcuserstate
+*.ipa
+# Ключи и пароли — никогда в git
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+*.env
