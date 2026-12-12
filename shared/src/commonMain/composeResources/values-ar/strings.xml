@@ -1,0 +1,823 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Общие действия -->
+    <string name="action_next">التالي</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_add">إضافة</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_increase">وقت لاحق</string>
+    <string name="action_decrease">وقت أبكر</string>
+
+    <!-- Ошибки -->
+    <string name="error_save_failed">تعذّر الحفظ. يُرجى المحاولة مرة أخرى.</string>
+    <string name="error_load_failed">تعذّر تحميل البيانات.</string>
+    <string name="error_switch_failed">تعذّر تبديل النشاط. يُرجى المحاولة مرة أخرى.</string>
+
+    <!-- Длительности (DurationFormatter) -->
+    <string name="duration_less_than_minute">أقل من دقيقة</string>
+    <string name="duration_minutes">%1$d د</string>
+    <string name="duration_hours">%1$d س</string>
+    <string name="duration_hours_minutes">%1$d س %2$d د</string>
+
+    <!-- Онбординг -->
+    <string name="onboarding_welcome_title">مرحبًا! أنا Timespan</string>
+    <string name="onboarding_welcome_text">يكفي الضغط على النشاط الحالي، وأنا أتولّى حساب الوقت. بعد يوم أو يومين سيتّضح أين تذهب الساعات.</string>
+    <string name="onboarding_pick_title">ماذا يملأ يومك؟</string>
+    <string name="onboarding_pick_text">يُرجى اختيار الأنشطة اليومية. ويمكن لاحقًا تعديل أي منها أو حذفه بالضغط عليه مطوّلًا.</string>
+    <string name="onboarding_add_custom">إضافة نشاط خاص</string>
+    <string name="onboarding_flags_title">إعدادات الأنشطة</string>
+    <string name="onboarding_flags_text">الاستيقاظ من النوم يبدأ يومًا جديدًا. «سلسلة» تعدّ الأيام المتتالية وتحتفل بالأرقام المميزة. «تشجيع» لأوقات الحاجة إلى دفعة معنوية: عند بدء النشاط تظهر رسالة تمنٍّ بالتوفيق واقتباس.</string>
+    <string name="onboarding_start">هيا بنا</string>
+
+    <!-- Главный экран -->
+    <string name="freedom">وقت الفراغ</string>
+    <string name="freedom_button">%1$s — إيقاف التتبّع</string>
+    <string name="tracker_empty_title">ما نشاطك الآن؟</string>
+    <string name="tracker_empty_text">يكفي الضغط على أيقونة في الأسفل لتبدأ الساعة فورًا.</string>
+    <string name="tracker_since">منذ %1$s</string>
+    <string name="tracker_started_ago">بدأ قبل %1$s</string>
+    <string name="tracker_pick_start">اختيار الوقت…</string>
+    <string name="start_dialog_title">متى بدأ «%1$s»؟</string>
+    <string name="start_mode_time">في الساعة</string>
+    <string name="start_mode_minutes">منذ دقائق</string>
+    <string name="start_minutes_label">عدد الدقائق</string>
+    <string name="start_preview">يبدأ في %1$s — قبل %2$s</string>
+    <string name="start_preview_clamped">هذا وقت بدء النشاط السابق</string>
+    <string name="action_start">بدء</string>
+
+    <!-- Активности -->
+    <string name="activities_title">أنشطتي</string>
+    <string name="activities_add">نشاط جديد</string>
+    <string name="activities_archive">الأرشيف</string>
+    <string name="activities_freedom_section">عند عدم التتبّع</string>
+    <string name="activity_new_title">نشاط جديد</string>
+    <string name="activity_edit_title">النشاط</string>
+    <string name="activity_name">الاسم</string>
+    <string name="activity_change_emoji">تغيير الأيقونة</string>
+    <string name="icon_tab_pack">أيقونات</string>
+    <string name="icon_tab_emoji">رموز تعبيرية</string>
+    <string name="icon_tab_sticker">ملصق</string>
+    <string name="icon_tab_photo">صورة</string>
+    <string name="icon_sticker_hint">عند كتابة رمزين تعبيريين في الحقل باستخدام Gboard، تظهر خلطات Emoji Kitchen فوق لوحة المفاتيح. يكفي الضغط على الخلطة المفضّلة لتصبح أيقونة.</string>
+    <string name="icon_sticker_field">رمز تعبيري أو ملصق</string>
+    <string name="icon_photo_hint">بعد اختيار صورة، يمكن تحريكها وتكبيرها بالأصابع: ما يظهر داخل الدائرة يصبح الأيقونة.</string>
+    <string name="icon_photo_pick">اختيار صورة</string>
+    <string name="photo_crop_title">ضبط موضع الصورة</string>
+    <string name="photo_crop_hint">يمكن سحب الصورة بإصبع واحد، والتكبير بالمباعدة بين إصبعين.</string>
+    <string name="error_photo_unreadable">تعذّر فتح الصورة. يُرجى اختيارها مرة أخرى.</string>
+    <string name="icon_draft_lost">لم يتم حفظ الصورة المختارة. يُرجى اختيارها مرة أخرى.</string>
+    <string name="error_icon_failed">تعذّر حفظ الصورة. يُرجى المحاولة مرة أخرى.</string>
+    <string name="error_no_photo_picker">لا تتوفّر على هذا الهاتف أداة لاختيار الصور.</string>
+    <string name="activity_color">لون الإطار</string>
+    <!-- Названия цветов дела — для TalkBack (кружки палитры) -->
+    <string name="color_red">أحمر</string>
+    <string name="color_orange">برتقالي</string>
+    <string name="color_amber">كهرماني</string>
+    <string name="color_lime">أخضر ليموني</string>
+    <string name="color_green">أخضر</string>
+    <string name="color_teal">فيروزي</string>
+    <string name="color_cyan">سماوي</string>
+    <string name="color_sky">أزرق فاتح</string>
+    <string name="color_blue">أزرق</string>
+    <string name="color_indigo">نيلي</string>
+    <string name="color_violet">بنفسجي</string>
+    <string name="color_pink">وردي</string>
+    <string name="color_brown">بني</string>
+    <string name="color_slate">رمادي</string>
+    <string name="activity_archive">نقل إلى الأرشيف</string>
+    <string name="activity_unarchive">استعادة من الأرشيف</string>
+    <string name="activity_archive_hint">لهذا النشاط سجلّ سابق، لذا لا يمكن حذفه؛ وتبقى الأنشطة المؤرشفة ضمن الإحصاءات.</string>
+    <string name="activity_freedom_hint">الوقت الذي لا يُتتبَّع فيه أي نشاط: بلا تذكيرات، لكنه يظهر في الإحصاءات. يمكن تغيير اسمه وأيقونته ولونه.</string>
+    <string name="activity_delete_confirm">حذف هذا النشاط؟</string>
+    <string name="activity_remove_delete_title">حذف «%1$s»؟</string>
+    <string name="activity_remove_archive_title">نقل «%1$s» إلى الأرشيف؟</string>
+    <string name="flag_sleep">النوم</string>
+    <string name="flag_sleep_hint">الاستيقاظ يبدأ يومًا جديدًا؛ ولا تذكيرات أثناء النوم</string>
+    <string name="flag_support">تشجيع</string>
+    <string name="flag_support_hint">لأوقات الحاجة إلى دفعة معنوية: عند البدء تظهر رسالة تمنٍّ بالتوفيق واقتباس</string>
+    <string name="flag_support_short">تشجيع</string>
+    <!-- Галочка в строке дела для TalkBack: «Sleep: Reading» -->
+    <string name="flag_for_activity">%1$s: %2$s</string>
+    <string name="activity_flags_title">خيارات</string>
+    <string name="activities_how_title">طريقة العمل</string>
+    <string name="activities_how_text">الاستيقاظ من النوم يبدأ يومًا جديدًا. «سلسلة» تعدّ الأيام المتتالية وتحتفل بالأرقام المميزة. «تشجيع» لأوقات الحاجة إلى دفعة معنوية: عند بدء النشاط تظهر رسالة تمنٍّ بالتوفيق واقتباس. ويمكن تغيير لون إطار أي أيقونة بالضغط عليها.</string>
+    <plurals name="activities_total">
+        <item quantity="zero">لا توجد أنشطة</item>
+        <item quantity="one">نشاط واحد في المجموع</item>
+        <item quantity="two">نشاطان في المجموع</item>
+        <item quantity="few">%1$d أنشطة في المجموع</item>
+        <item quantity="many">%1$d نشاطًا في المجموع</item>
+        <item quantity="other">%1$d نشاط في المجموع</item>
+    </plurals>
+    <string name="unsaved_title">حفظ التغييرات؟</string>
+    <string name="unsaved_discard">تجاهل</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="settings_language">اللغة</string>
+    <string name="language_system">لغة النظام</string>
+    <string name="settings_timer_style">المؤقّت</string>
+    <string name="timer_style_digital">س:د:ث</string>
+    <string name="timer_style_ring">حلقة</string>
+    <string name="timer_style_clock">ساعة عقارب</string>
+    <string name="timer_style_words">هادئ</string>
+    <!-- Clocks shared by the timer and pomodoro (user's mockup) -->
+    <string name="clock_dots">نقاط</string>
+    <string name="clock_worms">ديدان</string>
+    <string name="clock_steps">درجات</string>
+    <string name="clock_drums">عدّاد</string>
+    <string name="clock_flip">ساعة قلّابة</string>
+    <string name="clock_label_hours">ساعة</string>
+    <string name="clock_label_minutes">دقيقة</string>
+    <string name="clock_label_seconds">ثانية</string>
+    <string name="settings_day_boundary">يبدأ اليوم الجديد في</string>
+    <string name="settings_day_boundary_hint">يُستخدم فقط عند عدم تسجيل النوم. وإلا فاليوم يبدأ عند الاستيقاظ.</string>
+    <string name="settings_sleep_goal">هدف النوم</string>
+    <string name="settings_sleep_goal_hint">تُقارَن إحصاءات النوم بهذا الهدف.</string>
+
+    <!-- Готовый набор активностей -->
+    <string name="preset_toilet">دورة المياه</string>
+    <string name="preset_shower">استحمام</string>
+    <string name="preset_workout">تمرين</string>
+    <string name="preset_yoga">يوغا</string>
+    <string name="preset_run">جري</string>
+    <string name="preset_bicycle">ركوب الدراجة</string>
+    <string name="preset_swim">سباحة</string>
+    <string name="preset_cooking">طبخ</string>
+    <string name="preset_eating">طعام</string>
+    <string name="preset_coffee">قهوة</string>
+    <string name="preset_music">موسيقى</string>
+    <string name="preset_feed">مواقع التواصل</string>
+    <string name="preset_tv">مسلسلات</string>
+    <string name="preset_games">ألعاب</string>
+    <string name="preset_reading">قراءة</string>
+    <string name="preset_study">دراسة</string>
+    <string name="preset_languages">لغات</string>
+    <string name="preset_work">عمل</string>
+    <string name="preset_computer">حاسوب</string>
+    <string name="preset_meeting">اجتماع</string>
+    <string name="preset_call">مكالمة</string>
+    <string name="preset_driving">قيادة</string>
+    <string name="preset_transport">مواصلات</string>
+    <string name="preset_walk">تمشية</string>
+    <string name="preset_shopping">تسوّق</string>
+    <string name="preset_cleaning">تنظيف</string>
+    <string name="preset_laundry">غسيل</string>
+    <string name="preset_kids">أطفال</string>
+    <string name="preset_pet">حيوان أليف</string>
+    <string name="preset_friends">أصدقاء</string>
+    <string name="preset_hobby">هواية</string>
+    <string name="preset_health">صحة</string>
+    <string name="preset_rest">راحة</string>
+    <string name="preset_sleep">نوم</string>
+    <!-- Уведомления (этап 2) -->
+    <string name="error_notifications_failed">تعذّر تحديث الإشعارات.</string>
+    <string name="error_open_settings_failed">تعذّر فتح إعدادات النظام.</string>
+    <string name="error_open_page_failed">تعذّر فتح الصفحة.</string>
+    <string name="channel_ongoing">النشاط الحالي</string>
+    <string name="channel_ongoing_description">المؤقّت وأزرار التبديل السريع في لوحة الإشعارات</string>
+    <string name="channel_reminders">التذكيرات</string>
+    <string name="channel_reminders_description">سؤال «ما زلت…؟» على الفترات المحدّدة في الإعدادات</string>
+    <string name="channel_problems">الأخطاء</string>
+    <string name="channel_problems_description">إذا حدث خطأ أثناء إغلاق التطبيق</string>
+    <string name="problem_title">حدث خطأ ما</string>
+    <string name="morning_title">☀️ يوم جديد!</string>
+    <string name="morning_text">ما أول نشاط اليوم؟ سأبدأ حساب الوقت فورًا</string>
+    <string name="reminder_title">%1$s — هل ما زال مستمرًا؟</string>
+    <string name="reminder_text">%1$s · منذ %2$s</string>
+    <string name="reminder_yes">نعم</string>
+    <string name="reminder_change">تبديل</string>
+    <string name="ongoing_text_quiet">%1$s · %2$s</string>
+
+    <!-- Не беспокоить -->
+    <string name="dnd_title">عدم الإزعاج</string>
+    <string name="dnd_menu_header">إيقاف التذكيرات</string>
+    <string name="dnd_hour_1">لمدة ساعة واحدة</string>
+    <string name="dnd_hour_2">لمدة ساعتين</string>
+    <string name="dnd_hour_3">لمدة ٣ ساعات</string>
+    <string name="dnd_until_switch">حتى تبديل النشاط</string>
+    <string name="dnd_until_morning">حتى الصباح</string>
+    <string name="dnd_until_time_menu">حتى %1$s</string>
+    <string name="dnd_off">استئناف التذكيرات</string>
+    <string name="dnd_until_time">🔕 حتى %1$s</string>
+    <string name="dnd_until_switch_short">🔕 حتى تبديل النشاط</string>
+    <string name="dnd_keep_title">إبقاء التذكيرات متوقفة؟</string>
+    <string name="dnd_keep_text">التذكيرات متوقفة حتى %1$s. هل تبقى متوقفة للنشاط الجديد أيضًا؟</string>
+    <string name="dnd_keep_yes">إبقاؤها متوقفة</string>
+    <string name="dnd_keep_no">تشغيل التذكيرات</string>
+
+    <!-- Просьба включить уведомления -->
+    <string name="notifications_banner_text">الإشعارات متوقفة، لذا لن يظهر المؤقّت في لوحة الإشعارات ولن تصل التذكيرات.</string>
+    <string name="notifications_banner_enable">تفعيل</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_ok">حسنًا</string>
+    <string name="onboarding_notify_title">المؤقّت في لوحة الإشعارات</string>
+    <string name="onboarding_notify_text">عند السماح بالإشعارات، يبقى المؤقّت وأزرار التبديل السريع في لوحة الإشعارات، وأسأل من حين لآخر: «ما زلت…؟».</string>
+    <string name="onboarding_notify_allow">السماح بالإشعارات</string>
+    <string name="onboarding_notify_granted">الإشعارات مفعّلة ✓</string>
+
+    <!-- Настройки уведомлений -->
+    <string name="settings_notifications">الإشعارات</string>
+    <string name="settings_reminders">التذكير كل</string>
+    <string name="reminders_off">إيقاف</string>
+    <string name="settings_wake_time">وقت الاستيقاظ</string>
+    <string name="settings_wake_time_hint">لتحية الصباح ولخيار «عدم الإزعاج حتى الصباح»</string>
+    <string name="settings_morning_prompt">تحية الصباح</string>
+    <string name="settings_morning_prompt_hint">إذا كان النوم مستمرًا أو لم يكن هناك نشاط قيد التتبّع في وقت الاستيقاظ، يصل إشعار لتسجيل أول نشاط</string>
+    <string name="settings_notifications_off">الإشعارات متوقفة</string>
+    <string name="settings_notifications_trouble">لا تصل التذكيرات؟</string>
+
+    <!-- Если напоминания не приходят -->
+    <string name="help_notifications_title">١. الإشعارات</string>
+    <string name="help_notifications_on">مفعّلة ✓</string>
+    <string name="help_notifications_off">متوقفة — لن يظهر المؤقّت في لوحة الإشعارات ولن تصل التذكيرات</string>
+    <string name="help_open_notification_settings">فتح إعدادات الإشعارات</string>
+    <string name="help_battery_title">٢. تحسين البطارية</string>
+    <string name="help_battery_text">قد يوقف Android التطبيق مؤقتًا ويؤخّر التذكيرات. يُرجى البحث عن Timespan في القائمة واختيار «عدم تحسين».</string>
+    <string name="help_battery_ok">Timespan غير مقيّد ✓</string>
+    <string name="help_open_battery_settings">فتح إعدادات البطارية</string>
+    <string name="help_vendor_title">٣. إعدادات الشركة المصنّعة</string>
+    <string name="help_vendor_text">تُغلق بعض الهواتف التطبيقات من تلقاء نفسها. إليك الخطوات حسب الشركة المصنّعة:</string>
+    <string name="help_vendor_oneplus">OnePlus: الإعدادات ← البطارية ← تحسين البطارية ← Timespan ← عدم التحسين. وفي قائمة التطبيقات الحديثة: قفل Timespan (رمز القفل).</string>
+    <string name="help_vendor_xiaomi">Xiaomi، Redmi، POCO: الإعدادات ← التطبيقات ← Timespan ← التشغيل التلقائي: مفعّل؛ موفر البطارية ← لا توجد قيود.</string>
+    <string name="help_vendor_huawei">Huawei، Honor: الإعدادات ← البطارية ← تشغيل التطبيقات ← Timespan ← الإدارة يدويًا، مع تفعيل المفاتيح الثلاثة.</string>
+    <string name="help_vendor_samsung">Samsung: الضبط ← التطبيقات ← Timespan ← البطارية ← غير مقيد.</string>
+    <string name="help_vendor_more">هواتف أخرى: %1$s</string>
+    <!-- Статистика (этап 3) -->
+    <string name="stats_title">الإحصاءات</string>
+    <string name="stats_today">اليوم</string>
+    <string name="stats_yesterday">أمس</string>
+    <string name="stats_previous_day">اليوم السابق</string>
+    <string name="stats_next_day">اليوم التالي</string>
+    <string name="stats_previous_week">الأسبوع السابق</string>
+    <string name="stats_next_week">الأسبوع التالي</string>
+    <string name="stats_previous_month">الشهر السابق</string>
+    <string name="stats_next_month">الشهر التالي</string>
+    <string name="stats_open_summary">فتح الملخّص</string>
+    <string name="stats_no_data">لم يُسجَّل شيء بعد. عند اختيار نشاط في الشاشة الرئيسية ستظهر الإحصاءات هنا.</string>
+    <string name="stats_empty_day">لم يُسجَّل شيء في هذا اليوم.</string>
+    <string name="stats_total">الإجمالي</string>
+    <string name="stats_wake_up">الاستيقاظ في %1$s</string>
+    <string name="stats_percent">%1$d%</string>
+    <string name="stats_percent_below_one">&lt;١٪</string>
+    <string name="stats_timeline">المخطط الزمني</string>
+    <string name="stats_day_pomodoros">بومودورو: %1$d · تركيز %2$s</string>
+    <string name="stats_interval">%1$s – %2$s</string>
+    <string name="stats_now">الآن</string>
+    <!-- Меню статистики: верхний ряд — о чём, второй — за какое время или в каком виде -->
+    <string name="stats_section_general">نظرة عامة</string>
+    <string name="stats_section_activity">النشاط</string>
+    <string name="stats_section_sleep">النوم</string>
+    <string name="stats_view_day">يوم</string>
+    <string name="stats_view_week">أسبوع</string>
+    <string name="stats_view_month">شهر</string>
+    <string name="stats_view_all_days">كل الأيام</string>
+    <string name="activity_view_summary">الملخّص</string>
+    <string name="activity_view_year">سنة</string>
+    <string name="stats_load_more">عرض الأقدم</string>
+    <!-- «Активность»: календарь месяца и карта года -->
+    <string name="day_activity">%1$s %2$s</string>
+    <string name="list_separator">،\u0020</string>
+    <string name="calendar_summary">%1$s · %2$s في المجموع</string>
+    <plurals name="calendar_days">
+        <item quantity="zero">%1$d يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%1$d أيام</item>
+        <item quantity="many">%1$d يومًا</item>
+        <item quantity="other">%1$d يوم</item>
+    </plurals>
+    <string name="calendar_none">لا أيام بعد</string>
+    <string name="calendar_less">أقل</string>
+    <string name="calendar_more">أكثر</string>
+    <!-- Сравнение с прошлым периодом («Неделя», «Месяц») -->
+    <string name="compare_week">تقارن الأسهم بالأسبوع السابق</string>
+    <string name="compare_month">تقارن الأسهم بالشهر السابق</string>
+    <string name="compare_week_soon">ستتوفّر المقارنة بالأسبوع السابق في %1$s</string>
+    <string name="compare_month_soon">ستتوفّر المقارنة بالشهر السابق في %1$s</string>
+    <!-- Период ещё идёт: сравнение с такой же частью предыдущего — «Arrows compare with October 1–24» -->
+    <string name="compare_same_part">تقارن الأسهم بفترة %1$s</string>
+    <string name="change_new">جديد</string>
+    <string name="change_more_spoken">أكثر بـ%1$s</string>
+    <string name="change_less_spoken">أقل بـ%1$s</string>
+    <string name="change_same_spoken">تقريبًا كما هو</string>
+    <string name="change_new_spoken">جديد هذه المرة</string>
+    <!-- «Сон» -->
+    <string name="sleep_compare">مقارنةً بليالي %1$s</string>
+    <string name="sleep_earlier">مبكرًا بـ%1$s</string>
+    <string name="sleep_later">متأخرًا بـ%1$s</string>
+    <string name="sleep_same_time">كما في السابق</string>
+    <string name="sleep_none">لم يُسجَّل أي نوم خلال الشهر الماضي. عند تمييز نشاط بخيار «النوم» في «أنشطتي» سيظهر نمط النوم هنا.</string>
+    <string name="sleep_average">المتوسط</string>
+    <string name="sleep_bed">وقت النوم</string>
+    <string name="sleep_wake">الاستيقاظ</string>
+    <string name="sleep_pattern">الجدول</string>
+    <plurals name="sleep_nights">
+        <item quantity="zero">%1$d ليلة</item>
+        <item quantity="one">ليلة واحدة</item>
+        <item quantity="two">ليلتان</item>
+        <item quantity="few">%1$d ليالٍ</item>
+        <item quantity="many">%1$d ليلة</item>
+        <item quantity="other">%1$d ليلة</item>
+    </plurals>
+    <string name="sleep_well_rested">نوم كافٍ (%1$s أو أكثر): %2$s</string>
+    <plurals name="sleep_well_rested_nights">
+        <item quantity="zero">%1$d ليلة من أصل %2$d</item>
+        <item quantity="one">ليلة واحدة من أصل %2$d</item>
+        <item quantity="two">ليلتان من أصل %2$d</item>
+        <item quantity="few">%1$d ليالٍ من أصل %2$d</item>
+        <item quantity="many">%1$d ليلة من أصل %2$d</item>
+        <item quantity="other">%1$d ليلة من أصل %2$d</item>
+    </plurals>
+    <string name="sleep_usual_marks">تشير الخطوط إلى المواعيد المعتادة</string>
+    <string name="sleep_night_spoken">%1$s · النوم في %2$s، الاستيقاظ في %3$s، %4$s</string>
+    <!-- «Сводка» активности -->
+    <string name="summary_total">الإجمالي</string>
+    <string name="summary_per_day">في كل يوم نشط</string>
+    <string name="summary_per_week">في الأسبوع</string>
+    <string name="summary_active_days">الأيام النشطة</string>
+    <string name="summary_active_days_value">%1$d من %2$d</string>
+    <!-- Пояснения к числам «Сводки» по нажатию (решение пользователя 2026-11-25); %1$s — день первой записи: «Oct 8» -->
+    <string name="stats_how_counted">عرض طريقة الحساب</string>
+    <string name="summary_total_hint">كل الوقت المسجّل لهذا النشاط منذ %1$s</string>
+    <string name="summary_per_day_hint">الإجمالي مقسومًا على عدد الأيام النشطة.</string>
+    <string name="summary_per_week_hint">الإجمالي مقسومًا على عدد الأيام منذ أول تسجيل لهذا النشاط (مع اليوم الحالي)، ثم مضروبًا في ٧.</string>
+    <string name="summary_active_days_hint">الأيام التي سُجّل فيها هذا النشاط من بين كل الأيام منذ أول تسجيل له.</string>
+    <string name="summary_weeks">حسب الأسبوع</string>
+    <plurals name="summary_weeks_count">
+        <item quantity="zero">%1$d أسبوع</item>
+        <item quantity="one">أسبوع واحد</item>
+        <item quantity="two">أسبوعان</item>
+        <item quantity="few">%1$d أسابيع</item>
+        <item quantity="many">%1$d أسبوعًا</item>
+        <item quantity="other">%1$d أسبوع</item>
+    </plurals>
+    <string name="summary_weekdays">حسب أيام الأسبوع</string>
+    <string name="summary_average">في المتوسط</string>
+    <string name="summary_hours">أوقات اليوم</string>
+    <string name="summary_peak">غالبًا من %1$s إلى %2$s</string>
+    <string name="summary_records">الأرقام القياسية</string>
+    <string name="record_longest_session">أطول جلسة</string>
+    <string name="record_busiest_day">أكثر يوم انشغالًا</string>
+    <string name="record_streak">أطول سلسلة</string>
+    <string name="record_first">أول تسجيل</string>
+    <!-- Серии «дней подряд» -->
+    <plurals name="streak_days">
+        <item quantity="zero">%1$d يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%1$d أيام</item>
+        <item quantity="many">%1$d يومًا</item>
+        <item quantity="other">%1$d يوم</item>
+    </plurals>
+    <plurals name="days_short">
+        <item quantity="zero">%1$d\u00A0ي</item>
+        <item quantity="one">%1$d\u00A0ي</item>
+        <item quantity="two">%1$d\u00A0ي</item>
+        <item quantity="few">%1$d\u00A0ي</item>
+        <item quantity="many">%1$d\u00A0ي</item>
+        <item quantity="other">%1$d\u00A0ي</item>
+    </plurals>
+    <!-- The number is shown separately in large digits; the label has no number -->
+    <plurals name="streak_in_a_row">
+        <item quantity="zero">يوم على التوالي</item>
+        <item quantity="one">يوم على التوالي</item>
+        <item quantity="two">يومان على التوالي</item>
+        <item quantity="few">أيام على التوالي</item>
+        <item quantity="many">يومًا على التوالي</item>
+        <item quantity="other">يوم على التوالي</item>
+    </plurals>
+    <string name="streak_since">منذ %1$s</string>
+    <string name="streak_record">الأفضل</string>
+    <string name="streak_record_value">الأفضل: %1$s</string>
+    <string name="streak_spoken">السلسلة: %1$d %2$s، الأفضل %3$s</string>
+    <string name="streak_row_spoken">%1$s · %2$s، %3$s</string>
+    <string name="streak_none">لا توجد سلسلة</string>
+    <string name="streaks_title">السلاسل</string>
+    <string name="streaks_how_title">طريقة الحساب</string>
+    <string name="streaks_how_text">السلسلة هي أيام متتالية فيها %1$s على الأقل من النشاط. ويمكن الحفاظ عليها حتى وقت النوم. كل نقطة تمثّل يومًا، والنقاط البرتقالية هي الأيام المحتسبة. يمكن تفعيل السلاسل لأي نشاط من الإعدادات.</string>
+    <string name="streaks_empty">لا توجد سلاسل بعد.</string>
+    <string name="flag_streak">سلسلة</string>
+    <string name="flag_streak_short">سلسلة</string>
+    <string name="flag_streak_hint">عدّ الأيام المتتالية والاحتفال بالأرقام المميزة</string>
+    <string name="praise_streak_title">اليوم %1$d في السلسلة!</string>
+    <string name="praise_streak_text">«%1$s»: يومًا بعد يوم دون انقطاع. %2$s</string>
+    <string name="praise_streak_record">رقمك القياسي: %1$s.</string>
+    <string name="praise_streak_best">هذه أطول سلسلة حتى الآن!</string>
+    <string name="praise_streak_ok">إلى الأمام!</string>
+    <string-array name="month_short">
+        <item>يناير</item>
+        <item>فبراير</item>
+        <item>مارس</item>
+        <item>أبريل</item>
+        <item>مايو</item>
+        <item>يونيو</item>
+        <item>يوليو</item>
+        <item>أغسطس</item>
+        <item>سبتمبر</item>
+        <item>أكتوبر</item>
+        <item>نوفمبر</item>
+        <item>ديسمبر</item>
+    </string-array>
+    <string name="calendar_open_day">فتح اليوم</string>
+    <string name="calendar_day_description">%1$s · %2$s</string>
+    <string name="calendar_day_empty">لا شيء</string>
+    <!-- Правка ленты дня -->
+    <string name="edit_change_activity">تغيير النشاط</string>
+    <string name="edit_move_start">تغيير البداية</string>
+    <string name="edit_move_end">تغيير النهاية</string>
+    <string name="edit_insert">إضافة نشاط ضمن هذه الفترة…</string>
+    <string name="edit_choose_activity">أي نشاط؟</string>
+    <string name="edit_start_title">متى بدأ «%1$s»؟</string>
+    <string name="edit_end_title">متى انتهى «%1$s»؟</string>
+    <string name="edit_insert_from_title">«%1$s»: من أي وقت؟</string>
+    <string name="edit_insert_to_title">«%1$s»: حتى أي وقت؟</string>
+    <string name="edit_insert_bounds">بين %1$s و%2$s</string>
+    <string name="edit_confirm_title">سيتم حذف هذه الأنشطة</string>
+    <string name="edit_confirm_text">سيحلّ التعديل محلّها:</string>
+    <string name="edit_removed_row">%1$s %2$s–%3$s</string>
+    <string name="edit_confirm_yes">تغيير</string>
+    <string name="edit_rejected_future">هذا الوقت لم يأتِ بعد</string>
+    <string name="edit_rejected_empty">يجب أن تكون النهاية بعد البداية</string>
+    <string name="edit_rejected_no_previous">لا يوجد تسجيل قبل هذا، لذا يمكن نقل بدايته إلى وقت أبكر فقط</string>
+    <string name="edit_rejected_outside">يجب أن يكون الوقت بين %1$s و%2$s</string>
+    <string name="edit_rejected_running">هذا النشاط ما زال مستمرًا، وليست له نهاية بعد</string>
+    <string name="edit_rejected_gone">تغيّر هذا السجلّ. يُرجى المحاولة مرة أخرى.</string>
+    <!-- Подписи только для TalkBack (SPEC.md, «Подписи для TalkBack…») -->
+    <string name="action_explain">معلومات عن %1$s</string>
+    <string name="action_more">أكثر: %1$s</string>
+    <string name="action_less">أقل: %1$s</string>
+    <string name="action_more_actions">عرض المزيد من الإجراءات</string>
+    <string name="edit_session_spoken">تعديل: %1$s، %2$s–%3$s</string>
+    <string name="pomodoro_chip_spoken">بومودورو: تبقّى %1$s</string>
+    <string name="pomodoro_chip_paused_spoken">بومودورو متوقف مؤقتًا: تبقّى %1$s</string>
+    <string name="pomodoro_settings_spoken">إعدادات بومودورو</string>
+    <string name="pomodoro_allow_dnd_spoken">السماح بالوصول إلى «عدم الإزعاج»</string>
+    <string name="pomodoro_allow_exact_alarms_spoken">السماح بالمنبّهات الدقيقة</string>
+    <string name="pomodoro_noise_file_pick_spoken">تغيير ملف الضوضاء</string>
+    <string name="dnd_spoken_until">عدم الإزعاج: حتى %1$s</string>
+    <string name="dnd_spoken_until_switch">عدم الإزعاج: حتى تبديل النشاط</string>
+    <string name="dnd_spoken_off">عدم الإزعاج: متوقف</string>
+    <string name="language_spoken">اللغة: %1$s</string>
+    <string name="activities_move_up">نقل لأعلى</string>
+    <string name="activities_move_down">نقل لأسفل</string>
+    <string name="pomodoro_settings_title">بومودورو</string>
+    <string name="pomodoro_about_title">كيف تعمل التقنية</string>
+    <string name="pomodoro_about_text">تقوم تقنية بومودورو على التناوب بين التركيز والراحة: فترة عمل مركّز، ثم استراحة قصيرة أو طويلة. هكذا يقلّ التعب ويبقى الإيقاع ثابتًا.</string>
+    <string name="pomodoro_focus">تركيز</string>
+    <string name="pomodoro_short_break">استراحة قصيرة</string>
+    <string name="pomodoro_long_break">استراحة طويلة</string>
+    <string name="pomodoro_long_break_every">استراحة طويلة بعد</string>
+    <string name="pomodoro_long_break_every_help">تأتي الاستراحة الطويلة بعد هذا العدد من الدورات. الدورة الواحدة هي جلسة تركيز واحدة تليها استراحة قصيرة.</string>
+    <plurals name="pomodoro_cycles">
+        <item quantity="zero">%1$d دورة</item>
+        <item quantity="one">دورة واحدة</item>
+        <item quantity="two">دورتين</item>
+        <item quantity="few">%1$d دورات</item>
+        <item quantity="many">%1$d دورة</item>
+        <item quantity="other">%1$d دورة</item>
+    </plurals>
+    <string name="pomodoro_notifications">الإشعار</string>
+    <!-- Таймер помодоро -->
+    <string name="error_pomodoro_failed">تعذّر تحديث البومودورو. يُرجى المحاولة مرة أخرى.</string>
+    <string name="channel_pomodoro">بومودورو</string>
+    <string name="channel_pomodoro_description">نهاية التركيز والاستراحات</string>
+    <string name="pomodoro_idle_title">هل نبدأ التركيز؟</string>
+    <string name="pomodoro_running_title">تركيز</string>
+    <string name="pomodoro_paused_title">متوقف مؤقتًا</string>
+    <string name="pomodoro_session">الجلسة %1$d/%2$d</string>
+    <string name="pomodoro_start">بدء</string>
+    <string name="pomodoro_pause">إيقاف مؤقت</string>
+    <string name="pomodoro_resume">استئناف</string>
+    <string name="pomodoro_stop">إيقاف</string>
+    <string name="pomodoro_finish">إنهاء</string>
+    <string name="pomodoro_rest_title">حان وقت الاستراحة</string>
+    <string name="pomodoro_break_over_title">انتهت الاستراحة</string>
+    <string name="pomodoro_round_done_title">اكتملت الجولة</string>
+    <string name="pomodoro_round_done_text">بدء بومودورو جديد أم الإنهاء؟</string>
+    <string name="pomodoro_next_short_break">استراحة قصيرة · %1$s</string>
+    <string name="pomodoro_next_long_break">استراحة طويلة · %1$s</string>
+    <string name="pomodoro_next_focus">تركيز · %1$s</string>
+    <string name="pomodoro_start_break">بدء الاستراحة</string>
+    <string name="pomodoro_start_focus">بدء التركيز</string>
+    <string name="pomodoro_start_new">بومودورو جديد</string>
+    <string name="pomodoro_focus_started">بدأ التركيز</string>
+    <string name="pomodoro_break_started">بدأت الاستراحة القصيرة</string>
+    <string name="pomodoro_long_break_started">بدأت الاستراحة الطويلة</string>
+    <string name="pomodoro_until">حتى %1$s</string>
+    <string name="pomodoro_exact_alarms_text">قد تتأخر التنبيهات بضع دقائق. السماح بالمنبّهات الدقيقة يجعل المؤقّت يرنّ في موعده.</string>
+    <string name="pomodoro_exact_alarms_allow">السماح</string>
+    <string name="pomodoro_summary_title">عمل رائع!</string>
+    <string name="pomodoro_summary_text">استمرّ التركيز لمدة %1$s.</string>
+    <string name="pomodoro_summary_sessions">الجلسات</string>
+    <string name="pomodoro_summary_focus_minutes">دقائق التركيز</string>
+    <!-- Две строки окна итогов: сколько работали и «серия завершена» -->
+    <string name="pomodoro_series_done">اكتملت الجولة. التالي استراحة طويلة.</string>
+    <!-- Бэкап -->
+    <string name="settings_data">البيانات</string>
+    <!-- «О приложении» (PLAN.md, этап 6а; SPEC.md, «Реклама») -->
+    <string name="settings_about">حول التطبيق</string>
+    <string name="about_privacy_policy">سياسة الخصوصية</string>
+    <string name="about_privacy_settings">إعدادات الخصوصية</string>
+    <!-- The site has no Arabic version: English pages -->
+    <string name="about_privacy_policy_url">https://sneznaev.github.io/privacy/</string>
+    <string name="about_crash_reports">إرسال تقارير الأعطال</string>
+    <string name="about_crash_reports_help">إذا تعطّل التطبيق، يُرسَل إلينا تقرير تقني قصير: موضع الخلل في الرمز البرمجي، وطراز الهاتف، وإصدار Android. لا يتضمّن التقرير أي أنشطة أو أوقات، فسجلّاتك تبقى على هاتفك. تساعدنا التقارير في العثور على الأخطاء وإصلاحها. يسري الإيقاف عند فتح التطبيق في المرة القادمة.</string>
+    <string name="about_developer">من نحن</string>
+    <string name="about_developer_url">https://sneznaev.github.io/about/</string>
+    <string name="about_licenses">تراخيص البرامج المفتوحة المصدر</string>
+    <string name="about_contact">التواصل معنا</string>
+    <string name="about_rate">تقييم التطبيق على Google Play</string>
+    <!-- Нет почтовой программы — страница «Написать нам» на сайте (арабской версии нет — английская) -->
+    <string name="about_contact_url">https://sneznaev.github.io/contact/</string>
+    <string name="feedback_subject">Timespan %1$s — ملاحظات</string>
+    <!-- Внизу письма: модель телефона и версия Android — чтобы понять, где ошибка -->
+    <string name="feedback_body">\n\n—\nالهاتف: %1$s\nAndroid %2$s</string>
+    <string name="backup_about">ملف يضمّ كل الأنشطة والسجلّ وجلسات البومودورو والإعدادات. يمكن حفظه في أي مكان: على الهاتف أو في السحابة. لا تُرسَل بياناتك إلى أي جهة.</string>
+    <string name="backup_save">حفظ في ملف</string>
+    <string name="backup_restore">استعادة من ملف</string>
+    <string name="backup_saved">تم حفظ النسخة الاحتياطية</string>
+    <string name="backup_restored">تمت استعادة البيانات</string>
+    <string name="backup_restore_title">استعادة من ملف؟</string>
+    <string name="backup_restore_text">ستُستبدَل كل البيانات الحالية ببيانات الملف. لا يمكن التراجع عن ذلك، لذا يُستحسن حفظ نسخة احتياطية أولًا عند الحاجة.</string>
+    <string name="backup_restore_confirm">استعادة</string>
+    <string name="backup_not_backup">هذا ليس ملف نسخة احتياطية من Timespan.</string>
+    <string name="backup_newer">حُفظ الملف بإصدار أحدث من التطبيق. يُرجى تحديث Timespan والمحاولة مرة أخرى.</string>
+    <string name="backup_broken">ملف النسخة الاحتياطية تالف ولا يمكن استخدامه. لم يتغيّر شيء.</string>
+    <string name="error_backup_save_failed">تعذّر حفظ الملف. يُرجى تجربة مكان آخر.</string>
+    <string name="error_backup_restore_failed">تعذّرت استعادة البيانات. لم يتغيّر شيء.</string>
+    <string name="backup_too_big">الملف أكبر من أن يكون نسخة احتياطية من Timespan، ويبدو أنه ليس الملف الصحيح.</string>
+    <string name="backup_restored_notes">تمت استعادة البيانات. %1$s</string>
+    <string name="backup_note_settings">بعض الإعدادات غير مدعومة في هذا الإصدار، فأُعيدت إلى القيم التلقائية.</string>
+    <string name="backup_note_sounds">قد لا تنتقل أصوات البومودورو من هاتف آخر. يُرجى اختيارها مرة أخرى.</string>
+    <string name="backup_note_sounds_and_noise">قد لا تنتقل أصوات البومودورو وملف الضوضاء الخلفية من هاتف آخر. يُرجى اختيارها مرة أخرى.</string>
+    <string name="backup_note_noise">قد لا ينتقل ملف الضوضاء الخلفية من هاتف آخر. يُرجى اختياره مرة أخرى.</string>
+    <plurals name="backup_note_zones">
+        <item quantity="zero">%1$d سجلّ بمنطقة زمنية لا يعرفها هذا الهاتف، فاستُخدمت المنطقة الزمنية للهاتف.</item>
+        <item quantity="one">سجلّ واحد بمنطقة زمنية لا يعرفها هذا الهاتف، فاستُخدمت المنطقة الزمنية للهاتف.</item>
+        <item quantity="two">سجلّان بمنطقة زمنية لا يعرفها هذا الهاتف، فاستُخدمت المنطقة الزمنية للهاتف.</item>
+        <item quantity="few">%1$d سجلّات بمنطقة زمنية لا يعرفها هذا الهاتف، فاستُخدمت المنطقة الزمنية للهاتف.</item>
+        <item quantity="many">%1$d سجلًّا بمنطقة زمنية لا يعرفها هذا الهاتف، فاستُخدمت المنطقة الزمنية للهاتف.</item>
+        <item quantity="other">%1$d سجلّ بمنطقة زمنية لا يعرفها هذا الهاتف، فاستُخدمت المنطقة الزمنية للهاتف.</item>
+    </plurals>
+    <string name="backup_restored_partial">تمت استعادة السجلّ، لكن حدث خطأ في: %1$s. يُرجى محاولة الاستعادة مرة أخرى.</string>
+    <string name="backup_part_icons">الصور</string>
+    <string name="backup_part_marks">البيانات الداخلية</string>
+    <string name="backup_part_settings">الإعدادات</string>
+    <string name="backup_part_days">إعادة حساب الأيام</string>
+    <string name="backup_part_language">اللغة</string>
+    <string name="backup_saved_missing_picture">تم حفظ البيانات. لم يُعثر على صورة البومودورو، لذا ستظهر الطماطم التلقائية بعد الاستعادة.</string>
+    <string name="backup_saved_missing_icons">تم حفظ البيانات. لم يُعثر على الصور: %1$s — ستظهر لهذه الأنشطة أيقونة القلب التلقائية.</string>
+    <string name="error_backup_export_failed">تعذّر تجهيز البيانات للنسخة الاحتياطية. لم يتم حفظ الملف.</string>
+    <string name="error_backup_unreadable">تعذّر فتح الملف. يُرجى اختياره مرة أخرى.</string>
+    <string name="error_backup_no_picker">لا تتوفّر على هذا الهاتف أداة لاختيار الملفات.</string>
+    <!-- Похвала -->
+    <string name="error_evening_summary_failed">تعذّر عرض ملخّص اليوم.</string>
+    <string name="evening_summary_title">يومك</string>
+    <string name="evening_summary_line">%1$s — %2$s · %3$s</string>
+    <string name="evening_summary_total">الإجمالي %1$s</string>
+    <string name="channel_day_summary">ملخّص اليوم</string>
+    <string name="channel_day_summary_description">نظرة سريعة على يومك عند التبديل إلى النوم</string>
+    <string name="praise_morning_title">صباح الخير!</string>
+    <string name="praise_yesterday">أمس</string>
+    <string name="praise_quote_title">اقتباس اليوم</string>
+    <string name="praise_good_night_title">ليلة سعيدة!</string>
+    <string name="praise_good_night_ok">سأخلد إلى النوم</string>
+    <string name="praise_slept_title">نوم كافٍ!</string>
+    <string name="praise_slept_text">%1$s من النوم. نتمنى لك يومًا سعيدًا!</string>
+    <string-array name="praise_support">
+        <item>ستسير الأمور على ما يرام!</item>
+        <item>لا شيء مستحيل!</item>
+        <item>خطوة بخطوة نحو الهدف!</item>
+        <item>البداية نصف الطريق!</item>
+        <item>نتمنى أن يمضي كل شيء بسلاسة!</item>
+        <item>بالتوفيق!</item>
+        <item>إلى الأمام دائمًا!</item>
+        <item>أداء رائع!</item>
+        <item>على الطريق الصحيح!</item>
+        <item>لديك كل ما يلزم للنجاح!</item>
+        <item>المهم هو التقدّم إلى الأمام!</item>
+        <item>الخطوات الصغيرة تصنع تغييرات كبيرة!</item>
+        <item>كل شيء تحت السيطرة!</item>
+        <item>بالتركيز تكتمل الصورة!</item>
+        <item>ليكن هذا الوقت مثمرًا!</item>
+        <item>بالإيقاع الذي يناسبك!</item>
+        <item>اليوم يوم رائع لهذا!</item>
+    </string-array>
+    <string name="praise_go">هيا!</string>
+    <string-array name="praise_quotes">
+        <item>«الوقت كالسيف، إن لم تقطعه قطعك.»\n— مثل عربي</item>
+        <item>«من جدّ وجد، ومن زرع حصد.»\n— مثل عربي</item>
+        <item>«من سار على الدرب وصل.»\n— مثل عربي</item>
+        <item>«لكل مجتهد نصيب.»\n— مثل عربي</item>
+        <item>«الصبر مفتاح الفرج.»\n— مثل عربي</item>
+        <item>«في التأني السلامة، وفي العجلة الندامة.»\n— مثل عربي</item>
+        <item>«على قدر أهل العزم تأتي العزائم\nوتأتي على قدر الكرام المكارم»\n— المتنبي</item>
+        <item>«ومن لا يحبّ صعود الجبال\nيعش أبد الدهر بين الحفر»\n— أبو القاسم الشابي</item>
+        <item>«وما نيل المطالب بالتمني\nولكن تؤخذ الدنيا غلابا»\n— أحمد شوقي</item>
+        <item>«رحلة الألف ميل تبدأ بخطوة.»\n— لاو تسو</item>
+        <item>«اسقط سبع مرات، وانهض ثماني.»\n— مثل ياباني</item>
+        <item>«الحياة كركوب الدراجة: للحفاظ على التوازن لا بدّ من مواصلة الحركة.»\n— ألبرت أينشتاين</item>
+    </string-array>
+    <string name="pomodoro_done">تم</string>
+    <string name="pomodoro_switch_title">البومودورو قيد التشغيل</string>
+    <string name="pomodoro_switch_sleep_text">حان وقت النوم. إيقاف البومودورو؟</string>
+    <string name="pomodoro_switch_text">إيقاف التركيز أم المتابعة؟</string>
+    <string name="pomodoro_switch_continue">متابعة</string>
+    <string name="pomodoro_switch_interrupt">إيقاف</string>
+    <string name="pomodoro_skip">تخطّي الاستراحة</string>
+    <string name="pomodoro_notifications_off_text">الإشعارات متوقفة: أثناء إغلاق التطبيق لن يصل أي تنبيه بانتهاء المرحلة.</string>
+    <string name="stats_focus_with_pomodoros">%1$s · تركيز %2$s</string>
+    <string name="stats_focus_only">تركيز %1$s</string>
+    <!-- TalkBack: ряд помидорок в статистике -->
+    <plurals name="stats_pomodoro_count">
+        <item quantity="zero">%1$d بومودورو</item>
+        <item quantity="one">بومودورو واحد</item>
+        <item quantity="two">%1$d بومودورو</item>
+        <item quantity="few">%1$d بومودورو</item>
+        <item quantity="many">%1$d بومودورو</item>
+        <item quantity="other">%1$d بومودورو</item>
+    </plurals>
+    <string name="pomodoro_phase_paused">%1$s (متوقف مؤقتًا)</string>
+    <string name="settings_general">عام</string>
+    <string name="settings_week_start">بداية الأسبوع</string>
+    <string name="action_expand">توسيع</string>
+    <string name="action_collapse">تصغير</string>
+    <string name="pomodoro_section_time">الوقت</string>
+    <string name="pomodoro_section_auto_start">البدء التلقائي</string>
+    <string name="pomodoro_section_signals">التنبيهات</string>
+    <string name="pomodoro_picture">الصورة</string>
+    <string name="pomodoro_picture_hint">تحت المؤقّت (عدا «ساعة رملية»)</string>
+    <string name="pomodoro_picture_pick">اختيار صورة</string>
+    <string name="pomodoro_picture_reset">العودة إلى الطماطم</string>
+    <string name="pomodoro_section_screen">الشاشة · واجهة المؤقّت</string>
+    <string name="pomodoro_auto_start_breaks">الاستراحات</string>
+    <string name="pomodoro_auto_start_breaks_help">تبدأ الاستراحة تلقائيًا بعد كل جلسة تركيز، دون الحاجة إلى الضغط على أي زر.</string>
+    <string name="pomodoro_auto_start_focus">البومودورو التالي</string>
+    <string name="pomodoro_auto_start_focus_help">يبدأ البومودورو التالي من الجولة تلقائيًا بعد الاستراحة القصيرة. وبعد الاستراحة الطويلة، يسأل التطبيق دائمًا عن بدء جولة جديدة.</string>
+    <string name="pomodoro_signal_sound">الصوت</string>
+    <string name="pomodoro_signal_vibration">الاهتزاز</string>
+    <string name="pomodoro_sound_focus">صوت بدء التركيز</string>
+    <string name="pomodoro_sound_break">صوت بدء الاستراحة</string>
+    <string name="pomodoro_sound_default">صوت الإشعار التلقائي</string>
+    <string name="pomodoro_sound_picker_title">الصوت</string>
+    <string name="pomodoro_keep_screen_on">إبقاء الشاشة قيد التشغيل</string>
+    <string name="pomodoro_keep_screen_on_help">لا تنطفئ الشاشة ما دام البومودورو قيد التشغيل والتطبيق مفتوحًا.</string>
+    <string name="pomodoro_signal_sound_help">صوت قصير عند تغيّر المرحلة، سواء كان التطبيق مفتوحًا أو مغلقًا.</string>
+    <string name="pomodoro_signal_vibration_help">يهتزّ الهاتف لحظة قصيرة عند تغيّر المرحلة.</string>
+    <string name="pomodoro_notifications_help">إشعار صامت عند تغيّر المرحلة. عندما يكون التطبيق مغلقًا، يظهر بين الإشعارات مع زرَّي «بدء الاستراحة» و«إنهاء»؛ وعندما يكون مفتوحًا، يظهر كسطر أسفل الشاشة. يُضبط الصوت والاهتزاز كلٌّ على حدة.</string>
+    <string name="pomodoro_face_arc">قوس</string>
+    <string name="pomodoro_face_grid">شبكة</string>
+    <string name="pomodoro_face_hourglass">ساعة رملية</string>
+    <string name="error_noise_failed">تعذّر تشغيل الضوضاء الخلفية.</string>
+    <string name="pomodoro_section_noise">الضوضاء الخلفية</string>
+    <string name="pomodoro_noise_file">ملف من اختيارك</string>
+    <string name="pomodoro_noise_file_name">الملف: %1$s</string>
+    <string name="pomodoro_noise_file_pick">تغيير</string>
+    <string name="error_noise_file_keep">تعذّر فتح ملف الضوضاء. يُرجى اختياره مرة أخرى.</string>
+    <string name="error_noise_file_gone">تعذّر فتح ملف الضوضاء، فربما حُذف أو نُقل. يمكن اختياره مرة أخرى من إعدادات البومودورو.</string>
+    <string name="error_sleep_trim_failed">تعذّر تصحيح النوم المنسي (أطول من يوم كامل): كان يجب أن يصبح الوقت الزائد «%1$s». ستُعاد المحاولة عند فتح التطبيق في المرة القادمة.</string>
+    <string name="error_days_recompute_failed">تعذّرت إعادة حساب الأيام وفق القاعدة الجديدة. قد تكون إحصاءات الأيام السابقة غير دقيقة، وستُعاد المحاولة عند فتح التطبيق في المرة القادمة.</string>
+    <string name="pomodoro_noise_in_breaks">أثناء الاستراحات أيضًا</string>
+    <string name="pomodoro_noise_yielded">توقفت الضوضاء لأن تطبيقًا آخر بدأ تشغيل الصوت.</string>
+    <string name="pomodoro_noise_resume">إعادة تشغيل الضوضاء</string>
+    <string name="pomodoro_noise">الضوضاء أثناء التركيز</string>
+    <string name="pomodoro_noise_help">تعمل الضوضاء أثناء جلسات التركيز (وأثناء الاستراحات أيضًا عند تحديد هذا الخيار)، وتتوقف عند الإيقاف المؤقت، حتى عندما يكون التطبيق مغلقًا. إذا بدأ تطبيق آخر تشغيل الصوت، تتوقف الضوضاء، ويمكن إعادة تشغيلها من شاشة البومودورو. يُضبط مستوى الصوت بأزرار الصوت في الهاتف. البيضاء تشبه الهسهسة، والوردية أنعم، والبنية همهمة عميقة؛ والزرقاء أكثر حدّة من البيضاء، والبنفسجية تكاد تصفر؛ والرمادية متوازنة، والخضراء في المنتصف كأصوات الغابة؛ والمطر قطرات متفرقة، والرياح هبّات متقطعة.</string>
+    <string name="pomodoro_noise_off">إيقاف</string>
+    <string name="pomodoro_noise_white">بيضاء</string>
+    <string name="pomodoro_noise_pink">وردية</string>
+    <string name="pomodoro_noise_brown">بنية</string>
+    <string name="pomodoro_noise_blue">زرقاء</string>
+    <string name="pomodoro_noise_violet">بنفسجية</string>
+    <string name="pomodoro_noise_grey">رمادية</string>
+    <string name="pomodoro_noise_green">خضراء</string>
+    <string name="pomodoro_noise_rain">مطر</string>
+    <string name="pomodoro_noise_wind">رياح</string>
+    <string name="pomodoro_section_focus_mode">وضع التركيز</string>
+    <string name="pomodoro_strict_mode">الوضع الصارم</string>
+    <string name="pomodoro_strict_mode_help">التزام كامل: لا إيقاف مؤقت أثناء التركيز. عند الانتقال إلى تطبيق آخر، تتوفّر ١٠ ثوانٍ للعودة، وإلا تُلغى الجلسة. لا مشكلة في إطفاء الشاشة أو قفلها، فيمكن وضع الهاتف جانبًا.</string>
+    <string name="pomodoro_strict_warning_title">العودة إلى التركيز!</string>
+    <string name="pomodoro_strict_warning_text">الوضع الصارم: ستُلغى الجلسة خلال %1$d ث</string>
+    <string name="pomodoro_strict_cancelled_title">أُلغيت الجلسة</string>
+    <string name="pomodoro_strict_cancelled_text">تمّت مغادرة التطبيق أثناء جلسة تركيز في الوضع الصارم</string>
+    <string name="error_focus_dnd_failed">تعذّر تغيير وضع «عدم الإزعاج» في الهاتف.</string>
+    <string name="pomodoro_dnd">عدم الإزعاج</string>
+    <string name="pomodoro_dnd_help">يكتم التطبيقات الأخرى أثناء التركيز: ينتقل الهاتف إلى وضع «الأولوية فقط» (وتصل المكالمات والمنبّهات المسموح بها في إعدادات الهاتف)، ثم يعود إلى وضعه السابق عند انتهاء جلسة التركيز. أثناء الإيقاف المؤقت والاستراحات لا يُكتم الهاتف.</string>
+    <string name="pomodoro_dnd_access_needed">يلزم الإذن بالوصول إلى «عدم الإزعاج»</string>
+    <string name="pomodoro_dnd_access_hint">يجب منح الإذن لتطبيق Timespan في إعدادات الهاتف، وإلا فلن يتم تفعيل الوضع.</string>
+    <string name="error_focus_dnd_left_on">فعّل Timespan وضع «عدم الإزعاج» لجلسة التركيز، لكن تم سحب الإذن بالوصول إليه. يُرجى إيقاف «عدم الإزعاج» من الإعدادات السريعة.</string>
+    <string name="pomodoro_strict_needs_notifications">الإشعارات متوقفة: لن يظهر التحذير قبل ١٠ ثوانٍ.</string>
+
+    <!-- Иконки пака: названия для TalkBack (IconPack.kt) -->
+    <string name="pack_smile">ابتسامة</string>
+    <string name="pack_heart">قلب</string>
+    <string name="pack_team">فريق</string>
+    <string name="pack_kids">أطفال</string>
+    <string name="pack_baby">رضيع</string>
+    <string name="pack_stroller">عربة أطفال</string>
+    <string name="pack_girl">بنت</string>
+    <string name="pack_boy">ولد</string>
+    <string name="pack_girlface">وجه بنت</string>
+    <string name="pack_boyface">وجه ولد</string>
+    <string name="pack_doll">دمية</string>
+    <string name="pack_duck">بطة مطاطية</string>
+    <string name="pack_toys">ألعاب أطفال</string>
+    <string name="pack_cat">قطة</string>
+    <string name="pack_dog">كلب</string>
+    <string name="pack_run">جري</string>
+    <string name="pack_walk">مشي</string>
+    <string name="pack_hiking">رحلة مشي</string>
+    <string name="pack_bicycle">دراجة</string>
+    <string name="pack_bike">دراجة سباق</string>
+    <string name="pack_swim">سباحة</string>
+    <string name="pack_dumb">دمبل</string>
+    <string name="pack_gymbag">حقيبة رياضية</string>
+    <string name="pack_sneaker">حذاء رياضي</string>
+    <string name="pack_yoga">يوغا</string>
+    <string name="pack_asana">وضعية يوغا</string>
+    <string name="pack_stretch">تمارين الإطالة</string>
+    <string name="pack_dance">رقص</string>
+    <string name="pack_house">منزل</string>
+    <string name="pack_sofa">أريكة</string>
+    <string name="pack_bath">حوض استحمام</string>
+    <string name="pack_shower">دُش</string>
+    <string name="pack_handwash">غسل اليدين</string>
+    <string name="pack_toothbrush">فرشاة أسنان</string>
+    <string name="pack_touch">عناية بالأظافر</string>
+    <string name="pack_broom">مكنسة</string>
+    <string name="pack_washer">غسالة</string>
+    <string name="pack_iron">مكواة</string>
+    <string name="pack_hanger">علّاقة ملابس</string>
+    <string name="pack_pot">قِدر</string>
+    <string name="pack_cutlery">شوكة وملعقة</string>
+    <string name="pack_mug">كوب</string>
+    <string name="pack_bottle">زجاجة ماء</string>
+    <string name="pack_tomato">طماطم</string>
+    <string name="pack_plant">نبتة</string>
+    <string name="pack_tools">أدوات</string>
+    <string name="pack_hammer">مطرقة</string>
+    <string name="pack_case">حقيبة عمل</string>
+    <string name="pack_vest">بدلة</string>
+    <string name="pack_laptop">حاسوب محمول</string>
+    <string name="pack_phone">هاتف</string>
+    <string name="pack_call">مكالمة هاتفية</string>
+    <string name="pack_video">مكالمة فيديو</string>
+    <string name="pack_chat">دردشة</string>
+    <string name="pack_envelope">ظرف</string>
+    <string name="pack_mailpen">كتابة رسالة</string>
+    <string name="pack_notes">ملاحظات</string>
+    <string name="pack_paper">مستند</string>
+    <string name="pack_bills">فواتير</string>
+    <string name="pack_trading">رسم بياني للأسهم</string>
+    <string name="pack_news">أخبار</string>
+    <string name="pack_learn">تعلّم</string>
+    <string name="pack_gradcap">قبعة التخرّج</string>
+    <string name="pack_book">كتاب</string>
+    <string name="pack_reading">قراءة</string>
+    <string name="pack_language">لغات</string>
+    <string name="pack_melody">موسيقى</string>
+    <string name="pack_guitar">غيتار</string>
+    <string name="pack_piano">بيانو</string>
+    <string name="pack_sing">غناء</string>
+    <string name="pack_mic">ميكروفون</string>
+    <string name="pack_tv">تلفاز</string>
+    <string name="pack_clapper">لوح الكلاكيت</string>
+    <string name="pack_theater">مسرح</string>
+    <string name="pack_camera">كاميرا</string>
+    <string name="pack_gamepad">ذراع تحكم</string>
+    <string name="pack_brush">فرشاة رسم</string>
+    <string name="pack_brush2">فرشاة دهان</string>
+    <string name="pack_scissors">مقص</string>
+    <string name="pack_yarn">حياكة</string>
+    <string name="pack_wine">نبيذ</string>
+    <string name="pack_beer">بيرة</string>
+    <string name="pack_shop">متجر</string>
+    <string name="pack_eshop">متجر إلكتروني</string>
+    <string name="pack_basket">سلة تسوّق</string>
+    <string name="pack_kraftbag">كيس تسوّق</string>
+    <string name="pack_backpack">حقيبة ظهر</string>
+    <string name="pack_car">سيارة</string>
+    <string name="pack_car2">سيارة رياضية</string>
+    <string name="pack_taxi">سيارة أجرة</string>
+    <string name="pack_bus">حافلة</string>
+    <string name="pack_train">قطار</string>
+    <string name="pack_motorcycle">دراجة نارية</string>
+    <string name="pack_scooter">سكوتر</string>
+    <string name="pack_plane">طائرة</string>
+    <string name="pack_compass">بوصلة</string>
+    <string name="pack_palm">نخلة</string>
+    <string name="pack_doctor">طبيب</string>
+    <string name="pack_pills">أقراص دواء</string>
+    <string name="pack_drop">قطرة ماء</string>
+    <string name="pack_fire">نار</string>
+    <string name="pack_flower">زهرة</string>
+    <string name="pack_tree">شجرة</string>
+    <string name="pack_moon">قمر</string>
+</resources>

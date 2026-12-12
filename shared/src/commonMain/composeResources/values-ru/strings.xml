@@ -1,0 +1,799 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Общие действия -->
+    <string name="action_next">Дальше</string>
+    <string name="action_back">Назад</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_add">Добавить</string>
+    <string name="action_edit">Изменить</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_increase">Позже</string>
+    <string name="action_decrease">Раньше</string>
+
+    <!-- Ошибки -->
+    <string name="error_save_failed">Не удалось сохранить. Попробуйте ещё раз.</string>
+    <string name="error_load_failed">Не удалось загрузить данные.</string>
+    <string name="error_switch_failed">Не удалось переключить активность. Попробуйте ещё раз.</string>
+
+    <!-- Длительности (DurationFormatter) -->
+    <string name="duration_less_than_minute">меньше минуты</string>
+    <string name="duration_minutes">%1$dмин</string>
+    <string name="duration_hours">%1$dч</string>
+    <string name="duration_hours_minutes">%1$dч %2$dмин</string>
+
+    <!-- Онбординг -->
+    <string name="onboarding_welcome_title">Привет! Я Timespan</string>
+    <string name="onboarding_welcome_text">Нажимайте на то, что делаете, — я засеку время. Через день-два станет видно, куда уходят часы.</string>
+    <string name="onboarding_pick_title">Чем наполнен ваш день?</string>
+    <string name="onboarding_pick_text">Выберите свои ежедневные активности. Настроить или удалить каждую — можно далее (долгим нажатием).</string>
+    <string name="onboarding_add_custom">Добавить своё</string>
+    <string name="onboarding_flags_title">Настройки активностей</string>
+    <string name="onboarding_flags_text">Выход из сна запускает начало нового дня. «Серия» — приложение считает дни подряд и хвалит в круглые даты. «Поддержка» — когда особо нужна поддержка: в начале активности появится пожелание удачи и цитата.</string>
+    <string name="onboarding_start">Поехали</string>
+
+    <!-- Главный экран -->
+    <string name="freedom">Свобода</string>
+    <string name="freedom_button">%1$s — не следить</string>
+    <string name="tracker_empty_title">Чем сейчас занимаетесь?</string>
+    <string name="tracker_empty_text">Нажмите на иконку ниже — время пойдёт сразу.</string>
+    <string name="tracker_since">с %1$s</string>
+    <string name="tracker_started_ago">Началось %1$s назад</string>
+    <string name="tracker_pick_start">Выбрать время…</string>
+    <string name="start_dialog_title">Когда началось «%1$s»?</string>
+    <string name="start_mode_time">Во сколько</string>
+    <string name="start_mode_minutes">Сколько минут</string>
+    <string name="start_minutes_label">Сколько минут уже</string>
+    <string name="start_preview">Начнётся с %1$s — %2$s назад</string>
+    <string name="start_preview_clamped">Тогда началась предыдущая активность</string>
+    <string name="action_start">Начать</string>
+
+    <!-- Активности -->
+    <string name="activities_title">Мои активности</string>
+    <string name="activities_add">Новая активность</string>
+    <string name="activities_archive">Архив</string>
+    <string name="activities_freedom_section">Когда ничего не отслеживаете</string>
+    <string name="activity_new_title">Новая активность</string>
+    <string name="activity_edit_title">Активность</string>
+    <string name="activity_name">Название</string>
+    <string name="activity_change_emoji">Сменить иконку</string>
+    <string name="icon_tab_pack">Иконки</string>
+    <string name="icon_tab_emoji">Эмодзи</string>
+    <string name="icon_tab_sticker">Стикер</string>
+    <string name="icon_tab_photo">Фото</string>
+    <string name="icon_sticker_hint">Откройте эмодзи на клавиатуре Gboard и наберите в поле два эмодзи — над клавиатурой появятся их смеси. Нажмите на понравившуюся, и она станет иконкой.</string>
+    <string name="icon_sticker_field">Эмодзи или стикер</string>
+    <string name="icon_photo_hint">Выберите фото, потом подвиньте и увеличьте его пальцами: что окажется в круге, то и станет иконкой.</string>
+    <string name="icon_photo_pick">Выбрать фото</string>
+    <string name="photo_crop_title">Что будет в круге</string>
+    <string name="photo_crop_hint">Двигайте фото пальцем; чтобы увеличить, разведите пальцы.</string>
+    <string name="error_photo_unreadable">Фото не открылось — выберите его снова.</string>
+    <string name="icon_draft_lost">Выбранная картинка не сохранилась — выберите её снова.</string>
+    <string name="error_icon_failed">Не удалось сохранить картинку. Попробуйте ещё раз.</string>
+    <string name="error_no_photo_picker">На телефоне нет окна выбора фото.</string>
+    <string name="activity_color">Цвет обводки</string>
+    <string name="color_red">Красный</string>
+    <string name="color_orange">Оранжевый</string>
+    <string name="color_amber">Янтарный</string>
+    <string name="color_lime">Салатовый</string>
+    <string name="color_green">Зелёный</string>
+    <string name="color_teal">Бирюзовый</string>
+    <string name="color_cyan">Голубой</string>
+    <string name="color_sky">Небесный</string>
+    <string name="color_blue">Синий</string>
+    <string name="color_indigo">Индиго</string>
+    <string name="color_violet">Фиолетовый</string>
+    <string name="color_pink">Розовый</string>
+    <string name="color_brown">Коричневый</string>
+    <string name="color_slate">Серый</string>
+    <string name="activity_archive">Убрать в архив</string>
+    <string name="activity_unarchive">Вернуть из архива</string>
+    <string name="activity_archive_hint">У активности есть история, поэтому её нельзя удалить — архивные остаются в статистике.</string>
+    <string name="activity_freedom_hint">Время, когда вы ничего не отслеживаете: напоминаний нет, в статистике оно видно. Можно поменять название, иконку и цвет.</string>
+    <string name="activity_delete_confirm">Удалить активность?</string>
+    <string name="activity_remove_delete_title">Удалить «%1$s»?</string>
+    <string name="activity_remove_archive_title">Убрать «%1$s» в архив?</string>
+    <string name="flag_sleep">Сон</string>
+    <string name="flag_sleep_hint">Выход из сна запускает новый день; во сне напоминаний нет</string>
+    <string name="flag_support">Поддержка</string>
+    <string name="flag_support_hint">Когда особо нужна поддержка — в начале активности появится пожелание удачи и цитата</string>
+    <string name="flag_support_short">Поддерж.</string>
+    <string name="flag_for_activity">%1$s: %2$s</string>
+    <string name="activity_flags_title">Особые свойства</string>
+    <string name="activities_how_title">Как это работает</string>
+    <string name="activities_how_text">Выход из сна запускает начало нового дня. «Серия» — приложение считает дни подряд и хвалит в круглые даты. «Поддержка» — когда особо нужна поддержка: в начале активности появится пожелание удачи и цитата. Цвет обводки у иконки выбираете сами — нажмите на кружок.</string>
+    <plurals name="activities_total">
+        <item quantity="one">Всего %1$d активность</item>
+        <item quantity="few">Всего %1$d активности</item>
+        <item quantity="many">Всего %1$d активностей</item>
+        <item quantity="other">Всего %1$d активности</item>
+    </plurals>
+    <string name="unsaved_title">Сохранить изменения?</string>
+    <string name="unsaved_discard">Не сохранять</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_theme">Тема</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="settings_language">Язык</string>
+    <string name="language_system">Как в системе</string>
+    <string name="settings_timer_style">Таймер</string>
+    <string name="timer_style_digital">чч:мм:сс</string>
+    <string name="timer_style_words">Спокойный</string>
+    <!-- Часы, общие для таймера и помодоро (макет пользователя) -->
+    <string name="clock_dots">Точки</string>
+    <string name="clock_worms">Червячки</string>
+    <string name="clock_steps">Ступеньки</string>
+    <string name="clock_drums">Барабаны</string>
+    <string name="clock_flip">Перекидные</string>
+    <string name="clock_label_hours">ЧАС</string>
+    <string name="clock_label_minutes">МИН</string>
+    <string name="clock_label_seconds">СЕК</string>
+    <string name="timer_style_ring">Кольцо</string>
+    <string name="timer_style_clock">Часы со стрелкой</string>
+    <string name="settings_day_boundary">Новый день начинается в</string>
+    <string name="settings_day_boundary_hint">Только если сон не отмечен. Иначе день начинается с пробуждения.</string>
+    <string name="settings_sleep_goal">Норма сна</string>
+    <string name="settings_sleep_goal_hint">С этим количеством времени будет сравниваться ваш сон в статистике.</string>
+
+    <!-- Готовый набор активностей -->
+    <string name="preset_toilet">Туалет</string>
+    <string name="preset_shower">Душ</string>
+    <string name="preset_workout">Зал</string>
+    <string name="preset_yoga">Йога</string>
+    <string name="preset_run">Бег</string>
+    <string name="preset_bicycle">Велосипед</string>
+    <string name="preset_swim">Плавание</string>
+    <string name="preset_cooking">Готовка</string>
+    <string name="preset_eating">Еда</string>
+    <string name="preset_coffee">Кофе</string>
+    <string name="preset_music">Музыка</string>
+    <string name="preset_feed">Соцсети</string>
+    <string name="preset_tv">Сериалы</string>
+    <string name="preset_games">Игры</string>
+    <string name="preset_reading">Чтение</string>
+    <string name="preset_study">Учёба</string>
+    <string name="preset_languages">English</string>
+    <string name="preset_work">Работа</string>
+    <string name="preset_computer">Компьютер</string>
+    <string name="preset_meeting">Созвон</string>
+    <string name="preset_call">Звонок</string>
+    <string name="preset_driving">За рулём</string>
+    <string name="preset_transport">Транспорт</string>
+    <string name="preset_walk">Прогулка</string>
+    <string name="preset_shopping">Покупки</string>
+    <string name="preset_cleaning">Уборка</string>
+    <string name="preset_laundry">Стирка</string>
+    <string name="preset_kids">Дети</string>
+    <string name="preset_pet">Питомец</string>
+    <string name="preset_friends">Общение</string>
+    <string name="preset_hobby">Хобби</string>
+    <string name="preset_health">Здоровье</string>
+    <string name="preset_rest">Отдых</string>
+    <string name="preset_sleep">Сон</string>
+    <!-- Уведомления (этап 2) -->
+    <string name="error_notifications_failed">Не удалось обновить уведомления.</string>
+    <string name="error_open_settings_failed">Не удалось открыть настройки системы.</string>
+    <string name="error_open_page_failed">Не удалось открыть страницу.</string>
+    <string name="channel_ongoing">Текущая активность</string>
+    <string name="channel_ongoing_description">Таймер и кнопки быстрой смены в шторке</string>
+    <string name="channel_reminders">Напоминания</string>
+    <string name="channel_reminders_description">«Вы всё ещё…?» с интервалом из настроек</string>
+    <string name="channel_problems">Сбои</string>
+    <string name="channel_problems_description">Если что-то не получилось, пока приложение закрыто</string>
+    <string name="problem_title">Что-то пошло не так</string>
+    <string name="morning_title">☀️ Новый день!</string>
+    <string name="morning_text">Отметьте первую активность — я засеку время</string>
+    <string name="reminder_title">Вы всё ещё %1$s?</string>
+    <string name="reminder_text">%1$s · уже %2$s</string>
+    <string name="reminder_yes">Да</string>
+    <string name="reminder_change">Сменить</string>
+    <string name="ongoing_text_quiet">%1$s · %2$s</string>
+
+    <!-- Не беспокоить -->
+    <string name="dnd_title">Не беспокоить</string>
+    <string name="dnd_menu_header">Не напоминать</string>
+    <string name="dnd_hour_1">На 1 час</string>
+    <string name="dnd_hour_2">На 2 часа</string>
+    <string name="dnd_hour_3">На 3 часа</string>
+    <string name="dnd_until_switch">До смены активности</string>
+    <string name="dnd_until_morning">До утра</string>
+    <string name="dnd_until_time_menu">До %1$s</string>
+    <string name="dnd_off">Снова напоминать</string>
+    <string name="dnd_until_time">🔕 до %1$s</string>
+    <string name="dnd_until_switch_short">🔕 до смены активности</string>
+    <string name="dnd_keep_title">Оставить тишину?</string>
+    <string name="dnd_keep_text">Напоминания выключены до %1$s. Оставить тишину и для новой активности?</string>
+    <string name="dnd_keep_yes">Оставить тишину</string>
+    <string name="dnd_keep_no">Напоминать</string>
+
+    <!-- Просьба включить уведомления -->
+    <string name="notifications_banner_text">Уведомления выключены — не будет таймера в шторке и напоминаний.</string>
+    <string name="notifications_banner_enable">Включить</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_ok">ОК</string>
+    <string name="onboarding_notify_title">Таймер в шторке</string>
+    <string name="onboarding_notify_text">Разрешите уведомления: в шторке будут таймер и кнопки быстрой смены, а я иногда спрошу «Вы всё ещё…?».</string>
+    <string name="onboarding_notify_allow">Разрешить уведомления</string>
+    <string name="onboarding_notify_granted">Уведомления включены ✓</string>
+
+    <!-- Настройки уведомлений -->
+    <string name="settings_notifications">Уведомления</string>
+    <string name="settings_reminders">Спрашивать «Вы всё ещё…?» каждые</string>
+    <string name="reminders_off">Выкл</string>
+    <string name="settings_wake_time">Час подъёма</string>
+    <string name="settings_wake_time_hint">Для утреннего приглашения и «не беспокоить до утра»</string>
+    <string name="settings_morning_prompt">Утреннее приглашение</string>
+    <string name="settings_morning_prompt_hint">Если в час подъёма вы ещё спите или ничего не отслеживаете, уведомление предложит отметить первую активность</string>
+    <string name="settings_notifications_off">Уведомления выключены</string>
+    <string name="settings_notifications_trouble">Если напоминания не приходят</string>
+
+    <!-- Если напоминания не приходят -->
+    <string name="help_notifications_title">1. Уведомления</string>
+    <string name="help_notifications_on">Включены ✓</string>
+    <string name="help_notifications_off">Выключены — не будет таймера в шторке и напоминаний</string>
+    <string name="help_open_notification_settings">Открыть настройки уведомлений</string>
+    <string name="help_battery_title">2. Экономия батареи</string>
+    <string name="help_battery_text">Android может усыплять приложение и задерживать напоминания. Найдите Timespan в списке и выберите «Не экономить» (или «Не оптимизировать»).</string>
+    <string name="help_battery_ok">Timespan не ограничен ✓</string>
+    <string name="help_open_battery_settings">Открыть настройки батареи</string>
+    <string name="help_vendor_title">3. Настройки производителя</string>
+    <string name="help_vendor_text">Некоторые телефоны сами закрывают приложения. Найдите свою марку:</string>
+    <string name="help_vendor_oneplus">OnePlus: Настройки → Батарея → Оптимизация батареи → Timespan → Не оптимизировать. На новых телефонах: Настройки → Приложения → Управление приложениями → Timespan → Использование батареи → Разрешить работу в фоновом режиме. В недавних приложениях закрепите Timespan (значок замка).</string>
+    <string name="help_vendor_xiaomi">Xiaomi, Redmi, POCO: Настройки → Приложения → Timespan → Автозапуск — вкл; Контроль активности → Нет ограничений.</string>
+    <string name="help_vendor_huawei">Huawei, Honor: Настройки → Батарея → Запуск приложений → Timespan → Управление вручную, все три переключателя включены.</string>
+    <string name="help_vendor_samsung">Samsung: Настройки → Приложения → Timespan → Батарея → Не ограничено.</string>
+    <string name="help_vendor_more">Другие телефоны: %1$s</string>
+    <!-- Статистика (этап 3) -->
+    <string name="stats_title">Статистика</string>
+    <string name="stats_today">Сегодня</string>
+    <string name="stats_yesterday">Вчера</string>
+    <string name="stats_previous_day">Предыдущий день</string>
+    <string name="stats_next_day">Следующий день</string>
+    <string name="stats_previous_week">Предыдущая неделя</string>
+    <string name="stats_next_week">Следующая неделя</string>
+    <string name="stats_previous_month">Предыдущий месяц</string>
+    <string name="stats_next_month">Следующий месяц</string>
+    <string name="stats_open_summary">открыть сводку</string>
+    <string name="stats_no_data">Пока ничего не записано. Нажмите на активность на главном экране — здесь появится статистика.</string>
+    <string name="stats_empty_day">В этот день ничего не записано.</string>
+    <string name="stats_total">всего</string>
+    <string name="stats_wake_up">Подъём в %1$s</string>
+    <string name="stats_percent">%1$d%</string>
+    <string name="stats_percent_below_one">&lt;1%</string>
+    <string name="stats_timeline">Как прошёл день</string>
+    <string name="stats_day_pomodoros">Помодоро за день %1$d · фокус %2$s</string>
+    <string name="stats_interval">%1$s – %2$s</string>
+    <string name="stats_now">сейчас</string>
+    <!-- Меню статистики: верхний ряд — о чём, второй — за какое время или в каком виде -->
+    <string name="stats_section_general">Общее</string>
+    <string name="stats_section_activity">Активность</string>
+    <string name="stats_section_sleep">Сон</string>
+    <string name="stats_view_day">День</string>
+    <string name="stats_view_week">Неделя</string>
+    <string name="stats_view_month">Месяц</string>
+    <string name="stats_view_all_days">Все дни</string>
+    <string name="activity_view_summary">Сводка</string>
+    <string name="activity_view_year">Год</string>
+    <string name="stats_load_more">Показать раньше</string>
+    <!-- «Активность»: календарь месяца и карта года -->
+    <string name="day_activity">%1$s %2$s</string>
+    <string name="list_separator">,\u0020</string>
+    <string name="calendar_summary">%1$s · всего %2$s</string>
+    <plurals name="calendar_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <string name="calendar_none">Ни одного дня</string>
+    <string name="calendar_less">меньше</string>
+    <string name="calendar_more">больше</string>
+    <!-- Сравнение с прошлым периодом («Неделя», «Месяц») -->
+    <string name="compare_week">Стрелки — к предыдущей неделе</string>
+    <string name="compare_month">Стрелки — к предыдущему месяцу</string>
+    <string name="compare_week_soon">Сравнение с прошлой неделей появится %1$s</string>
+    <string name="compare_month_soon">Сравнение с прошлым месяцем появится %1$s</string>
+    <!-- Период ещё идёт: сравнение с такой же частью предыдущего — «Стрелки — к 1–24 октября» -->
+    <string name="compare_same_part">Стрелки — к %1$s</string>
+    <string name="change_new">новое</string>
+    <string name="change_more_spoken">больше на %1$s</string>
+    <string name="change_less_spoken">меньше на %1$s</string>
+    <string name="change_same_spoken">столько же</string>
+    <string name="change_new_spoken">раньше не было</string>
+    <!-- «Сон» -->
+    <string name="sleep_compare">Сравнение — с ночами %1$s</string>
+    <string name="sleep_earlier">на %1$s раньше</string>
+    <string name="sleep_later">на %1$s позже</string>
+    <string name="sleep_same_time">как раньше</string>
+    <string name="sleep_none">За последний месяц ночной сон не записан. Отметьте активность как «Сон» в «Моих активностях» — здесь появится ваш режим.</string>
+    <string name="sleep_average">В среднем</string>
+    <string name="sleep_bed">Ложитесь</string>
+    <string name="sleep_wake">Встаёте</string>
+    <string name="sleep_pattern">Режим</string>
+    <plurals name="sleep_nights">
+        <item quantity="one">%1$d ночь</item>
+        <item quantity="few">%1$d ночи</item>
+        <item quantity="many">%1$d ночей</item>
+        <item quantity="other">%1$d ночи</item>
+    </plurals>
+    <string name="sleep_well_rested">Выспались (%1$s и больше) — %2$s</string>
+    <plurals name="sleep_well_rested_nights">
+        <item quantity="one">%1$d ночь из %2$d</item>
+        <item quantity="few">%1$d ночи из %2$d</item>
+        <item quantity="many">%1$d ночей из %2$d</item>
+        <item quantity="other">%1$d ночи из %2$d</item>
+    </plurals>
+    <string name="sleep_usual_marks">Полосками отмечено ваше обычное время</string>
+    <string name="sleep_night_spoken">%1$s · легли в %2$s, встали в %3$s, %4$s</string>
+    <!-- «Сводка» активности -->
+    <string name="summary_total">Всего</string>
+    <string name="summary_per_day">В активный день</string>
+    <string name="summary_per_week">В неделю</string>
+    <string name="summary_active_days">Дней с активностью</string>
+    <string name="summary_active_days_value">%1$d из %2$d</string>
+    <string name="stats_how_counted">показать, как считается</string>
+    <string name="summary_total_hint">Всё время активности с %1$s</string>
+    <string name="summary_per_day_hint">«Всего», делённое на дни, когда активность была.</string>
+    <string name="summary_per_week_hint">«Всего», делённое на все дни с первой записи этой активности по сегодня, умноженное на 7.</string>
+    <string name="summary_active_days_hint">Сколько дней была из всех дней с первой записи этой активности.</string>
+    <string name="summary_weeks">По неделям</string>
+    <plurals name="summary_weeks_count">
+        <item quantity="one">%1$d неделя</item>
+        <item quantity="few">%1$d недели</item>
+        <item quantity="many">%1$d недель</item>
+        <item quantity="other">%1$d недели</item>
+    </plurals>
+    <string name="summary_weekdays">По дням недели</string>
+    <string name="summary_average">в среднем</string>
+    <string name="summary_hours">В какие часы</string>
+    <string name="summary_peak">Чаще всего с %1$s до %2$s</string>
+    <string name="summary_records">Рекорды</string>
+    <string name="record_longest_session">Самое долгое занятие</string>
+    <string name="record_busiest_day">Самый насыщенный день</string>
+    <string name="record_streak">Самая длинная серия</string>
+    <string name="record_first">Первая запись</string>
+    <!-- Серии «дней подряд» -->
+    <plurals name="streak_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <plurals name="days_short">
+        <item quantity="one">%1$dд</item>
+        <item quantity="few">%1$dд</item>
+        <item quantity="many">%1$dд</item>
+        <item quantity="other">%1$dд</item>
+    </plurals>
+    <!-- Число стоит рядом крупными цифрами («12 · дней подряд»), в саму надпись не входит -->
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">день подряд</item>
+        <item quantity="few">дня подряд</item>
+        <item quantity="many">дней подряд</item>
+        <item quantity="other">дня подряд</item>
+    </plurals>
+    <string name="streak_since">с %1$s</string>
+    <string name="streak_record">Рекорд</string>
+    <string name="streak_record_value">Рекорд %1$s</string>
+    <string name="streak_spoken">Серия: %1$d %2$s, рекорд %3$s</string>
+    <string name="streak_row_spoken">%1$s · %2$s, %3$s</string>
+    <string name="streak_none">нет серии</string>
+    <string name="streaks_title">Серии</string>
+    <string name="streaks_how_title">Как считается</string>
+    <string name="streaks_how_text">Серии — дни подряд, когда активность шла хотя бы %1$s. Можно отметить до отхода ко сну. Кружок — день, оранжевый — засчитан. Включить для активности можно в настройках.</string>
+    <string name="streaks_empty">Серий пока нет.</string>
+    <string name="flag_streak">Серия</string>
+    <string name="flag_streak_short">Серия</string>
+    <string name="flag_streak_hint">Считать дни подряд и хвалить в круглые даты</string>
+    <string name="praise_streak_title">%1$d-й день подряд!</string>
+    <string name="praise_streak_text">«%1$s» — день за днём, без пропусков. %2$s</string>
+    <string name="praise_streak_record">Ваш рекорд — %1$s.</string>
+    <string name="praise_streak_best">Это ваша самая длинная серия!</string>
+    <string name="praise_streak_ok">Так держать!</string>
+    <string-array name="month_short">
+        <item>янв</item>
+        <item>фев</item>
+        <item>мар</item>
+        <item>апр</item>
+        <item>май</item>
+        <item>июн</item>
+        <item>июл</item>
+        <item>авг</item>
+        <item>сен</item>
+        <item>окт</item>
+        <item>ноя</item>
+        <item>дек</item>
+    </string-array>
+    <string name="calendar_open_day">открыть день</string>
+    <string name="calendar_day_description">%1$s · %2$s</string>
+    <string name="calendar_day_empty">ничего</string>
+    <!-- Правка ленты дня -->
+    <string name="edit_change_activity">Сменить активность</string>
+    <string name="edit_move_start">Изменить начало</string>
+    <string name="edit_move_end">Изменить конец</string>
+    <string name="edit_insert">Вставить внутрь…</string>
+    <string name="edit_choose_activity">Какая активность?</string>
+    <string name="edit_start_title">Когда началось «%1$s»?</string>
+    <string name="edit_end_title">Когда закончилось «%1$s»?</string>
+    <string name="edit_insert_from_title">«%1$s»: с какого времени?</string>
+    <string name="edit_insert_to_title">«%1$s»: до какого времени?</string>
+    <string name="edit_insert_bounds">Внутри активности: %1$s – %2$s</string>
+    <string name="edit_confirm_title">Эти активности пропадут</string>
+    <string name="edit_confirm_text">Правка накроет их целиком:</string>
+    <string name="edit_removed_row">%1$s %2$s–%3$s</string>
+    <string name="edit_confirm_yes">Изменить</string>
+    <string name="edit_rejected_future">Это время ещё не наступило</string>
+    <string name="edit_rejected_empty">Конец должен быть позже начала</string>
+    <string name="edit_rejected_no_previous">Раньше этой активности записей нет — её начало можно сдвинуть только раньше</string>
+    <string name="edit_rejected_outside">Время должно быть между %1$s и %2$s</string>
+    <string name="edit_rejected_running">Активность ещё идёт — у неё пока нет конца</string>
+    <string name="edit_rejected_gone">Эта активность уже изменилась</string>
+    <string name="action_explain">Подробнее: %1$s</string>
+    <string name="action_more">Больше: %1$s</string>
+    <string name="action_less">Меньше: %1$s</string>
+    <string name="action_more_actions">показать другие действия</string>
+    <string name="edit_session_spoken">Изменить: %1$s, %2$s–%3$s</string>
+    <string name="pomodoro_chip_spoken">Помодоро: осталось %1$s</string>
+    <string name="pomodoro_chip_paused_spoken">Помодоро на паузе: осталось %1$s</string>
+    <string name="pomodoro_settings_spoken">Настройки помодоро</string>
+    <string name="pomodoro_allow_dnd_spoken">Разрешить: доступ к «Не беспокоить»</string>
+    <string name="pomodoro_allow_exact_alarms_spoken">Разрешить: точные будильники</string>
+    <string name="pomodoro_noise_file_pick_spoken">Другой файл шума</string>
+    <string name="dnd_spoken_until">Не беспокоить: до %1$s</string>
+    <string name="dnd_spoken_until_switch">Не беспокоить: до смены активности</string>
+    <string name="dnd_spoken_off">Не беспокоить: выключено</string>
+    <string name="language_spoken">Язык: %1$s</string>
+    <string name="activities_move_up">Переместить выше</string>
+    <string name="activities_move_down">Переместить ниже</string>
+    <string name="pomodoro_settings_title">Помодоро</string>
+    <string name="pomodoro_about_title">Как работает метод</string>
+    <string name="pomodoro_about_text">Помодоро чередует фокус и отдых: вы работаете в фазе фокуса, затем делаете короткий или длинный перерыв. Так меньше устаёте и держите ритм.</string>
+    <string name="pomodoro_focus">Фокус</string>
+    <string name="pomodoro_short_break">Короткий перерыв</string>
+    <string name="pomodoro_long_break">Длинный перерыв</string>
+    <string name="pomodoro_long_break_every">Интервал</string>
+    <string name="pomodoro_long_break_every_help">Длинный перерыв начнётся после указанного количества циклов. Один цикл включает фазу Фокуса и Короткий перерыв.</string>
+    <plurals name="pomodoro_cycles">
+        <item quantity="one">%1$d цикл</item>
+        <item quantity="few">%1$d цикла</item>
+        <item quantity="many">%1$d циклов</item>
+        <item quantity="other">%1$d цикла</item>
+    </plurals>
+    <string name="pomodoro_notifications">Пуш-уведомление</string>
+    <!-- Таймер помодоро -->
+    <string name="error_pomodoro_failed">Не удалось обновить помодоро. Попробуйте ещё раз.</string>
+    <string name="channel_pomodoro">Помодоро</string>
+    <string name="channel_pomodoro_description">Конец фокуса и перерывов</string>
+    <string name="pomodoro_idle_title">Готовы сосредоточиться?</string>
+    <string name="pomodoro_running_title">Фокус</string>
+    <string name="pomodoro_paused_title">Пауза</string>
+    <string name="pomodoro_session">Сессия %1$d/%2$d</string>
+    <string name="pomodoro_start">Старт</string>
+    <string name="pomodoro_pause">Пауза</string>
+    <string name="pomodoro_resume">Продолжить</string>
+    <string name="pomodoro_stop">Стоп</string>
+    <string name="pomodoro_finish">Закончить</string>
+    <string name="pomodoro_rest_title">Пора отдохнуть</string>
+    <string name="pomodoro_break_over_title">Перерыв окончен</string>
+    <string name="pomodoro_round_done_title">Круг помодоро пройден</string>
+    <string name="pomodoro_round_done_text">Начать новый помодоро или закончить?</string>
+    <string name="pomodoro_next_short_break">Короткий перерыв · %1$s</string>
+    <string name="pomodoro_next_long_break">Длинный перерыв · %1$s</string>
+    <string name="pomodoro_next_focus">Фокус · %1$s</string>
+    <string name="pomodoro_start_break">Начать перерыв</string>
+    <string name="pomodoro_start_focus">Начать фокус</string>
+    <string name="pomodoro_start_new">Новый помодоро</string>
+    <string name="pomodoro_focus_started">Фокус начался</string>
+    <string name="pomodoro_break_started">Короткий перерыв начался</string>
+    <string name="pomodoro_long_break_started">Длинный перерыв начался</string>
+    <string name="pomodoro_until">до %1$s</string>
+    <string name="pomodoro_exact_alarms_text">Конец фазы может прийти на несколько минут позже. Разрешите точные будильники, чтобы таймер звонил вовремя.</string>
+    <string name="pomodoro_exact_alarms_allow">Разрешить</string>
+    <string name="pomodoro_summary_title">Отличная работа!</string>
+    <string name="pomodoro_summary_text">Вы сосредоточенно работали %1$s.</string>
+    <string name="pomodoro_summary_sessions">Сессии</string>
+    <string name="pomodoro_summary_focus_minutes">Минуты фокуса</string>
+    <string name="pomodoro_series_done">Серия завершена. Впереди длинный перерыв.</string>
+    <!-- Бэкап -->
+    <string name="settings_data">Данные</string>
+    <string name="settings_about">О приложении</string>
+    <string name="about_privacy_policy">Политика конфиденциальности</string>
+    <string name="about_privacy_settings">Настройки конфиденциальности</string>
+    <string name="about_privacy_policy_url">https://sneznaev.github.io/ru/privacy/</string>
+    <string name="about_crash_reports">Отправлять отчёты о сбоях</string>
+    <string name="about_crash_reports_help">Если приложение упадёт, нам уйдёт короткий технический отчёт: где сломался код, модель телефона и версия Android. Ни активностей, ни времени — ваши записи остаются на телефоне. Отчёты помогают нам находить и исправлять ошибки. Выключение срабатывает со следующего запуска приложения.</string>
+    <string name="about_developer">О нас</string>
+    <string name="about_developer_url">https://sneznaev.github.io/ru/about/</string>
+    <string name="about_licenses">Лицензии</string>
+    <string name="about_contact">Написать нам</string>
+    <string name="about_rate">Оценить в Google Play</string>
+    <string name="about_contact_url">https://sneznaev.github.io/ru/contact/</string>
+    <string name="feedback_subject">Timespan %1$s — отзыв</string>
+    <string name="feedback_body">\n\n—\nТелефон: %1$s\nAndroid %2$s</string>
+    <string name="backup_about">Файл со всеми делами, историей, помодоро и настройками. Храните его где удобно — на телефоне или в облаке. Больше данные никуда не уходят.</string>
+    <string name="backup_save">Сохранить в файл</string>
+    <string name="backup_restore">Восстановить из файла</string>
+    <string name="backup_saved">Данные сохранены в файл</string>
+    <string name="backup_restored">Данные восстановлены</string>
+    <string name="backup_restore_title">Восстановить из файла?</string>
+    <string name="backup_restore_text">Всё, что сейчас записано в приложении, заменится данными из файла. Вернуть нынешние данные будет нельзя — сохраните их сначала в файл, если нужно.</string>
+    <string name="backup_restore_confirm">Восстановить</string>
+    <string name="backup_not_backup">Это не файл бэкапа Timespan.</string>
+    <string name="backup_newer">Файл сохранён более новой версией приложения. Обновите Timespan и попробуйте снова.</string>
+    <string name="backup_broken">Файл бэкапа повреждён — данные в нём противоречат друг другу. Ничего не изменено.</string>
+    <string name="error_backup_save_failed">Не удалось записать файл. Попробуйте другое место.</string>
+    <string name="error_backup_restore_failed">Не удалось восстановить данные. Ничего не изменено.</string>
+    <string name="backup_too_big">Файл слишком большой для бэкапа Timespan — похоже, выбран не тот файл.</string>
+    <string name="backup_restored_notes">Данные восстановлены. %1$s</string>
+    <string name="backup_note_settings">Часть настроек не подошла этой версии и осталась по умолчанию.</string>
+    <string name="backup_note_sounds">Мелодии помодоро выберите заново: на другом телефоне они могут быть другими.</string>
+    <string name="backup_note_sounds_and_noise">Мелодии помодоро и свой файл шума выберите заново: на другом телефоне они могут быть другими.</string>
+    <string name="backup_note_noise">Свой файл шума выберите заново: на другом телефоне его может не быть.</string>
+    <plurals name="backup_note_zones">
+        <item quantity="one">У %1$d записи часовой пояс, неизвестный этому телефону, — взят пояс телефона.</item>
+        <item quantity="few">У %1$d записей часовой пояс, неизвестный этому телефону, — взят пояс телефона.</item>
+        <item quantity="many">У %1$d записей часовой пояс, неизвестный этому телефону, — взят пояс телефона.</item>
+        <item quantity="other">У %1$d записи часовой пояс, неизвестный этому телефону, — взят пояс телефона.</item>
+    </plurals>
+    <string name="backup_restored_partial">История восстановлена, но не удалось: %1$s. Попробуйте восстановить ещё раз.</string>
+    <string name="backup_part_icons">картинки</string>
+    <string name="backup_part_marks">служебные отметки</string>
+    <string name="backup_part_settings">настройки</string>
+    <string name="backup_part_days">пересчёт дней</string>
+    <string name="backup_part_language">язык</string>
+    <string name="backup_saved_missing_picture">Данные сохранены. Картинка помодоро не нашлась — после восстановления будет помидорка.</string>
+    <string name="backup_saved_missing_icons">Данные сохранены. Картинок не нашлось: %1$s — у этих активностей будет иконка по умолчанию (сердце).</string>
+    <string name="error_backup_export_failed">Не удалось собрать данные для бэкапа. Файл не сохранён.</string>
+    <string name="error_backup_unreadable">Файл не открылся — выберите его снова.</string>
+    <string name="error_backup_no_picker">На телефоне нет окна выбора файлов.</string>
+    <!-- Похвала -->
+    <string name="error_evening_summary_failed">Не удалось показать итог дня.</string>
+    <string name="evening_summary_title">Итог дня</string>
+    <string name="evening_summary_line">%1$s — %2$s · %3$s</string>
+    <string name="evening_summary_total">Всего %1$s</string>
+    <string name="channel_day_summary">Итог дня</string>
+    <string name="channel_day_summary_description">Сводка дня, когда вы переходите в сон</string>
+    <string name="praise_morning_title">С добрым утром!</string>
+    <string name="praise_yesterday">Вчера</string>
+    <string name="praise_quote_title">Цитата дня</string>
+    <string name="praise_good_night_title">Спокойной ночи!</string>
+    <string name="praise_good_night_ok">Ложусь</string>
+    <string name="praise_slept_title">Вы выспались!</string>
+    <string name="praise_slept_text">%1$s сна. Хорошего дня!</string>
+    <string-array name="praise_support">
+        <item>У вас всё получится!</item>
+        <item>Вы справитесь!</item>
+        <item>Шаг за шагом — ближе к цели!</item>
+        <item>Начать — уже половина дела!</item>
+        <item>Пусть всё идёт легко!</item>
+        <item>Пусть удача будет с вами!</item>
+        <item>Так держать!</item>
+        <item>Вы молодец!</item>
+        <item>Вы двигаетесь в правильном направлении!</item>
+        <item>Вам всё по плечу!</item>
+        <item>Главное — двигаться вперёд!</item>
+        <item>Маленькие шаги — большие перемены!</item>
+        <item>У вас всё под контролем!</item>
+        <item>Сосредоточьтесь — и всё сложится!</item>
+        <item>Пусть это время пройдёт с пользой!</item>
+        <item>Двигайтесь в своём темпе!</item>
+        <item>Сегодня — отличный день для этого!</item>
+    </string-array>
+    <string name="praise_go">Вперёд!</string>
+    <string-array name="praise_quotes">
+        <item>«Жизнь похожа на езду на велосипеде. Чтобы сохранить равновесие, нужно продолжать двигаться»\n— Альберт Эйнштейн</item>
+        <item>«Если ты ещё не можешь делать великие дела, делай маленькие дела великолепно»\n— Наполеон Хилл</item>
+        <item>«Неосмысленная жизнь не стоит того, чтобы жить»\n— Сократ</item>
+        <item>«Ваше время ограничено, не тратьте его, живя чужой жизнью»\n— Стив Джобс</item>
+        <item>«Удача поджидает тех, кто готов ухватиться за представившуюся возможность»\n— Джордж Сэмюэль Клейсон</item>
+        <item>«Если человек уверенно идёт навстречу своей мечте и старается жить той жизнью, какую себе представлял, его ждёт успех, какого не ждёшь в обычные часы»\n— Генри Дэвид Торо</item>
+        <item>«Делай что можешь, с тем, что у тебя есть, там, где ты есть»\n— Теодор Рузвельт</item>
+        <item>«Всегда опирайтесь на мысль о том, что ваше собственное решение добиться успеха намного важнее всего другого»\n— Авраам Линкольн</item>
+        <item>«Опыт — имя, которое каждый даёт своим ошибкам»\n— Оскар Уайльд</item>
+        <item>«Семь раз упади — восемь раз поднимись»\n— Японская пословица</item>
+        <item>«Невозможно открыть новую землю, не решившись сразу же и надолго потерять из виду всякие берега»\n— Андре Жид</item>
+        <item>«Мы не потому не осмеливаемся, что трудно, — трудно оттого, что мы не осмеливаемся»\n— Сенека</item>
+        <item>«Судите о каждом дне не по урожаю, который собрали, а по семенам, которые посеяли»\n— Уильям Артур Уорд</item>
+        <item>«Наша величайшая слава не в том, чтобы никогда не падать, а в том, чтобы подниматься каждый раз, когда падаем»\n— Оливер Голдсмит</item>
+        <item>«Терпение и время дают больше, чем сила или ярость»\n— Жан де Лафонтен</item>
+        <item>«Чтобы пройти тысячу вёрст, нужно начать ходьбу с одного шага»\n— Лао-цзы</item>
+        <item>«Нет великого таланта без великой воли»\n— Оноре де Бальзак</item>
+        <item>«Побеждающий других силён, а побеждающий самого себя могуществен»\n— Лао-цзы</item>
+        <item>«Что не убивает меня, то делает меня сильнее»\n— Фридрих Ницше</item>
+    </string-array>
+    <string name="pomodoro_done">Готово</string>
+    <string name="pomodoro_switch_title">Идёт помодоро</string>
+    <string name="pomodoro_switch_text">Прервать фокус или продолжить?</string>
+    <string name="pomodoro_switch_sleep_text">Вы переходите в сон. Прервать помодоро?</string>
+    <string name="pomodoro_switch_continue">Продолжить</string>
+    <string name="pomodoro_switch_interrupt">Прервать</string>
+    <string name="pomodoro_skip">Пропустить перерыв</string>
+    <string name="pomodoro_notifications_off_text">Уведомления выключены — пока приложение закрыто, о конце фазы не узнать.</string>
+    <string name="stats_focus_with_pomodoros">%1$s · фокус %2$s</string>
+    <string name="stats_focus_only">Фокус %1$s</string>
+    <!-- TalkBack: ряд помидорок в статистике -->
+    <plurals name="stats_pomodoro_count">
+        <item quantity="one">%1$d помидорка</item>
+        <item quantity="few">%1$d помидорки</item>
+        <item quantity="many">%1$d помидорок</item>
+        <item quantity="other">%1$d помидорки</item>
+    </plurals>
+    <string name="pomodoro_phase_paused">%1$s (пауза)</string>
+    <string name="settings_general">Общие</string>
+    <string name="settings_week_start">Начало недели</string>
+    <string name="action_expand">Развернуть</string>
+    <string name="action_collapse">Свернуть</string>
+    <string name="pomodoro_section_time">Время</string>
+    <string name="pomodoro_section_auto_start">Автостарт</string>
+    <string name="pomodoro_section_signals">Сигналы о смене фазы</string>
+    <string name="pomodoro_section_screen">Экран · вид циферблата</string>
+    <string name="pomodoro_picture">Картинка</string>
+    <string name="pomodoro_picture_hint">Под таймером (кроме песочных часов)</string>
+    <string name="pomodoro_picture_pick">Выбрать фото</string>
+    <string name="pomodoro_picture_reset">Вернуть помидорку</string>
+    <string name="pomodoro_auto_start_breaks">Перерывы</string>
+    <string name="pomodoro_auto_start_breaks_help">Перерыв автоматически начнётся после фокуса, чтобы вам не пришлось нажимать кнопку вручную.</string>
+    <string name="pomodoro_auto_start_focus">Следующий помодоро</string>
+    <string name="pomodoro_auto_start_focus_help">Следующий помодоро серии автоматически начнётся после короткого перерыва. После длинного перерыва приложение всегда спросит, начинать ли новый круг.</string>
+    <string name="pomodoro_signal_sound">Звук</string>
+    <string name="pomodoro_signal_vibration">Вибрация</string>
+    <string name="pomodoro_sound_focus">Мелодия начала фокуса</string>
+    <string name="pomodoro_sound_break">Мелодия начала перерыва</string>
+    <string name="pomodoro_sound_default">Звук уведомлений по умолчанию</string>
+    <string name="pomodoro_sound_picker_title">Мелодия</string>
+    <string name="pomodoro_keep_screen_on">Держать экран включённым</string>
+    <string name="pomodoro_keep_screen_on_help">Экран не гаснет, пока идёт помодоро и приложение открыто.</string>
+    <string name="pomodoro_signal_sound_help">Короткая мелодия в момент смены фазы. Играет и когда приложение открыто, и когда закрыто.</string>
+    <string name="pomodoro_signal_vibration_help">Телефон коротко вибрирует в момент смены фазы.</string>
+    <string name="pomodoro_notifications_help">Беззвучный текст о смене фазы. Если приложение закрыто — среди уведомлений телефона, с кнопками «Начать перерыв» и «Закончить»; если открыто — строкой внизу экрана. Звук и вибрация настраиваются отдельно.</string>
+    <string name="pomodoro_face_arc">Дуга</string>
+    <string name="pomodoro_face_grid">Сетка</string>
+    <string name="pomodoro_face_hourglass">Песочные часы</string>
+    <string name="error_noise_failed">Не удалось включить фоновый шум.</string>
+    <string name="pomodoro_section_noise">Фоновый шум</string>
+    <string name="pomodoro_noise_file">Свой файл</string>
+    <string name="pomodoro_noise_file_name">Файл: %1$s</string>
+    <string name="pomodoro_noise_file_pick">Другой</string>
+    <string name="error_noise_file_keep">Не удалось открыть файл для шума. Выберите его ещё раз.</string>
+    <string name="error_noise_file_gone">Файл для шума не открылся — его удалили или переместили. Выберите его снова в настройках помодоро.</string>
+    <string name="error_sleep_trim_failed">Не удалось поправить забытый сон (дольше суток): лишнее время должно стать «%1$s». Попробуем при следующем открытии приложения.</string>
+    <string name="error_days_recompute_failed">Не удалось пересчитать дни по новому правилу. Статистика старых дней может быть неточной; попробуем при следующем запуске.</string>
+    <string name="pomodoro_noise_in_breaks">И в перерывах тоже</string>
+    <string name="pomodoro_noise_yielded">Шум замолчал: заиграл звук другого приложения.</string>
+    <string name="pomodoro_noise_resume">Включить шум</string>
+    <string name="pomodoro_noise">Шум во время фокуса</string>
+    <string name="pomodoro_noise_help">Шум играет во время фокуса (с галочкой «И в перерывах тоже» — и в перерывах) и смолкает на паузе — даже если приложение закрыто. Заиграл звук другого приложения — шум уступает; включить снова — кнопкой на экране помодоро. Громкость — кнопками громкости телефона. Белый шипит, розовый мягче, коричневый — глухой гул; голубой ярче белого, фиолетовый почти свистит; серый на слух ровный; зелёный — средние частоты, как фон леса; дождь — с редкими каплями; ветер — с порывами.</string>
+    <string name="pomodoro_noise_off">Выкл</string>
+    <string name="pomodoro_noise_white">Белый</string>
+    <string name="pomodoro_noise_pink">Розовый</string>
+    <string name="pomodoro_noise_brown">Коричневый</string>
+    <string name="pomodoro_noise_blue">Голубой</string>
+    <string name="pomodoro_noise_violet">Фиолетовый</string>
+    <string name="pomodoro_noise_grey">Серый</string>
+    <string name="pomodoro_noise_green">Зелёный</string>
+    <string name="pomodoro_noise_rain">Дождь</string>
+    <string name="pomodoro_noise_wind">Ветер</string>
+    <string name="pomodoro_section_focus_mode">Режим фокуса</string>
+    <string name="pomodoro_strict_mode">Строгий режим</string>
+    <string name="pomodoro_strict_mode_help">Полная отдача: во время фокуса без пауз. Если уйти в другое приложение, на возвращение есть 10 секунд, иначе сессия отменяется. Погасший или заблокированный экран не считается — телефон можно положить.</string>
+    <string name="pomodoro_strict_warning_title">Вернитесь к фокусу</string>
+    <string name="pomodoro_strict_warning_text">Строгий режим: через %1$d с сессия будет отменена</string>
+    <string name="pomodoro_strict_cancelled_title">Сессия отменена</string>
+    <string name="pomodoro_strict_cancelled_text">Вы вышли из приложения во время фокуса в строгом режиме</string>
+    <string name="error_focus_dnd_failed">Не удалось переключить режим «Не беспокоить» телефона.</string>
+    <string name="pomodoro_dnd">Не беспокоить</string>
+    <string name="pomodoro_dnd_help">Приглушает другие приложения, пока вы сфокусированы: телефон переходит в режим «Только важные» (звонки и будильники, разрешённые в настройках телефона, проходят) и после фокуса возвращается обратно. На паузе и в перерыве телефон не приглушается.</string>
+    <string name="pomodoro_dnd_access_needed">Нужен доступ к режиму «Не беспокоить»</string>
+    <string name="pomodoro_dnd_access_hint">Разрешите Timespan в настройках телефона, иначе режим не включится.</string>
+    <string name="error_focus_dnd_left_on">Timespan включил «Не беспокоить» на время фокуса, но доступ к режиму отозван. Выключите режим сами в быстрых настройках.</string>
+    <string name="pomodoro_strict_needs_notifications">Уведомления выключены — предупреждения за 10 секунд не будет видно.</string>
+
+    <!-- Иконки пака: названия для TalkBack (IconPack.kt) -->
+    <string name="pack_smile">Улыбка</string>
+    <string name="pack_heart">Сердце</string>
+    <string name="pack_team">Команда</string>
+    <string name="pack_kids">Дети</string>
+    <string name="pack_baby">Малыш</string>
+    <string name="pack_stroller">Коляска</string>
+    <string name="pack_girl">Девочка</string>
+    <string name="pack_boy">Мальчик</string>
+    <string name="pack_girlface">Лицо девочки</string>
+    <string name="pack_boyface">Лицо мальчика</string>
+    <string name="pack_doll">Кукла</string>
+    <string name="pack_duck">Уточка</string>
+    <string name="pack_toys">Игрушки</string>
+    <string name="pack_cat">Кошка</string>
+    <string name="pack_dog">Собака</string>
+    <string name="pack_run">Бег</string>
+    <string name="pack_walk">Прогулка</string>
+    <string name="pack_hiking">Поход</string>
+    <string name="pack_bicycle">Велосипед</string>
+    <string name="pack_bike">Шоссейный велосипед</string>
+    <string name="pack_swim">Плавание</string>
+    <string name="pack_dumb">Гантель</string>
+    <string name="pack_gymbag">Спортивная сумка</string>
+    <string name="pack_sneaker">Кроссовок</string>
+    <string name="pack_yoga">Йога</string>
+    <string name="pack_asana">Асана</string>
+    <string name="pack_stretch">Растяжка</string>
+    <string name="pack_dance">Танцы</string>
+    <string name="pack_house">Дом</string>
+    <string name="pack_sofa">Диван</string>
+    <string name="pack_bath">Ванна</string>
+    <string name="pack_shower">Душ</string>
+    <string name="pack_handwash">Мытьё рук</string>
+    <string name="pack_toothbrush">Зубная щётка</string>
+    <string name="pack_touch">Маникюр</string>
+    <string name="pack_broom">Веник</string>
+    <string name="pack_washer">Стиральная машина</string>
+    <string name="pack_iron">Утюг</string>
+    <string name="pack_hanger">Вешалка</string>
+    <string name="pack_pot">Кастрюля</string>
+    <string name="pack_cutlery">Вилка и ложка</string>
+    <string name="pack_mug">Кружка</string>
+    <string name="pack_bottle">Бутылка воды</string>
+    <string name="pack_tomato">Помидор</string>
+    <string name="pack_plant">Растение</string>
+    <string name="pack_tools">Инструменты</string>
+    <string name="pack_hammer">Молоток</string>
+    <string name="pack_case">Портфель</string>
+    <string name="pack_vest">Пиджак</string>
+    <string name="pack_laptop">Ноутбук</string>
+    <string name="pack_phone">Телефон</string>
+    <string name="pack_call">Звонок</string>
+    <string name="pack_video">Видеозвонок</string>
+    <string name="pack_chat">Чат</string>
+    <string name="pack_envelope">Конверт</string>
+    <string name="pack_mailpen">Письмо</string>
+    <string name="pack_notes">Заметки</string>
+    <string name="pack_paper">Документ</string>
+    <string name="pack_bills">Счета</string>
+    <string name="pack_trading">Биржевой график</string>
+    <string name="pack_news">Новости</string>
+    <string name="pack_learn">Учёба</string>
+    <string name="pack_gradcap">Шапочка выпускника</string>
+    <string name="pack_book">Книга</string>
+    <string name="pack_reading">Чтение</string>
+    <string name="pack_language">Языки</string>
+    <string name="pack_melody">Музыка</string>
+    <string name="pack_guitar">Гитара</string>
+    <string name="pack_piano">Пианино</string>
+    <string name="pack_sing">Пение</string>
+    <string name="pack_mic">Микрофон</string>
+    <string name="pack_tv">Телевизор</string>
+    <string name="pack_clapper">Хлопушка</string>
+    <string name="pack_theater">Театр</string>
+    <string name="pack_camera">Фотоаппарат</string>
+    <string name="pack_gamepad">Геймпад</string>
+    <string name="pack_brush">Кисть</string>
+    <string name="pack_brush2">Малярная кисть</string>
+    <string name="pack_scissors">Ножницы</string>
+    <string name="pack_yarn">Вязание</string>
+    <string name="pack_wine">Вино</string>
+    <string name="pack_beer">Пиво</string>
+    <string name="pack_shop">Магазин</string>
+    <string name="pack_eshop">Интернет-магазин</string>
+    <string name="pack_basket">Корзина</string>
+    <string name="pack_kraftbag">Пакет</string>
+    <string name="pack_backpack">Рюкзак</string>
+    <string name="pack_car">Машина</string>
+    <string name="pack_car2">Спортивная машина</string>
+    <string name="pack_taxi">Такси</string>
+    <string name="pack_bus">Автобус</string>
+    <string name="pack_train">Поезд</string>
+    <string name="pack_motorcycle">Мотоцикл</string>
+    <string name="pack_scooter">Скутер</string>
+    <string name="pack_plane">Самолёт</string>
+    <string name="pack_compass">Компас</string>
+    <string name="pack_palm">Пальма</string>
+    <string name="pack_doctor">Врач</string>
+    <string name="pack_pills">Таблетки</string>
+    <string name="pack_drop">Капля</string>
+    <string name="pack_fire">Огонь</string>
+    <string name="pack_flower">Цветок</string>
+    <string name="pack_tree">Дерево</string>
+    <string name="pack_moon">Луна</string>
+</resources>

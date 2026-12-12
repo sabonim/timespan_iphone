@@ -103,6 +103,9 @@ fun Duration.toMinutes(): Long = inWholeMinutes
 fun Duration.toMillis(): Long = inWholeMilliseconds
 fun Duration.toHours(): Long = inWholeHours
 
+/** Нулевая ли длительность (как `java.time.Duration.isZero`). */
+val Duration.isZero: Boolean get() = this == Duration.ZERO
+
 fun instantOfEpochMilli(ms: Long): Instant = Instant.fromEpochMilliseconds(ms)
 
 /**

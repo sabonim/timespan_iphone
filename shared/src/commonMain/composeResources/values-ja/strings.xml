@@ -1,0 +1,790 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Общие действия -->
+    <string name="action_next">次へ</string>
+    <string name="action_back">戻る</string>
+    <string name="action_save">保存</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_add">追加</string>
+    <string name="action_edit">編集</string>
+    <string name="action_delete">削除</string>
+    <string name="action_increase">遅くする</string>
+    <string name="action_decrease">早くする</string>
+
+    <!-- Ошибки -->
+    <string name="error_save_failed">保存できませんでした。もう一度お試しください。</string>
+    <string name="error_load_failed">データを読み込めませんでした。</string>
+    <string name="error_switch_failed">アクティビティを切り替えられませんでした。もう一度お試しください。</string>
+
+    <!-- Длительности (DurationFormatter) -->
+    <string name="duration_less_than_minute">1分未満</string>
+    <string name="duration_minutes">%1$d\u2060分</string>
+    <string name="duration_hours">%1$d\u2060時\u2060間</string>
+    <string name="duration_hours_minutes">%1$d\u2060時\u2060間%2$d\u2060分</string>
+
+    <!-- Онбординг -->
+    <string name="onboarding_welcome_title">こんにちは！Timespanです</string>
+    <string name="onboarding_welcome_text">今していることをタップするだけで、時間を記録します。1～2日で、時間を何に使っているかが見えてきます。</string>
+    <string name="onboarding_pick_title">毎日、何をしていますか？</string>
+    <string name="onboarding_pick_text">普段のアクティビティを選んでください。あとから長押しすると、編集や削除ができます。</string>
+    <string name="onboarding_add_custom">自分で追加</string>
+    <string name="onboarding_flags_title">アクティビティの設定</string>
+    <string name="onboarding_flags_text">睡眠から目覚めると新しい1日が始まります。「連続記録」は続けた日数を数え、節目をお祝いします。「応援」はひと押しがほしいときに。始めると、応援メッセージと名言が届きます。</string>
+    <string name="onboarding_start">始める</string>
+
+    <!-- Главный экран -->
+    <string name="freedom">自由時間</string>
+    <string name="freedom_button">%1$s：記録を止める</string>
+    <string name="tracker_empty_title">今、何をしていますか？</string>
+    <string name="tracker_empty_text">下のアイコンをタップすると、すぐに計測が始まります。</string>
+    <string name="tracker_since">%1$sから</string>
+    <string name="tracker_started_ago">%1$s前に開始</string>
+    <string name="tracker_pick_start">時刻を選択…</string>
+    <string name="start_dialog_title">「%1$s」はいつ始めましたか？</string>
+    <string name="start_mode_time">時刻</string>
+    <string name="start_mode_minutes">何分前</string>
+    <string name="start_minutes_label">何分前か</string>
+    <string name="start_preview">%1$sに開始（%2$s前）</string>
+    <string name="start_preview_clamped">前のアクティビティが始まった時刻です</string>
+    <string name="action_start">開始</string>
+
+    <!-- Активности -->
+    <string name="activities_title">マイアクティビティ</string>
+    <string name="activities_add">新しいアクティビティ</string>
+    <string name="activities_archive">アーカイブ</string>
+    <string name="activities_freedom_section">記録していないとき</string>
+    <string name="activity_new_title">新しいアクティビティ</string>
+    <string name="activity_edit_title">アクティビティ</string>
+    <string name="activity_name">名前</string>
+    <string name="activity_change_emoji">アイコンを変更</string>
+    <string name="icon_tab_pack">アイコン</string>
+    <string name="icon_tab_emoji">絵文字</string>
+    <string name="icon_tab_sticker">ステッカー</string>
+    <string name="icon_tab_photo">写真</string>
+    <string name="icon_sticker_hint">Gboardで入力欄に絵文字を2つ入力すると、キーボードの上にEmoji Kitchenの組み合わせが表示されます。好きなものをタップすると、それがアイコンになります。</string>
+    <string name="icon_sticker_field">絵文字またはステッカー</string>
+    <string name="icon_photo_hint">写真を選んだら、指で動かしたり拡大したりしてください。円の中がアイコンになります。</string>
+    <string name="icon_photo_pick">写真を選択</string>
+    <string name="photo_crop_title">写真の位置を調整</string>
+    <string name="photo_crop_hint">指でドラッグして動かし、2本の指で広げると拡大できます。</string>
+    <string name="error_photo_unreadable">写真を開けませんでした。もう一度選択してください。</string>
+    <string name="icon_draft_lost">選んだ画像は保存されませんでした。もう一度選択してください。</string>
+    <string name="error_icon_failed">画像を保存できませんでした。もう一度お試しください。</string>
+    <string name="error_no_photo_picker">このスマートフォンには写真の選択機能がありません。</string>
+    <string name="activity_color">枠の色</string>
+    <!-- Названия цветов дела — для TalkBack (кружки палитры) -->
+    <string name="color_red">赤</string>
+    <string name="color_orange">オレンジ</string>
+    <string name="color_amber">アンバー</string>
+    <string name="color_lime">ライム</string>
+    <string name="color_green">緑</string>
+    <string name="color_teal">ティール</string>
+    <string name="color_cyan">シアン</string>
+    <string name="color_sky">空色</string>
+    <string name="color_blue">青</string>
+    <string name="color_indigo">藍色</string>
+    <string name="color_violet">紫</string>
+    <string name="color_pink">ピンク</string>
+    <string name="color_brown">茶色</string>
+    <string name="color_slate">スレートグレー</string>
+    <string name="activity_archive">アーカイブに移動</string>
+    <string name="activity_unarchive">アーカイブから戻す</string>
+    <string name="activity_archive_hint">このアクティビティには履歴があるため削除できません。アーカイブしたアクティビティも統計には残ります。</string>
+    <string name="activity_freedom_hint">何も記録していない時間です。リマインダーは届きませんが、統計には表示されます。名前、アイコン、色は変更できます。</string>
+    <string name="activity_delete_confirm">このアクティビティを削除しますか？</string>
+    <string name="activity_remove_delete_title">「%1$s」を削除しますか？</string>
+    <string name="activity_remove_archive_title">「%1$s」をアーカイブに移動しますか？</string>
+    <string name="flag_sleep">睡眠</string>
+    <string name="flag_sleep_hint">起きると新しい1日が始まります。睡眠中はリマインダーが届きません</string>
+    <string name="flag_support">応援</string>
+    <string name="flag_support_hint">ひと押しがほしいときに。始めると、応援メッセージと名言が届きます</string>
+    <string name="flag_support_short">応援</string>
+    <!-- Галочка в строке дела для TalkBack: «Sleep: Reading» -->
+    <string name="flag_for_activity">%1$s：%2$s</string>
+    <string name="activity_flags_title">オプション</string>
+    <string name="activities_how_title">使い方</string>
+    <string name="activities_how_text">睡眠から目覚めると新しい1日が始まります。「連続記録」は続けた日数を数え、節目をお祝いします。「応援」はひと押しがほしいときに。始めると、応援メッセージと名言が届きます。アイコンをタップすると枠の色を変更できます。</string>
+    <plurals name="activities_total">
+        <item quantity="other">全%1$d件のアクティビティ</item>
+    </plurals>
+    <string name="unsaved_title">変更を保存しますか？</string>
+    <string name="unsaved_discard">破棄</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">設定</string>
+    <string name="settings_theme">テーマ</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="settings_language">言語</string>
+    <string name="language_system">システム</string>
+    <string name="settings_timer_style">タイマー</string>
+    <string name="timer_style_digital">hh:mm:ss</string>
+    <string name="timer_style_ring">リング</string>
+    <string name="timer_style_clock">時計</string>
+    <string name="timer_style_words">シンプル</string>
+    <!-- Clocks shared by the timer and pomodoro (user's mockup) -->
+    <string name="clock_dots">ドット</string>
+    <string name="clock_worms">ワーム</string>
+    <string name="clock_steps">ステップ</string>
+    <string name="clock_drums">ドラム</string>
+    <string name="clock_flip">パタパタ</string>
+    <string name="clock_label_hours">時</string>
+    <string name="clock_label_minutes">分</string>
+    <string name="clock_label_seconds">秒</string>
+    <string name="settings_day_boundary">1日の始まり</string>
+    <string name="settings_day_boundary_hint">睡眠が記録されていない場合のみ使われます。記録されていれば、起きた時刻から1日が始まります。</string>
+    <string name="settings_sleep_goal">睡眠の目標</string>
+    <string name="settings_sleep_goal_hint">睡眠の統計をこの目標と比べます。</string>
+
+    <!-- Готовый набор активностей -->
+    <string name="preset_toilet">トイレ</string>
+    <string name="preset_shower">シャワー</string>
+    <string name="preset_workout">筋トレ</string>
+    <string name="preset_yoga">ヨガ</string>
+    <string name="preset_run">ランニング</string>
+    <string name="preset_bicycle">サイクリング</string>
+    <string name="preset_swim">水泳</string>
+    <string name="preset_cooking">料理</string>
+    <string name="preset_eating">食事</string>
+    <string name="preset_coffee">コーヒー</string>
+    <string name="preset_music">音楽</string>
+    <string name="preset_feed">SNS</string>
+    <string name="preset_tv">テレビ・動画</string>
+    <string name="preset_games">ゲーム</string>
+    <string name="preset_reading">読書</string>
+    <string name="preset_study">勉強</string>
+    <string name="preset_languages">語学</string>
+    <string name="preset_work">仕事</string>
+    <string name="preset_computer">パソコン</string>
+    <string name="preset_meeting">会議</string>
+    <string name="preset_call">電話</string>
+    <string name="preset_driving">運転</string>
+    <string name="preset_transport">通勤・移動</string>
+    <string name="preset_walk">散歩</string>
+    <string name="preset_shopping">買い物</string>
+    <string name="preset_cleaning">掃除</string>
+    <string name="preset_laundry">洗濯</string>
+    <string name="preset_kids">子育て</string>
+    <string name="preset_pet">ペット</string>
+    <string name="preset_friends">友だち</string>
+    <string name="preset_hobby">趣味</string>
+    <string name="preset_health">健康</string>
+    <string name="preset_rest">休憩</string>
+    <string name="preset_sleep">睡眠</string>
+    <!-- Уведомления (этап 2) -->
+    <string name="error_notifications_failed">通知を更新できませんでした。</string>
+    <string name="error_open_settings_failed">システム設定を開けませんでした。</string>
+    <string name="error_open_page_failed">ページを開けませんでした。</string>
+    <string name="channel_ongoing">現在のアクティビティ</string>
+    <string name="channel_ongoing_description">通知シェードのタイマーとすばやく切り替えるボタン</string>
+    <string name="channel_reminders">リマインダー</string>
+    <string name="channel_reminders_description">設定した間隔で「まだ続けていますか？」と確認します</string>
+    <string name="channel_problems">エラー</string>
+    <string name="channel_problems_description">アプリを閉じている間に問題が起きた場合</string>
+    <string name="problem_title">問題が発生しました</string>
+    <string name="morning_title">☀️ 新しい1日の始まりです！</string>
+    <string name="morning_text">最初のアクティビティをタップして、記録を始めましょう</string>
+    <string name="reminder_title">%1$s：まだ続けていますか？</string>
+    <string name="reminder_text">%1$s・%2$s経過</string>
+    <string name="reminder_yes">はい</string>
+    <string name="reminder_change">切り替え</string>
+    <string name="ongoing_text_quiet">%1$s・%2$s</string>
+
+    <!-- Не беспокоить -->
+    <string name="dnd_title">リマインダー停止</string>
+    <string name="dnd_menu_header">リマインダーを止める</string>
+    <string name="dnd_hour_1">1時間</string>
+    <string name="dnd_hour_2">2時間</string>
+    <string name="dnd_hour_3">3時間</string>
+    <string name="dnd_until_switch">アクティビティを切り替えるまで</string>
+    <string name="dnd_until_morning">朝まで</string>
+    <string name="dnd_until_time_menu">%1$sまで</string>
+    <string name="dnd_off">リマインダーを再開</string>
+    <string name="dnd_until_time">🔕 %1$sまで</string>
+    <string name="dnd_until_switch_short">🔕 切り替えまで</string>
+    <string name="dnd_keep_title">リマインダーを止めたままにしますか？</string>
+    <string name="dnd_keep_text">リマインダーは%1$sまで止まっています。新しいアクティビティでも止めたままにしますか？</string>
+    <string name="dnd_keep_yes">止めたままにする</string>
+    <string name="dnd_keep_no">再開する</string>
+
+    <!-- Просьба включить уведомления -->
+    <string name="notifications_banner_text">通知がオフです。通知シェードにタイマーが表示されず、リマインダーも届きません。</string>
+    <string name="notifications_banner_enable">オンにする</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_ok">OK</string>
+    <string name="onboarding_notify_title">通知シェードにタイマー</string>
+    <string name="onboarding_notify_text">通知を許可してください。タイマーとすばやく切り替えるボタンが通知シェードに表示され、ときどき「まだ続けていますか？」とお尋ねします。</string>
+    <string name="onboarding_notify_allow">通知を許可</string>
+    <string name="onboarding_notify_granted">通知はオンです ✓</string>
+
+    <!-- Настройки уведомлений -->
+    <string name="settings_notifications">通知</string>
+    <string name="settings_reminders">確認の間隔</string>
+    <string name="reminders_off">オフ</string>
+    <string name="settings_wake_time">起床時刻</string>
+    <string name="settings_wake_time_hint">朝のあいさつと、リマインダーを「朝まで」止めるときに使われます</string>
+    <string name="settings_morning_prompt">朝のあいさつ</string>
+    <string name="settings_morning_prompt_hint">起床時刻にまだ睡眠中か、何も記録していない場合、最初のアクティビティを記録するよう通知します</string>
+    <string name="settings_notifications_off">通知がオフです</string>
+    <string name="settings_notifications_trouble">リマインダーが届かない場合</string>
+
+    <!-- Если напоминания не приходят -->
+    <string name="help_notifications_title">1. 通知</string>
+    <string name="help_notifications_on">オン ✓</string>
+    <string name="help_notifications_off">オフ：通知シェードにタイマーが表示されず、リマインダーも届きません</string>
+    <string name="help_open_notification_settings">通知設定を開く</string>
+    <string name="help_battery_title">2. バッテリーの最適化</string>
+    <string name="help_battery_text">Androidがアプリを休止させ、リマインダーが遅れることがあります。一覧でTimespanを探し、「最適化しない」を選んでください。</string>
+    <string name="help_battery_ok">Timespanは制限されていません ✓</string>
+    <string name="help_open_battery_settings">バッテリー設定を開く</string>
+    <string name="help_vendor_title">3. メーカー独自の設定</string>
+    <string name="help_vendor_text">機種によっては、アプリが自動的に終了されることがあります。お使いのメーカーを探してください：</string>
+    <string name="help_vendor_oneplus">OnePlus：「設定」→「バッテリー」→「バッテリーの最適化」→「Timespan」→「最適化しない」。最近使ったアプリの画面で、Timespanをロックしてください（鍵のアイコン）。</string>
+    <string name="help_vendor_xiaomi">Xiaomi、Redmi、POCO：「設定」→「アプリ」→「アプリを管理」→「Timespan」→「自動起動」をオン。「アプリバッテリーセーバー」→「制限なし」。</string>
+    <string name="help_vendor_huawei">Huawei、Honor：「設定」→「バッテリ」→「アプリ起動」→「Timespan」→「自動的に管理」をオフにして、3つのスイッチをすべてオン。</string>
+    <string name="help_vendor_samsung">Samsung：「設定」→「アプリ」→「Timespan」→「バッテリー」→「制限なし」。</string>
+    <string name="help_vendor_more">その他の機種：%1$s</string>
+    <!-- Статистика (этап 3) -->
+    <string name="stats_title">統計</string>
+    <string name="stats_today">今日</string>
+    <string name="stats_yesterday">昨日</string>
+    <string name="stats_previous_day">前の日</string>
+    <string name="stats_next_day">次の日</string>
+    <string name="stats_previous_week">前の週</string>
+    <string name="stats_next_week">次の週</string>
+    <string name="stats_previous_month">前の月</string>
+    <string name="stats_next_month">次の月</string>
+    <string name="stats_open_summary">概要を開く</string>
+    <string name="stats_no_data">まだ記録がありません。メイン画面でアクティビティをタップすると、ここに統計が表示されます。</string>
+    <string name="stats_empty_day">この日の記録はありません。</string>
+    <string name="stats_total">合計</string>
+    <string name="stats_wake_up">%1$sに起床</string>
+    <string name="stats_percent">%1$d%</string>
+    <string name="stats_percent_below_one">&lt;1%</string>
+    <string name="stats_timeline">タイムライン</string>
+    <string name="stats_day_pomodoros">ポモドーロ：%1$d回・集中%2$s</string>
+    <string name="stats_interval">%1$s～%2$s</string>
+    <string name="stats_now">現在</string>
+    <!-- Меню статистики: верхний ряд — о чём, второй — за какое время или в каком виде -->
+    <string name="stats_section_general">全体</string>
+    <string name="stats_section_activity">活動</string>
+    <string name="stats_section_sleep">睡眠</string>
+    <string name="stats_view_day">日</string>
+    <string name="stats_view_week">週</string>
+    <string name="stats_view_month">月</string>
+    <string name="stats_view_all_days">履歴</string>
+    <string name="activity_view_summary">概要</string>
+    <string name="activity_view_year">年</string>
+    <string name="stats_load_more">さらに前を表示</string>
+    <!-- «Активность»: календарь месяца и карта года -->
+    <string name="day_activity">%1$s %2$s</string>
+    <!-- Запятая между делами в списке: в арабском своя — «،» -->
+    <string name="list_separator">、</string>
+    <string name="calendar_summary">%1$s・合計%2$s</string>
+    <plurals name="calendar_days">
+        <item quantity="other">%1$d\u2060日</item>
+    </plurals>
+    <string name="calendar_none">まだ記録された日はありません</string>
+    <string name="calendar_less">少ない</string>
+    <string name="calendar_more">多い</string>
+    <!-- Сравнение с прошлым периодом («Неделя», «Месяц») -->
+    <string name="compare_week">矢印は前の週との比較です</string>
+    <string name="compare_month">矢印は前の月との比較です</string>
+    <string name="compare_week_soon">前の週との比較は%1$sから始まります</string>
+    <string name="compare_month_soon">前の月との比較は%1$sから始まります</string>
+    <!-- Период ещё идёт: сравнение с такой же частью предыдущего — «Arrows compare with October 1–24» -->
+    <string name="compare_same_part">矢印は%1$sとの比較です</string>
+    <string name="change_new">新規</string>
+    <string name="change_more_spoken">%1$s多い</string>
+    <string name="change_less_spoken">%1$s少ない</string>
+    <string name="change_same_spoken">ほぼ同じ</string>
+    <string name="change_new_spoken">今回が初めて</string>
+    <!-- «Сон» -->
+    <string name="sleep_compare">%1$sの夜との比較</string>
+    <string name="sleep_earlier">%1$s早い</string>
+    <string name="sleep_later">%1$s遅い</string>
+    <string name="sleep_same_time">前と同じ</string>
+    <string name="sleep_none">この1か月、睡眠の記録がありません。「マイアクティビティ」でアクティビティに「睡眠」を設定すると、ここに睡眠のリズムが表示されます。</string>
+    <string name="sleep_average">平均</string>
+    <string name="sleep_bed">就寝</string>
+    <string name="sleep_wake">起床</string>
+    <string name="sleep_pattern">リズム</string>
+    <plurals name="sleep_nights">
+        <item quantity="other">%1$d晩</item>
+    </plurals>
+    <string name="sleep_well_rested">よく眠れた夜（%1$s以上）：%2$s</string>
+    <plurals name="sleep_well_rested_nights">
+        <item quantity="other">%2$d晩中%1$d晩</item>
+    </plurals>
+    <string name="sleep_usual_marks">線はいつもの時刻を示しています</string>
+    <string name="sleep_night_spoken">%1$s・%2$sに就寝、%3$sに起床、%4$s</string>
+    <!-- «Сводка» активности -->
+    <string name="summary_total">合計</string>
+    <string name="summary_per_day">記録した日の平均</string>
+    <string name="summary_per_week">1週間あたり</string>
+    <string name="summary_active_days">記録した日</string>
+    <string name="summary_active_days_value">%2$d日中%1$d日</string>
+    <!-- Пояснения к числам «Сводки» по нажатию (решение пользователя 2026-11-25); %1$s — день первой записи: «Oct 8» -->
+    <string name="stats_how_counted">計算方法を表示</string>
+    <string name="summary_total_hint">%1$s以降、このアクティビティに記録されたすべての時間</string>
+    <string name="summary_per_day_hint">合計を、記録した日の数で割った値です。</string>
+    <string name="summary_per_week_hint">合計を、このアクティビティを初めて記録した日からの日数（今日を含む）で割り、7を掛けた値です。</string>
+    <string name="summary_active_days_hint">初めて記録した日からの全日数のうち、このアクティビティを記録した日数です。</string>
+    <string name="summary_weeks">週ごと</string>
+    <plurals name="summary_weeks_count">
+        <item quantity="other">%1$d週間</item>
+    </plurals>
+    <string name="summary_weekdays">曜日ごと</string>
+    <string name="summary_average">平均</string>
+    <string name="summary_hours">時間帯</string>
+    <string name="summary_peak">主に%1$s～%2$s</string>
+    <string name="summary_records">記録</string>
+    <string name="record_longest_session">最長の1回</string>
+    <string name="record_busiest_day">最も長かった日</string>
+    <string name="record_streak">最長の連続記録</string>
+    <string name="record_first">初回の記録</string>
+    <!-- Серии «дней подряд» -->
+    <plurals name="streak_days">
+        <item quantity="other">%1$d\u2060日</item>
+    </plurals>
+    <!-- Число дней коротко — в таблицах серий и рекордов, в календаре дела; вслух — streak_days / calendar_days -->
+    <plurals name="days_short">
+        <item quantity="other">%1$d\u2060日</item>
+    </plurals>
+    <plurals name="streak_in_a_row">
+        <item quantity="other">日連続</item>
+    </plurals>
+    <string name="streak_since">%1$sから</string>
+    <string name="streak_record">最高</string>
+    <string name="streak_record_value">最高：%1$s</string>
+    <string name="streak_spoken">連続記録：%1$d%2$s、最高%3$s</string>
+    <string name="streak_row_spoken">%1$s・%2$s、%3$s</string>
+    <string name="streak_none">連続記録なし</string>
+    <string name="streaks_title">連続記録</string>
+    <string name="streaks_how_title">計算方法</string>
+    <string name="streaks_how_text">連続記録は、アクティビティを%1$s以上行った日が何日続いたかを示します。寝るまでに行えば、記録は途切れません。点は1日を表し、オレンジの点がカウントされた日です。連続記録はどのアクティビティでも「設定」でオンにできます。</string>
+    <string name="streaks_empty">まだ連続記録はありません。</string>
+    <string name="flag_streak">連続記録</string>
+    <!-- Подпись столбца в шапке таблицы галочек (онбординг, «Мои активности»); короче полной, если язык просит -->
+    <string name="flag_streak_short">連続</string>
+    <string name="flag_streak_hint">続けた日数を数え、節目をお祝いします</string>
+    <string name="praise_streak_title">連続%1$d日目！</string>
+    <string name="praise_streak_text">「%1$s」：1日も欠かさず続いています。%2$s</string>
+    <string name="praise_streak_record">最高記録は%1$sです。</string>
+    <string name="praise_streak_best">これまでで最長の連続記録です！</string>
+    <string name="praise_streak_ok">この調子で！</string>
+    <string-array name="month_short">
+        <item>1月</item>
+        <item>2月</item>
+        <item>3月</item>
+        <item>4月</item>
+        <item>5月</item>
+        <item>6月</item>
+        <item>7月</item>
+        <item>8月</item>
+        <item>9月</item>
+        <item>10月</item>
+        <item>11月</item>
+        <item>12月</item>
+    </string-array>
+    <string name="calendar_open_day">この日を開く</string>
+    <string name="calendar_day_description">%1$s・%2$s</string>
+    <string name="calendar_day_empty">記録なし</string>
+    <!-- Правка ленты дня -->
+    <string name="edit_change_activity">アクティビティを変更</string>
+    <string name="edit_move_start">開始時刻を変更</string>
+    <string name="edit_move_end">終了時刻を変更</string>
+    <string name="edit_insert">間にアクティビティを追加…</string>
+    <string name="edit_choose_activity">どのアクティビティですか？</string>
+    <string name="edit_start_title">「%1$s」はいつ始めましたか？</string>
+    <string name="edit_end_title">「%1$s」はいつ終わりましたか？</string>
+    <string name="edit_insert_from_title">「%1$s」：何時から？</string>
+    <string name="edit_insert_to_title">「%1$s」：何時まで？</string>
+    <string name="edit_insert_bounds">%1$s～%2$sの間</string>
+    <string name="edit_confirm_title">以下の記録が削除されます</string>
+    <string name="edit_confirm_text">変更すると、次の記録が上書きされます：</string>
+    <string name="edit_removed_row">%1$s %2$s～%3$s</string>
+    <string name="edit_confirm_yes">変更</string>
+    <string name="edit_rejected_future">その時刻はまだ来ていません</string>
+    <string name="edit_rejected_empty">終了時刻は開始時刻より後にしてください</string>
+    <string name="edit_rejected_no_previous">これより前の記録はありません。開始時刻は早めることしかできません</string>
+    <string name="edit_rejected_outside">%1$s～%2$sの間の時刻にしてください</string>
+    <string name="edit_rejected_running">このアクティビティはまだ続いているため、終了時刻がありません</string>
+    <string name="edit_rejected_gone">この記録は変更されています。もう一度お試しください。</string>
+    <!-- Подписи только для TalkBack (SPEC.md, «Подписи для TalkBack…») -->
+    <string name="action_explain">%1$sについて</string>
+    <string name="action_more">増やす：%1$s</string>
+    <string name="action_less">減らす：%1$s</string>
+    <string name="action_more_actions">その他の操作を表示</string>
+    <string name="edit_session_spoken">編集：%1$s、%2$s～%3$s</string>
+    <string name="pomodoro_chip_spoken">ポモドーロ：残り%1$s</string>
+    <string name="pomodoro_chip_paused_spoken">ポモドーロ一時停止中：残り%1$s</string>
+    <string name="pomodoro_settings_spoken">ポモドーロの設定</string>
+    <string name="pomodoro_allow_dnd_spoken">サイレント モードへのアクセスを許可</string>
+    <string name="pomodoro_allow_exact_alarms_spoken">正確なアラームを許可</string>
+    <string name="pomodoro_noise_file_pick_spoken">ノイズのファイルを変更</string>
+    <string name="dnd_spoken_until">リマインダー停止：%1$sまで</string>
+    <string name="dnd_spoken_until_switch">リマインダー停止：アクティビティを切り替えるまで</string>
+    <string name="dnd_spoken_off">リマインダー：オン</string>
+    <string name="language_spoken">言語：%1$s</string>
+    <string name="activities_move_up">上に移動</string>
+    <string name="activities_move_down">下に移動</string>
+    <string name="pomodoro_settings_title">ポモドーロ</string>
+    <string name="pomodoro_about_title">ポモドーロ・テクニックとは</string>
+    <string name="pomodoro_about_text">ポモドーロ・テクニックは、集中と休憩を交互に繰り返す方法です。集中時間に作業し、そのあと短い休憩か長い休憩をとります。疲れにくくなり、一定のリズムを保てます。</string>
+    <string name="pomodoro_focus">集中</string>
+    <string name="pomodoro_short_break">短い休憩</string>
+    <string name="pomodoro_long_break">長い休憩</string>
+    <string name="pomodoro_long_break_every">長い休憩までの回数</string>
+    <string name="pomodoro_long_break_every_help">この回数のサイクルが終わると長い休憩になります。1サイクルは、集中1回と短い休憩1回です。</string>
+    <plurals name="pomodoro_cycles">
+        <item quantity="other">%1$dサイクル</item>
+    </plurals>
+    <string name="pomodoro_notifications">通知</string>
+    <!-- Таймер помодоро -->
+    <string name="error_pomodoro_failed">ポモドーロを更新できませんでした。もう一度お試しください。</string>
+    <string name="channel_pomodoro">ポモドーロ</string>
+    <string name="channel_pomodoro_description">集中と休憩の終了</string>
+    <string name="pomodoro_idle_title">集中を始めますか？</string>
+    <string name="pomodoro_running_title">集中</string>
+    <string name="pomodoro_paused_title">一時停止中</string>
+    <string name="pomodoro_session">セッション %1$d/%2$d</string>
+    <string name="pomodoro_start">開始</string>
+    <string name="pomodoro_pause">一時停止</string>
+    <string name="pomodoro_resume">再開</string>
+    <string name="pomodoro_stop">停止</string>
+    <string name="pomodoro_finish">終了</string>
+    <string name="pomodoro_rest_title">休憩の時間です</string>
+    <string name="pomodoro_break_over_title">休憩が終わりました</string>
+    <string name="pomodoro_round_done_title">ラウンド完了</string>
+    <string name="pomodoro_round_done_text">新しいポモドーロを始めますか？それとも終了しますか？</string>
+    <string name="pomodoro_next_short_break">短い休憩・%1$s</string>
+    <string name="pomodoro_next_long_break">長い休憩・%1$s</string>
+    <string name="pomodoro_next_focus">集中・%1$s</string>
+    <string name="pomodoro_start_break">休憩を開始</string>
+    <string name="pomodoro_start_focus">集中を開始</string>
+    <string name="pomodoro_start_new">新しいポモドーロ</string>
+    <string name="pomodoro_focus_started">集中を開始しました</string>
+    <string name="pomodoro_break_started">短い休憩を開始しました</string>
+    <string name="pomodoro_long_break_started">長い休憩を開始しました</string>
+    <string name="pomodoro_until">%1$sまで</string>
+    <string name="pomodoro_exact_alarms_text">お知らせが数分遅れることがあります。正確なアラームを許可すると、タイマーが時間どおりに鳴ります。</string>
+    <string name="pomodoro_exact_alarms_allow">許可</string>
+    <string name="pomodoro_summary_title">お疲れさまでした！</string>
+    <string name="pomodoro_summary_text">%1$s集中しました。</string>
+    <string name="pomodoro_summary_sessions">セッション</string>
+    <string name="pomodoro_summary_focus_minutes">集中時間（分）</string>
+    <!-- Две строки окна итогов: сколько работали и «серия завершена» -->
+    <string name="pomodoro_series_done">ラウンド完了。次は長い休憩です。</string>
+    <!-- Бэкап -->
+    <string name="settings_data">データ</string>
+    <!-- «О приложении» (PLAN.md, этап 6а; SPEC.md, «Реклама») -->
+    <string name="settings_about">アプリについて</string>
+    <string name="about_privacy_policy">プライバシー ポリシー</string>
+    <string name="about_privacy_settings">プライバシー設定</string>
+    <!-- Страница политики на сайте — на языке приложения -->
+    <string name="about_privacy_policy_url">https://sneznaev.github.io/privacy/</string>
+    <string name="about_crash_reports">クラッシュレポートを送信</string>
+    <string name="about_crash_reports_help">アプリがクラッシュすると、短い技術的なレポートが送信されます。内容は、コードのどこで問題が起きたか、スマートフォンの機種、Androidのバージョンです。アクティビティや時間は含まれず、記録はスマートフォンの中に残ります。レポートはバグの発見と修正に役立ちます。オフにした場合は、次にアプリを開いたときから反映されます。</string>
+    <string name="about_developer">開発者について</string>
+    <string name="about_developer_url">https://sneznaev.github.io/about/</string>
+    <string name="about_licenses">オープンソース ライセンス</string>
+    <string name="about_contact">お問い合わせ</string>
+    <string name="about_rate">Google Playで評価する</string>
+    <!-- Нет почтовой программы — страница «Написать нам» на сайте, на языке приложения -->
+    <string name="about_contact_url">https://sneznaev.github.io/contact/</string>
+    <string name="feedback_subject">Timespan %1$s：ご意見・ご要望</string>
+    <!-- Внизу письма: модель телефона и версия Android — чтобы понять, где ошибка -->
+    <string name="feedback_body">\n\n—\n機種：%1$s\nAndroid %2$s</string>
+    <string name="backup_about">すべてのアクティビティ、履歴、ポモドーロ、設定を含むファイルです。スマートフォンやクラウドなど、好きな場所に保管できます。データが外部に送信されることはありません。</string>
+    <string name="backup_save">ファイルに保存</string>
+    <string name="backup_restore">ファイルから復元</string>
+    <string name="backup_saved">バックアップを保存しました</string>
+    <string name="backup_restored">データを復元しました</string>
+    <string name="backup_restore_title">ファイルから復元しますか？</string>
+    <string name="backup_restore_text">現在のデータはすべて、ファイルのデータに置き換えられます。この操作は元に戻せません。必要なら、先にバックアップを保存してください。</string>
+    <string name="backup_restore_confirm">復元</string>
+    <string name="backup_not_backup">Timespanのバックアップファイルではありません。</string>
+    <string name="backup_newer">このファイルは新しいバージョンのアプリで保存されています。Timespanを更新してから、もう一度お試しください。</string>
+    <string name="backup_broken">バックアップファイルが壊れているため使用できません。何も変更されていません。</string>
+    <string name="error_backup_save_failed">ファイルを保存できませんでした。別の場所をお試しください。</string>
+    <string name="error_backup_restore_failed">データを復元できませんでした。何も変更されていません。</string>
+    <string name="backup_too_big">Timespanのバックアップとしては大きすぎます。別のファイルのようです。</string>
+    <string name="backup_restored_notes">データを復元しました。%1$s</string>
+    <string name="backup_note_settings">このバージョンに対応していない設定があったため、初期設定に戻しました。</string>
+    <string name="backup_note_sounds">別のスマートフォンからは、ポモドーロの音が引き継がれないことがあります。もう一度選択してください。</string>
+    <string name="backup_note_sounds_and_noise">別のスマートフォンからは、ポモドーロの音と背景ノイズのファイルが引き継がれないことがあります。もう一度選択してください。</string>
+    <string name="backup_note_noise">別のスマートフォンからは、背景ノイズのファイルが引き継がれないことがあります。もう一度選択してください。</string>
+    <plurals name="backup_note_zones">
+        <item quantity="other">%1$d件の記録に、このスマートフォンが認識できないタイムゾーンがあるため、スマートフォンのタイムゾーンを使用します。</item>
+    </plurals>
+    <string name="backup_restored_partial">履歴は復元しましたが、一部（%1$s）を復元できませんでした。もう一度復元してください。</string>
+    <string name="backup_part_icons">画像</string>
+    <string name="backup_part_marks">内部データ</string>
+    <string name="backup_part_settings">設定</string>
+    <string name="backup_part_days">日の再計算</string>
+    <string name="backup_part_language">言語</string>
+    <string name="backup_saved_missing_picture">データを保存しました。ポモドーロの画像が見つかりませんでした。復元後は標準のトマトが表示されます。</string>
+    <string name="backup_saved_missing_icons">データを保存しました。見つからなかった画像：%1$s。これらのアクティビティには標準のハートのアイコンが表示されます。</string>
+    <string name="error_backup_export_failed">バックアップ用のデータを準備できませんでした。ファイルは保存されていません。</string>
+    <string name="error_backup_unreadable">ファイルを開けませんでした。もう一度選択してください。</string>
+    <string name="error_backup_no_picker">このスマートフォンにはファイルの選択機能がありません。</string>
+    <!-- Похвала -->
+    <string name="error_evening_summary_failed">1日のまとめを表示できませんでした。</string>
+    <string name="evening_summary_title">今日のまとめ</string>
+    <string name="evening_summary_line">%1$s：%2$s・%3$s</string>
+    <string name="evening_summary_total">合計%1$s</string>
+    <string name="channel_day_summary">1日のまとめ</string>
+    <string name="channel_day_summary_description">睡眠に切り替えたときに、その日の様子をひと目で</string>
+    <string name="praise_morning_title">おはようございます！</string>
+    <string name="praise_yesterday">昨日</string>
+    <string name="praise_quote_title">今日の名言</string>
+    <string name="praise_good_night_title">おやすみなさい！</string>
+    <string name="praise_good_night_ok">寝ます</string>
+    <string name="praise_slept_title">よく眠れましたね！</string>
+    <string name="praise_slept_text">%1$s眠りました。今日もよい1日を！</string>
+    <string-array name="praise_support">
+        <item>きっとできます！</item>
+        <item>ファイト！</item>
+        <item>一歩ずつ、ゴールに近づいています！</item>
+        <item>始めてしまえば、半分できたようなもの！</item>
+        <item>うまくいきますように！</item>
+        <item>応援しています！</item>
+        <item>その調子！</item>
+        <item>よくがんばっていますね！</item>
+        <item>順調ですよ！</item>
+        <item>自信を持って！</item>
+        <item>そのまま前へ！</item>
+        <item>小さな積み重ねが、大きな力に！</item>
+        <item>落ち着いていけば大丈夫！</item>
+        <item>集中すれば、きっとうまくいきます！</item>
+        <item>この時間を大切に！</item>
+        <item>自分のペースでいきましょう！</item>
+        <item>今日はうってつけの日です！</item>
+    </string-array>
+    <string name="praise_go">さあ、始めよう！</string>
+    <!-- Цитаты: 28 по выбору пользователя 2026-11-28 (design/review/japanese-quotes.html: 1–17, 19–21, 26–29, 34–37) -->
+    <string-array name="praise_quotes">
+        <item>「七転び八起き」\n— ことわざ</item>
+        <item>「塵も積もれば山となる」\n— ことわざ</item>
+        <item>「継続は力なり」\n— ことわざ</item>
+        <item>「石の上にも三年」\n— ことわざ</item>
+        <item>「雨垂れ石を穿つ」\n— ことわざ</item>
+        <item>「千里の道も一歩から」\n— ことわざ</item>
+        <item>「案ずるより産むが易し」\n— ことわざ</item>
+        <item>「為せば成る、為さねば成らぬ何事も、成らぬは人の為さぬなりけり」\n— 上杉鷹山</item>
+        <item>「千日の稽古を鍛とし、万日の稽古を錬とす」\n— 宮本武蔵</item>
+        <item>「大事をなさんと欲せば、小さなる事を、怠らず勤むべし。小積りて大となればなり」\n— 二宮尊徳</item>
+        <item>「初心忘るべからず」\n— 世阿弥</item>
+        <item>「世の中は根気の前に頭を下げる事を知っていますが、火花の前には一瞬の記憶しか与えてくれません」\n— 夏目漱石</item>
+        <item>「休まず歩む姿からは必ず新たな道がひらけてくる」\n— 松下幸之助</item>
+        <item>「偉大なことは最初からできるのではなく、地味な努力の一歩一歩の積み重ねがあってはじめてできる」\n— 稲盛和夫</item>
+        <item>「小さいことを積み重ねるのが、とんでもないところへ行くただひとつの道」\n— イチロー</item>
+        <item>「人生とは自転車のようなものだ。倒れないようにするには走らなければならない」\n— アルベルト・アインシュタイン</item>
+        <item>「人に勝つ者は力あり、自ら勝つ者は強し」\n— 老子</item>
+        <item>「あなたにできることをしなさい。今あるもので、今いる場所で」\n— セオドア・ルーズベルト</item>
+        <item>「あなた方の時間は限られています。だから、本意でない人生を生きて時間を無駄にしないでください」\n— スティーブ・ジョブズ</item>
+        <item>「私を殺さないものは、私をより強くする」\n— フリードリヒ・ニーチェ</item>
+        <item>「夢を実現させるのだという強い決意こそが、何にもまして重要であることを決して忘れてはならない」\n— エイブラハム・リンカーン</item>
+        <item>「偉大な意志の力なしに、偉大な才能などというものはない」\n— オノレ・ド・バルザック</item>
+        <item>「人は何度やりそこなっても、『もういっぺん』の勇気を失わなければ、かならずものになる」\n— 松下幸之助</item>
+        <item>「初心の人、二つの矢を持つことなかれ」\n— 吉田兼好</item>
+        <item>「習うより慣れよ」\n— ことわざ</item>
+        <item>「思い立ったが吉日」\n— ことわざ</item>
+        <item>「一念岩をも通す」\n— ことわざ</item>
+        <item>「桃栗三年柿八年」\n— ことわざ</item>
+    </string-array>
+    <string name="pomodoro_done">完了</string>
+    <string name="pomodoro_switch_title">ポモドーロ実行中</string>
+    <string name="pomodoro_switch_sleep_text">睡眠に切り替えます。ポモドーロを停止しますか？</string>
+    <string name="pomodoro_switch_text">集中を停止しますか？それとも続けますか？</string>
+    <string name="pomodoro_switch_continue">続ける</string>
+    <string name="pomodoro_switch_interrupt">停止</string>
+    <string name="pomodoro_skip">休憩をスキップ</string>
+    <string name="pomodoro_notifications_off_text">通知がオフです。アプリを閉じている間は、フェーズが終わってもわかりません。</string>
+    <string name="stats_focus_with_pomodoros">%1$s・集中%2$s</string>
+    <string name="stats_focus_only">集中%1$s</string>
+    <!-- TalkBack: ряд помидорок в статистике -->
+    <plurals name="stats_pomodoro_count">
+        <item quantity="other">ポモドーロ%1$d回</item>
+    </plurals>
+    <string name="pomodoro_phase_paused">%1$s（一時停止中）</string>
+    <string name="settings_general">全般</string>
+    <string name="settings_week_start">週の始まり</string>
+    <string name="action_expand">展開</string>
+    <string name="action_collapse">折りたたむ</string>
+    <string name="pomodoro_section_time">時間</string>
+    <string name="pomodoro_section_auto_start">自動開始</string>
+    <string name="pomodoro_section_signals">お知らせ</string>
+    <string name="pomodoro_picture">画像</string>
+    <string name="pomodoro_picture_hint">タイマーの下に表示（砂時計以外）</string>
+    <string name="pomodoro_picture_pick">写真を選択</string>
+    <string name="pomodoro_picture_reset">トマトに戻す</string>
+    <string name="pomodoro_section_screen">画面・タイマーの表示</string>
+    <string name="pomodoro_auto_start_breaks">休憩</string>
+    <string name="pomodoro_auto_start_breaks_help">集中が終わるたびに、タップしなくても休憩が自動で始まります。</string>
+    <string name="pomodoro_auto_start_focus">次のポモドーロ</string>
+    <string name="pomodoro_auto_start_focus_help">短い休憩のあと、次のポモドーロが自動で始まります。長い休憩のあとは、新しいラウンドを始めるかを毎回確認します。</string>
+    <string name="pomodoro_signal_sound">音</string>
+    <string name="pomodoro_signal_vibration">バイブレーション</string>
+    <string name="pomodoro_sound_focus">集中開始の音</string>
+    <string name="pomodoro_sound_break">休憩開始の音</string>
+    <string name="pomodoro_sound_default">デフォルトの通知音</string>
+    <string name="pomodoro_sound_picker_title">音</string>
+    <string name="pomodoro_keep_screen_on">画面をオンのままにする</string>
+    <string name="pomodoro_keep_screen_on_help">ポモドーロの実行中にアプリを開いていると、画面が消えません。</string>
+    <string name="pomodoro_signal_sound_help">フェーズが変わると短い音が鳴ります。アプリを開いていても閉じていても鳴ります。</string>
+    <string name="pomodoro_signal_vibration_help">フェーズが変わると、スマートフォンが短く振動します。</string>
+    <string name="pomodoro_notifications_help">フェーズが変わると、音の出ない通知でお知らせします。アプリを閉じているときは「休憩を開始」と「終了」のボタン付きで通知に表示され、開いているときは画面下部に1行で表示されます。音とバイブレーションは別に設定します。</string>
+    <string name="pomodoro_face_arc">円弧</string>
+    <string name="pomodoro_face_grid">グリッド</string>
+    <string name="pomodoro_face_hourglass">砂時計</string>
+    <string name="error_noise_failed">背景ノイズを再生できませんでした。</string>
+    <string name="pomodoro_section_noise">背景ノイズ</string>
+    <string name="pomodoro_noise_file">自分のファイル</string>
+    <string name="pomodoro_noise_file_name">ファイル：%1$s</string>
+    <string name="pomodoro_noise_file_pick">変更</string>
+    <string name="error_noise_file_keep">ノイズ用のファイルを開けませんでした。もう一度選択してください。</string>
+    <string name="error_noise_file_gone">ノイズのファイルを開けませんでした。削除または移動された可能性があります。ポモドーロの設定でもう一度選択してください。</string>
+    <string name="error_sleep_trim_failed">止め忘れた睡眠（1日以上）を修正できませんでした。超過した時間は「%1$s」になるはずです。次にアプリを開いたときに再試行します。</string>
+    <string name="error_days_recompute_failed">新しいルールで日を再計算できませんでした。過去の日の統計が正しくない可能性があります。次にアプリを開いたときに再試行します。</string>
+    <string name="pomodoro_noise_in_breaks">休憩中も再生</string>
+    <string name="pomodoro_noise_yielded">別のアプリが音声の再生を始めたため、ノイズを停止しました。</string>
+    <string name="pomodoro_noise_resume">ノイズを再開</string>
+    <string name="pomodoro_noise">集中中のノイズ</string>
+    <string name="pomodoro_noise_help">ノイズは集中中に再生され（チェックを入れると休憩中も）、一時停止すると止まります。アプリを閉じていても同じです。別のアプリが音声の再生を始めるとノイズは止まるので、ポモドーロの画面から再開してください。音量はスマートフォンの音量ボタンで調整します。ホワイトは「サー」という音、ピンクはそれより柔らかく、ブラウンは低いうなり。ブルーはホワイトより明るく、バイオレットは口笛に近い音。グレーは均一に聞こえ、グリーンは森のような中音域。雨はまばらな雨粒、風は吹いては止む音です。</string>
+    <string name="pomodoro_noise_off">オフ</string>
+    <string name="pomodoro_noise_white">ホワイト</string>
+    <string name="pomodoro_noise_pink">ピンク</string>
+    <string name="pomodoro_noise_brown">ブラウン</string>
+    <string name="pomodoro_noise_blue">ブルー</string>
+    <string name="pomodoro_noise_violet">バイオレット</string>
+    <string name="pomodoro_noise_grey">グレー</string>
+    <string name="pomodoro_noise_green">グリーン</string>
+    <string name="pomodoro_noise_rain">雨</string>
+    <string name="pomodoro_noise_wind">風</string>
+    <string name="pomodoro_section_focus_mode">集中モード</string>
+    <string name="pomodoro_strict_mode">厳格モード</string>
+    <string name="pomodoro_strict_mode_help">本気で集中するためのモードです。集中中は一時停止できません。別のアプリに切り替えた場合、10秒以内に戻らないとセッションは中止されます。画面を消したりロックしたりするのは問題ありません。スマートフォンを置いておけます。</string>
+    <string name="pomodoro_strict_warning_title">集中に戻りましょう</string>
+    <string name="pomodoro_strict_warning_text">厳格モード：あと%1$d秒でセッションが中止されます</string>
+    <string name="pomodoro_strict_cancelled_title">セッションが中止されました</string>
+    <string name="pomodoro_strict_cancelled_text">厳格モードの集中中にアプリを離れました</string>
+    <string name="error_focus_dnd_failed">スマートフォンのサイレント モードを変更できませんでした。</string>
+    <string name="pomodoro_dnd">サイレント モード</string>
+    <string name="pomodoro_dnd_help">集中している間、ほかのアプリの通知を鳴らさないようにします。スマートフォンは「優先的な通知のみ」に切り替わり（スマートフォンの設定で許可した電話やアラームは届きます）、集中が終わると元に戻ります。一時停止中や休憩中は切り替わりません。</string>
+    <string name="pomodoro_dnd_access_needed">サイレント モードへのアクセスが必要です</string>
+    <string name="pomodoro_dnd_access_hint">スマートフォンの設定でTimespanを許可してください。許可しないと、このモードはオンになりません。</string>
+    <string name="error_focus_dnd_left_on">Timespanが集中のためにサイレント モードをオンにしましたが、アクセス権が取り消されました。「クイック設定」でサイレント モードをオフにしてください。</string>
+    <string name="pomodoro_strict_needs_notifications">通知がオフです。10秒前の警告が表示されません。</string>
+
+    <!-- Иконки пака: названия для TalkBack (IconPack.kt) -->
+    <string name="pack_smile">笑顔</string>
+    <string name="pack_heart">ハート</string>
+    <string name="pack_team">チーム</string>
+    <string name="pack_kids">子どもたち</string>
+    <string name="pack_baby">赤ちゃん</string>
+    <string name="pack_stroller">ベビーカー</string>
+    <string name="pack_girl">女の子</string>
+    <string name="pack_boy">男の子</string>
+    <string name="pack_girlface">女の子の顔</string>
+    <string name="pack_boyface">男の子の顔</string>
+    <string name="pack_doll">人形</string>
+    <string name="pack_duck">アヒルのおもちゃ</string>
+    <string name="pack_toys">おもちゃ</string>
+    <string name="pack_cat">猫</string>
+    <string name="pack_dog">犬</string>
+    <string name="pack_run">ランニング</string>
+    <string name="pack_walk">ウォーキング</string>
+    <string name="pack_hiking">ハイキング</string>
+    <string name="pack_bicycle">自転車</string>
+    <string name="pack_bike">ロードバイク</string>
+    <string name="pack_swim">水泳</string>
+    <string name="pack_dumb">ダンベル</string>
+    <string name="pack_gymbag">ジムバッグ</string>
+    <string name="pack_sneaker">スニーカー</string>
+    <string name="pack_yoga">ヨガ</string>
+    <string name="pack_asana">ヨガのポーズ</string>
+    <string name="pack_stretch">ストレッチ</string>
+    <string name="pack_dance">ダンス</string>
+    <string name="pack_house">家</string>
+    <string name="pack_sofa">ソファ</string>
+    <string name="pack_bath">お風呂</string>
+    <string name="pack_shower">シャワー</string>
+    <string name="pack_handwash">手洗い</string>
+    <string name="pack_toothbrush">歯ブラシ</string>
+    <string name="pack_touch">ネイル</string>
+    <string name="pack_broom">ほうき</string>
+    <string name="pack_washer">洗濯機</string>
+    <string name="pack_iron">アイロン</string>
+    <string name="pack_hanger">ハンガー</string>
+    <string name="pack_pot">鍋</string>
+    <string name="pack_cutlery">フォークとスプーン</string>
+    <string name="pack_mug">マグカップ</string>
+    <string name="pack_bottle">水筒</string>
+    <string name="pack_tomato">トマト</string>
+    <string name="pack_plant">植物</string>
+    <string name="pack_tools">工具</string>
+    <string name="pack_hammer">ハンマー</string>
+    <string name="pack_case">ブリーフケース</string>
+    <string name="pack_vest">スーツ</string>
+    <string name="pack_laptop">ノートパソコン</string>
+    <string name="pack_phone">スマートフォン</string>
+    <string name="pack_call">通話</string>
+    <string name="pack_video">ビデオ通話</string>
+    <string name="pack_chat">チャット</string>
+    <string name="pack_envelope">封筒</string>
+    <string name="pack_mailpen">手紙を書く</string>
+    <string name="pack_notes">メモ</string>
+    <string name="pack_paper">書類</string>
+    <string name="pack_bills">請求書</string>
+    <string name="pack_trading">株価チャート</string>
+    <string name="pack_news">ニュース</string>
+    <string name="pack_learn">学習</string>
+    <string name="pack_gradcap">角帽</string>
+    <string name="pack_book">本</string>
+    <string name="pack_reading">読書</string>
+    <string name="pack_language">語学</string>
+    <string name="pack_melody">音楽</string>
+    <string name="pack_guitar">ギター</string>
+    <string name="pack_piano">ピアノ</string>
+    <string name="pack_sing">歌</string>
+    <string name="pack_mic">マイク</string>
+    <string name="pack_tv">テレビ</string>
+    <string name="pack_clapper">カチンコ</string>
+    <string name="pack_theater">劇場</string>
+    <string name="pack_camera">カメラ</string>
+    <string name="pack_gamepad">ゲームパッド</string>
+    <string name="pack_brush">筆</string>
+    <string name="pack_brush2">絵筆</string>
+    <string name="pack_scissors">はさみ</string>
+    <string name="pack_yarn">編み物</string>
+    <string name="pack_wine">ワイン</string>
+    <string name="pack_beer">ビール</string>
+    <string name="pack_shop">お店</string>
+    <string name="pack_eshop">ネットショップ</string>
+    <string name="pack_basket">買い物かご</string>
+    <string name="pack_kraftbag">買い物袋</string>
+    <string name="pack_backpack">リュック</string>
+    <string name="pack_car">車</string>
+    <string name="pack_car2">スポーツカー</string>
+    <string name="pack_taxi">タクシー</string>
+    <string name="pack_bus">バス</string>
+    <string name="pack_train">電車</string>
+    <string name="pack_motorcycle">バイク</string>
+    <string name="pack_scooter">スクーター</string>
+    <string name="pack_plane">飛行機</string>
+    <string name="pack_compass">コンパス</string>
+    <string name="pack_palm">ヤシの木</string>
+    <string name="pack_doctor">医師</string>
+    <string name="pack_pills">薬</string>
+    <string name="pack_drop">水滴</string>
+    <string name="pack_fire">火</string>
+    <string name="pack_flower">花</string>
+    <string name="pack_tree">木</string>
+    <string name="pack_moon">月</string>
+
+    <!-- В английском не переводится («%1$s, %2$s»); по-японски запятая с пробелом чужая: «今日・11月19日» -->
+    <string name="stats_day_relative">%1$s・%2$s</string>
+</resources>

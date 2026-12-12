@@ -1,0 +1,783 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Общие действия -->
+    <string name="action_next">다음</string>
+    <string name="action_back">뒤로</string>
+    <string name="action_save">저장</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_add">추가</string>
+    <string name="action_edit">수정</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_increase">더 늦게</string>
+    <string name="action_decrease">더 일찍</string>
+
+    <!-- Ошибки -->
+    <string name="error_save_failed">저장하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="error_load_failed">데이터를 불러오지 못했어요.</string>
+    <string name="error_switch_failed">활동을 바꾸지 못했어요. 다시 시도해 주세요.</string>
+
+    <!-- Длительности (DurationFormatter); ⁠ — WORD JOINER: число и единица не рвутся переносом -->
+    <string name="duration_less_than_minute">1분 미만</string>
+    <string name="duration_minutes">%1$d⁠분</string>
+    <string name="duration_hours">%1$d⁠시⁠간</string>
+    <string name="duration_hours_minutes">%1$d⁠시⁠간 %2$d⁠분</string>
+
+    <!-- Онбординг -->
+    <string name="onboarding_welcome_title">안녕하세요! Timespan이에요</string>
+    <string name="onboarding_welcome_text">지금 하는 일을 탭하면 시간은 제가 잴게요. 하루이틀만 지나면 시간이 어디로 가는지 보일 거예요.</string>
+    <string name="onboarding_pick_title">하루를 어떻게 보내세요?</string>
+    <string name="onboarding_pick_text">평소에 하는 활동을 골라 주세요. 나중에 길게 누르면 수정하거나 삭제할 수 있어요.</string>
+    <string name="onboarding_add_custom">직접 추가</string>
+    <string name="onboarding_flags_title">활동 설정</string>
+    <string name="onboarding_flags_text">잠에서 깨면 새로운 하루가 시작돼요. “연속 기록”은 며칠 연속으로 했는지 세고, 기념할 만한 날마다 축하해 드려요. “응원”은 힘이 필요할 때 켜 두세요. 시작하면 응원 메시지와 명언이 나타나요.</string>
+    <string name="onboarding_start">시작하기</string>
+
+    <!-- Главный экран -->
+    <string name="freedom">자유 시간</string>
+    <string name="freedom_button">%1$s — 기록 멈추기</string>
+    <string name="tracker_empty_title">지금 뭐 하고 계세요?</string>
+    <string name="tracker_empty_text">아래 아이콘을 탭하면 바로 시간 기록이 시작돼요.</string>
+    <string name="tracker_since">%1$s부터</string>
+    <string name="tracker_started_ago">%1$s 전에 시작</string>
+    <string name="tracker_pick_start">시간 선택…</string>
+    <string name="start_dialog_title">“%1$s”, 언제 시작했어요?</string>
+    <string name="start_mode_time">시간</string>
+    <string name="start_mode_minutes">분 전</string>
+    <string name="start_minutes_label">몇 분 전</string>
+    <string name="start_preview">%1$s에 시작 — %2$s 전</string>
+    <string name="start_preview_clamped">이전 활동을 시작한 시간이에요</string>
+    <string name="action_start">시작</string>
+
+    <!-- Активности -->
+    <string name="activities_title">내 활동</string>
+    <string name="activities_add">새 활동</string>
+    <string name="activities_archive">보관함</string>
+    <string name="activities_freedom_section">기록하지 않을 때</string>
+    <string name="activity_new_title">새 활동</string>
+    <string name="activity_edit_title">활동</string>
+    <string name="activity_name">이름</string>
+    <string name="activity_change_emoji">아이콘 변경</string>
+    <string name="icon_tab_pack">아이콘</string>
+    <string name="icon_tab_emoji">이모지</string>
+    <string name="icon_tab_sticker">스티커</string>
+    <string name="icon_tab_photo">사진</string>
+    <string name="icon_sticker_hint">Gboard로 입력란에 이모지 두 개를 넣으면 키보드 위에 Emoji Kitchen 스티커가 나타나요. 마음에 드는 걸 탭하면 바로 아이콘이 돼요.</string>
+    <string name="icon_sticker_field">이모지 또는 스티커</string>
+    <string name="icon_photo_hint">사진을 고른 다음 손가락으로 옮기고 확대해 보세요. 원 안에 들어온 부분이 아이콘이 돼요.</string>
+    <string name="icon_photo_pick">사진 선택</string>
+    <string name="photo_crop_title">사진 위치 조정</string>
+    <string name="photo_crop_hint">한 손가락으로 사진을 끌어 옮기고, 두 손가락을 벌려 확대해 보세요.</string>
+    <string name="error_photo_unreadable">사진을 열지 못했어요. 다시 선택해 주세요.</string>
+    <string name="icon_draft_lost">선택한 이미지가 저장되지 않았어요. 다시 선택해 주세요.</string>
+    <string name="error_icon_failed">이미지를 저장하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="error_no_photo_picker">이 휴대전화에는 사진 선택 기능이 없어요.</string>
+    <string name="activity_color">테두리 색</string>
+    <!-- Названия цветов дела — для TalkBack (кружки палитры) -->
+    <string name="color_red">빨간색</string>
+    <string name="color_orange">주황색</string>
+    <string name="color_amber">노란색</string>
+    <string name="color_lime">라임색</string>
+    <string name="color_green">초록색</string>
+    <string name="color_teal">청록색</string>
+    <string name="color_cyan">시안</string>
+    <string name="color_sky">하늘색</string>
+    <string name="color_blue">파란색</string>
+    <string name="color_indigo">남색</string>
+    <string name="color_violet">보라색</string>
+    <string name="color_pink">분홍색</string>
+    <string name="color_brown">갈색</string>
+    <string name="color_slate">청회색</string>
+    <string name="activity_archive">보관함으로 이동</string>
+    <string name="activity_unarchive">보관함에서 복원</string>
+    <string name="activity_archive_hint">기록이 있는 활동이라 삭제할 수 없어요. 보관한 활동도 통계에는 그대로 남아요.</string>
+    <string name="activity_freedom_hint">아무것도 기록하지 않는 시간이에요. 리마인더는 오지 않지만 통계에는 나와요. 이름, 아이콘, 색은 바꿀 수 있어요.</string>
+    <string name="activity_delete_confirm">이 활동을 삭제할까요?</string>
+    <string name="activity_remove_delete_title">“%1$s” 활동을 삭제할까요?</string>
+    <string name="activity_remove_archive_title">“%1$s” 활동을 보관함으로 옮길까요?</string>
+    <string name="flag_sleep">수면</string>
+    <string name="flag_sleep_hint">일어나면 새로운 하루가 시작되고, 자는 동안에는 리마인더가 오지 않아요</string>
+    <string name="flag_support">응원</string>
+    <string name="flag_support_hint">힘이 필요할 때 켜 두세요. 시작하면 응원 메시지와 명언이 나타나요</string>
+    <string name="flag_support_short">응원</string>
+    <!-- Галочка в строке дела для TalkBack: «Sleep: Reading» -->
+    <string name="flag_for_activity">%1$s: %2$s</string>
+    <string name="activity_flags_title">옵션</string>
+    <string name="activities_how_title">사용 방법</string>
+    <string name="activities_how_text">잠에서 깨면 새로운 하루가 시작돼요. “연속 기록”은 며칠 연속으로 했는지 세고, 기념할 만한 날마다 축하해 드려요. “응원”은 힘이 필요할 때 켜 두세요. 시작하면 응원 메시지와 명언이 나타나요. 아이콘을 탭하면 테두리 색을 바꿀 수 있어요.</string>
+    <plurals name="activities_total">
+        <item quantity="other">활동 총 %1$d개</item>
+    </plurals>
+    <string name="unsaved_title">변경사항을 저장할까요?</string>
+    <string name="unsaved_discard">저장 안 함</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">설정</string>
+    <string name="settings_theme">테마</string>
+    <string name="theme_system">시스템</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+    <string name="settings_language">언어</string>
+    <string name="language_system">시스템</string>
+    <string name="settings_timer_style">타이머</string>
+    <string name="timer_style_digital">hh:mm:ss</string>
+    <string name="timer_style_ring">링</string>
+    <string name="timer_style_clock">시계</string>
+    <string name="timer_style_words">차분하게</string>
+    <!-- Clocks shared by the timer and pomodoro (user's mockup) -->
+    <string name="clock_dots">도트</string>
+    <string name="clock_worms">꿈틀이</string>
+    <string name="clock_steps">계단</string>
+    <string name="clock_drums">주행계</string>
+    <string name="clock_flip">플립 시계</string>
+    <string name="clock_label_hours">시</string>
+    <string name="clock_label_minutes">분</string>
+    <string name="clock_label_seconds">초</string>
+    <string name="settings_day_boundary">하루 시작 시간</string>
+    <string name="settings_day_boundary_hint">수면 기록이 없을 때만 사용돼요. 수면을 기록하면 일어난 시간부터 하루가 시작돼요.</string>
+    <string name="settings_sleep_goal">수면 목표</string>
+    <string name="settings_sleep_goal_hint">수면 통계를 이 목표와 비교해요.</string>
+
+    <!-- Готовый набор активностей -->
+    <string name="preset_toilet">화장실</string>
+    <string name="preset_shower">샤워</string>
+    <string name="preset_workout">운동</string>
+    <string name="preset_yoga">요가</string>
+    <string name="preset_run">러닝</string>
+    <string name="preset_bicycle">자전거</string>
+    <string name="preset_swim">수영</string>
+    <string name="preset_cooking">요리</string>
+    <string name="preset_eating">식사</string>
+    <string name="preset_coffee">커피</string>
+    <string name="preset_music">음악</string>
+    <string name="preset_feed">SNS</string>
+    <string name="preset_tv">TV·영상</string>
+    <string name="preset_games">게임</string>
+    <string name="preset_reading">독서</string>
+    <string name="preset_study">공부</string>
+    <string name="preset_languages">외국어</string>
+    <string name="preset_work">업무</string>
+    <string name="preset_computer">컴퓨터</string>
+    <string name="preset_meeting">회의</string>
+    <string name="preset_call">통화</string>
+    <string name="preset_driving">운전</string>
+    <string name="preset_transport">출퇴근</string>
+    <string name="preset_walk">산책</string>
+    <string name="preset_shopping">쇼핑</string>
+    <string name="preset_cleaning">청소</string>
+    <string name="preset_laundry">빨래</string>
+    <string name="preset_kids">육아</string>
+    <string name="preset_pet">반려동물</string>
+    <string name="preset_friends">친구</string>
+    <string name="preset_hobby">취미</string>
+    <string name="preset_health">건강</string>
+    <string name="preset_rest">휴식</string>
+    <string name="preset_sleep">수면</string>
+    <!-- Уведомления (этап 2) -->
+    <string name="error_notifications_failed">알림을 업데이트하지 못했어요.</string>
+    <string name="error_open_settings_failed">시스템 설정을 열지 못했어요.</string>
+    <string name="error_open_page_failed">페이지를 열지 못했어요.</string>
+    <string name="channel_ongoing">현재 활동</string>
+    <string name="channel_ongoing_description">알림창의 타이머와 빠른 전환 버튼</string>
+    <string name="channel_reminders">리마인더</string>
+    <string name="channel_reminders_description">설정한 간격마다 “아직 하고 계세요?” 하고 확인해요</string>
+    <string name="channel_problems">오류</string>
+    <string name="channel_problems_description">앱이 닫혀 있는 동안 문제가 생겼을 때</string>
+    <string name="problem_title">문제가 발생했어요</string>
+    <string name="morning_title">☀️ 새로운 하루예요!</string>
+    <string name="morning_text">첫 활동을 탭해 주세요. 시간은 제가 잴게요</string>
+    <string name="reminder_title">%1$s — 아직 하고 계세요?</string>
+    <string name="reminder_text">%1$s · 벌써 %2$s</string>
+    <string name="reminder_yes">네</string>
+    <string name="reminder_change">바꾸기</string>
+    <string name="ongoing_text_quiet">%1$s · %2$s</string>
+
+    <!-- Не беспокоить: своя тишина напоминаний — «리마인더 중지», системный режим — «방해 금지 모드» -->
+    <string name="dnd_title">리마인더 중지</string>
+    <string name="dnd_menu_header">리마인더 끄기</string>
+    <string name="dnd_hour_1">1⁠시⁠간 동안</string>
+    <string name="dnd_hour_2">2⁠시⁠간 동안</string>
+    <string name="dnd_hour_3">3⁠시⁠간 동안</string>
+    <string name="dnd_until_switch">활동을 바꿀 때까지</string>
+    <string name="dnd_until_morning">아침까지</string>
+    <string name="dnd_until_time_menu">%1$s까지</string>
+    <string name="dnd_off">리마인더 다시 켜기</string>
+    <string name="dnd_until_time">🔕 %1$s까지</string>
+    <string name="dnd_until_switch_short">🔕 바꿀 때까지</string>
+    <string name="dnd_keep_title">리마인더를 계속 꺼 둘까요?</string>
+    <string name="dnd_keep_text">리마인더가 %1$s까지 꺼져 있어요. 새 활동에서도 계속 꺼 둘까요?</string>
+    <string name="dnd_keep_yes">계속 끄기</string>
+    <string name="dnd_keep_no">다시 켜기</string>
+
+    <!-- Просьба включить уведомления -->
+    <string name="notifications_banner_text">알림이 꺼져 있어요. 알림창에 타이머가 보이지 않고 리마인더도 오지 않아요.</string>
+    <string name="notifications_banner_enable">켜기</string>
+    <string name="action_close">닫기</string>
+    <string name="action_ok">확인</string>
+    <string name="onboarding_notify_title">알림창에 타이머 표시</string>
+    <string name="onboarding_notify_text">알림을 허용해 주세요. 타이머와 빠른 전환 버튼이 알림창에 계속 표시되고, 가끔 “아직 하고 계세요?” 하고 물어볼게요.</string>
+    <string name="onboarding_notify_allow">알림 허용</string>
+    <string name="onboarding_notify_granted">알림이 켜져 있어요 ✓</string>
+
+    <!-- Настройки уведомлений -->
+    <string name="settings_notifications">알림</string>
+    <string name="settings_reminders">확인 간격</string>
+    <string name="reminders_off">사용 안 함</string>
+    <string name="settings_wake_time">기상 시간</string>
+    <string name="settings_wake_time_hint">아침 인사와 “아침까지 리마인더 중지”에 사용돼요</string>
+    <string name="settings_morning_prompt">아침 인사</string>
+    <string name="settings_morning_prompt_hint">기상 시간에 아직 자고 있거나 아무것도 기록하지 않고 있으면 첫 활동을 시작하라고 알려 드려요</string>
+    <string name="settings_notifications_off">알림이 꺼져 있어요</string>
+    <string name="settings_notifications_trouble">리마인더가 오지 않나요?</string>
+
+    <!-- Если напоминания не приходят -->
+    <string name="help_notifications_title">1. 알림</string>
+    <string name="help_notifications_on">켜짐 ✓</string>
+    <string name="help_notifications_off">꺼짐 — 알림창에 타이머가 보이지 않고 리마인더도 오지 않아요</string>
+    <string name="help_open_notification_settings">알림 설정 열기</string>
+    <string name="help_battery_title">2. 배터리 최적화</string>
+    <string name="help_battery_text">Android가 앱을 절전 상태로 바꾸면 리마인더가 늦게 올 수 있어요. 목록에서 Timespan을 찾아 ‘최적화하지 않음’을 선택하세요.</string>
+    <string name="help_battery_ok">Timespan에 제한이 없어요 ✓</string>
+    <string name="help_open_battery_settings">배터리 설정 열기</string>
+    <string name="help_vendor_title">3. 제조사 설정</string>
+    <string name="help_vendor_text">일부 휴대전화는 앱을 마음대로 종료해요. 아래에서 휴대전화 제조사를 찾아보세요:</string>
+    <string name="help_vendor_oneplus">OnePlus: ‘설정’ → ‘배터리’ → ‘배터리 최적화’ → ‘Timespan’ → ‘최적화하지 않음’. 최근 앱 화면에서 Timespan을 잠그세요(자물쇠 아이콘).</string>
+    <string name="help_vendor_xiaomi">Xiaomi, Redmi, POCO: ‘설정’ → ‘앱’ → ‘앱 관리’ → ‘Timespan’ → ‘자동 시작’을 켜세요. ‘배터리 절약’ → ‘제한 없음’.</string>
+    <string name="help_vendor_huawei">Huawei, Honor: 설정에서 앱 실행 관리 메뉴를 찾아 Timespan의 자동 관리를 끄고, 스위치 세 개를 모두 켜세요.</string>
+    <string name="help_vendor_samsung">Samsung: ‘설정’ → ‘애플리케이션’ → ‘Timespan’ → ‘배터리’ → ‘제한 없음’.</string>
+    <string name="help_vendor_more">다른 휴대전화: %1$s</string>
+    <!-- Статистика (этап 3) -->
+    <string name="stats_title">통계</string>
+    <string name="stats_today">오늘</string>
+    <string name="stats_yesterday">어제</string>
+    <string name="stats_previous_day">전날</string>
+    <string name="stats_next_day">다음 날</string>
+    <string name="stats_previous_week">이전 주</string>
+    <string name="stats_next_week">다음 주</string>
+    <string name="stats_previous_month">이전 달</string>
+    <string name="stats_next_month">다음 달</string>
+    <string name="stats_open_summary">요약 열기</string>
+    <string name="stats_no_data">아직 기록이 없어요. 메인 화면에서 활동을 탭하면 여기에 통계가 나타나요.</string>
+    <string name="stats_empty_day">이날은 기록이 없어요.</string>
+    <string name="stats_total">합계</string>
+    <string name="stats_wake_up">%1$s 기상</string>
+    <string name="stats_percent">%1$d%</string>
+    <string name="stats_percent_below_one">&lt;1%</string>
+    <string name="stats_timeline">타임라인</string>
+    <string name="stats_day_pomodoros">뽀모도로 %1$d회 · 집중 %2$s</string>
+    <string name="stats_interval">%1$s~%2$s</string>
+    <string name="stats_now">지금</string>
+    <!-- Меню статистики: верхний ряд — о чём, второй — за какое время или в каком виде -->
+    <string name="stats_section_general">전체</string>
+    <string name="stats_section_activity">활동</string>
+    <string name="stats_section_sleep">수면</string>
+    <string name="stats_view_day">일</string>
+    <string name="stats_view_week">주</string>
+    <string name="stats_view_month">월</string>
+    <string name="stats_view_all_days">기록</string>
+    <string name="activity_view_summary">요약</string>
+    <string name="activity_view_year">연</string>
+    <string name="stats_load_more">이전 기록 더 보기</string>
+    <!-- «Активность»: календарь месяца и карта года -->
+    <string name="day_activity">%1$s %2$s</string>
+    <!-- Запятая между делами в списке: в арабском своя — «،» -->
+    <string name="list_separator">,\u0020</string>
+    <string name="calendar_summary">%1$s · 총 %2$s</string>
+    <plurals name="calendar_days">
+        <item quantity="other">%1$d⁠일</item>
+    </plurals>
+    <string name="calendar_none">아직 기록된 날이 없어요</string>
+    <string name="calendar_less">적음</string>
+    <string name="calendar_more">많음</string>
+    <!-- Сравнение с прошлым периодом («Неделя», «Месяц») -->
+    <string name="compare_week">화살표: 지난주 대비</string>
+    <string name="compare_month">화살표: 지난달 대비</string>
+    <string name="compare_week_soon">지난주와의 비교는 %1$s부터 표시돼요</string>
+    <string name="compare_month_soon">지난달과의 비교는 %1$s부터 표시돼요</string>
+    <!-- Период ещё идёт: сравнение с такой же частью предыдущего — «Arrows compare with October 1–24» -->
+    <string name="compare_same_part">화살표: %1$s 대비</string>
+    <string name="change_new">신규</string>
+    <string name="change_more_spoken">%1$s 늘었어요</string>
+    <string name="change_less_spoken">%1$s 줄었어요</string>
+    <string name="change_same_spoken">거의 같아요</string>
+    <string name="change_new_spoken">이번에 처음이에요</string>
+    <!-- «Сон» -->
+    <string name="sleep_compare">%1$s 대비</string>
+    <string name="sleep_earlier">%1$s 일찍</string>
+    <string name="sleep_later">%1$s 늦게</string>
+    <string name="sleep_same_time">이전과 같음</string>
+    <string name="sleep_none">최근 한 달 동안 수면 기록이 없어요. 내 활동에서 잠자는 활동에 “수면”을 체크하면 여기에 수면 패턴이 나타나요.</string>
+    <string name="sleep_average">평균</string>
+    <string name="sleep_bed">취침</string>
+    <string name="sleep_wake">기상</string>
+    <string name="sleep_pattern">패턴</string>
+    <plurals name="sleep_nights">
+        <item quantity="other">%1$d⁠일</item>
+    </plurals>
+    <string name="sleep_well_rested">충분히 잔 날(%1$s 이상): %2$s</string>
+    <plurals name="sleep_well_rested_nights">
+        <item quantity="other">%2$d⁠일 중 %1$d⁠일</item>
+    </plurals>
+    <string name="sleep_usual_marks">선은 평소 시간을 나타내요</string>
+    <string name="sleep_night_spoken">%1$s · %2$s 취침, %3$s 기상, %4$s</string>
+    <!-- «Сводка» активности -->
+    <string name="summary_total">합계</string>
+    <string name="summary_per_day">기록한 날 평균</string>
+    <string name="summary_per_week">주 평균</string>
+    <string name="summary_active_days">기록한 날</string>
+    <string name="summary_active_days_value">%2$d⁠일 중 %1$d⁠일</string>
+    <!-- Пояснения к числам «Сводки» по нажатию (решение пользователя 2026-11-25); %1$s — день первой записи: «Oct 8» -->
+    <string name="stats_how_counted">계산 방법 보기</string>
+    <string name="summary_total_hint">%1$s부터 이 활동에 기록된 전체 시간</string>
+    <string name="summary_per_day_hint">합계를 기록한 날의 수로 나눈 값이에요.</string>
+    <string name="summary_per_week_hint">합계를 이 활동을 처음 기록한 날부터의 일수(오늘 포함)로 나누고 7을 곱한 값이에요.</string>
+    <string name="summary_active_days_hint">처음 기록한 날부터의 전체 일수 중 이 활동을 한 날의 수예요.</string>
+    <string name="summary_weeks">주별</string>
+    <plurals name="summary_weeks_count">
+        <item quantity="other">%1$d⁠주</item>
+    </plurals>
+    <string name="summary_weekdays">요일별</string>
+    <string name="summary_average">평균</string>
+    <string name="summary_hours">시간대</string>
+    <string name="summary_peak">주로 %1$s~%2$s</string>
+    <string name="summary_records">최고 기록</string>
+    <string name="record_longest_session">1회 최장</string>
+    <string name="record_busiest_day">가장 많이 한 날</string>
+    <string name="record_streak">최장 연속 기록</string>
+    <string name="record_first">첫 기록</string>
+    <!-- Серии «дней подряд» -->
+    <plurals name="streak_days">
+        <item quantity="other">%1$d⁠일</item>
+    </plurals>
+    <!-- Число дней коротко — в таблицах серий и рекордов, в календаре дела; вслух — streak_days / calendar_days -->
+    <plurals name="days_short">
+        <item quantity="other">%1$d⁠일</item>
+    </plurals>
+    <plurals name="streak_in_a_row">
+        <item quantity="other">일 연속</item>
+    </plurals>
+    <string name="streak_since">%1$s부터</string>
+    <string name="streak_record">최고</string>
+    <string name="streak_record_value">최고: %1$s</string>
+    <string name="streak_spoken">%1$d%2$s, 최고 기록 %3$s</string>
+    <string name="streak_row_spoken">%1$s · %2$s, %3$s</string>
+    <string name="streak_none">연속 기록 없음</string>
+    <string name="streaks_title">연속 기록</string>
+    <string name="streaks_how_title">계산 방법</string>
+    <string name="streaks_how_text">연속 기록은 활동을 %1$s 이상 한 날이 며칠 이어졌는지 보여 줘요. 자기 전까지만 하면 끊기지 않아요. 점 하나가 하루이고, 주황색 점은 기준을 채운 날이에요. 연속 기록은 설정에서 어떤 활동이든 켤 수 있어요.</string>
+    <string name="streaks_empty">아직 연속 기록이 없어요.</string>
+    <string name="flag_streak">연속 기록</string>
+    <!-- Подпись столбца в шапке таблицы галочек (онбординг, «Мои активности»); короче полной, если язык просит -->
+    <string name="flag_streak_short">연속</string>
+    <string name="flag_streak_hint">며칠 연속으로 했는지 세고, 기념할 만한 날마다 축하해 드려요</string>
+    <string name="praise_streak_title">연속 %1$d⁠일째!</string>
+    <string name="praise_streak_text">“%1$s”: 하루도 빠짐없이 이어 가고 있어요. %2$s</string>
+    <string name="praise_streak_record">최고 기록: %1$s</string>
+    <string name="praise_streak_best">지금까지 가장 긴 연속 기록이에요!</string>
+    <string name="praise_streak_ok">이대로 쭉 가 봐요!</string>
+    <string-array name="month_short">
+        <item>1월</item>
+        <item>2월</item>
+        <item>3월</item>
+        <item>4월</item>
+        <item>5월</item>
+        <item>6월</item>
+        <item>7월</item>
+        <item>8월</item>
+        <item>9월</item>
+        <item>10월</item>
+        <item>11월</item>
+        <item>12월</item>
+    </string-array>
+    <string name="calendar_open_day">이날 보기</string>
+    <string name="calendar_day_description">%1$s · %2$s</string>
+    <string name="calendar_day_empty">기록 없음</string>
+    <!-- Правка ленты дня -->
+    <string name="edit_change_activity">활동 바꾸기</string>
+    <string name="edit_move_start">시작 시간 변경</string>
+    <string name="edit_move_end">종료 시간 변경</string>
+    <string name="edit_insert">중간에 활동 추가…</string>
+    <string name="edit_choose_activity">어떤 활동인가요?</string>
+    <string name="edit_start_title">“%1$s”, 언제 시작했어요?</string>
+    <string name="edit_end_title">“%1$s”, 언제 끝났어요?</string>
+    <string name="edit_insert_from_title">“%1$s”, 언제부터 했어요?</string>
+    <string name="edit_insert_to_title">“%1$s”, 언제까지 했어요?</string>
+    <string name="edit_insert_bounds">%1$s~%2$s 사이</string>
+    <string name="edit_confirm_title">다음 기록이 삭제돼요</string>
+    <string name="edit_confirm_text">변경하면 아래 기록을 덮어써요:</string>
+    <string name="edit_removed_row">%1$s %2$s~%3$s</string>
+    <string name="edit_confirm_yes">변경</string>
+    <string name="edit_rejected_future">미래 시간은 선택할 수 없어요</string>
+    <string name="edit_rejected_empty">종료 시간은 시작 시간보다 늦어야 해요</string>
+    <string name="edit_rejected_no_previous">이전 기록이 없어서 시작 시간은 더 이른 시간으로만 옮길 수 있어요</string>
+    <string name="edit_rejected_outside">%1$s~%2$s 사이로 선택해 주세요</string>
+    <string name="edit_rejected_running">아직 진행 중인 활동이라 종료 시간이 없어요</string>
+    <string name="edit_rejected_gone">그사이 기록이 바뀌었어요. 다시 시도해 주세요.</string>
+    <!-- Подписи только для TalkBack (SPEC.md, «Подписи для TalkBack…») -->
+    <string name="action_explain">%1$s 설명</string>
+    <string name="action_more">늘리기: %1$s</string>
+    <string name="action_less">줄이기: %1$s</string>
+    <string name="action_more_actions">옵션 더보기</string>
+    <string name="edit_session_spoken">수정: %1$s, %2$s부터 %3$s까지</string>
+    <string name="pomodoro_chip_spoken">뽀모도로: %1$s 남음</string>
+    <string name="pomodoro_chip_paused_spoken">뽀모도로 일시중지됨: %1$s 남음</string>
+    <string name="pomodoro_settings_spoken">뽀모도로 설정</string>
+    <string name="pomodoro_allow_dnd_spoken">방해 금지 모드 접근 허용</string>
+    <string name="pomodoro_allow_exact_alarms_spoken">정확한 알람 허용</string>
+    <string name="pomodoro_noise_file_pick_spoken">소음 파일 변경</string>
+    <string name="dnd_spoken_until">리마인더 중지: %1$s까지</string>
+    <string name="dnd_spoken_until_switch">리마인더 중지: 활동을 바꿀 때까지</string>
+    <string name="dnd_spoken_off">리마인더: 켜짐</string>
+    <string name="language_spoken">언어: %1$s</string>
+    <string name="activities_move_up">위로 이동</string>
+    <string name="activities_move_down">아래로 이동</string>
+    <string name="pomodoro_settings_title">뽀모도로</string>
+    <string name="pomodoro_about_title">뽀모도로 기법이란</string>
+    <string name="pomodoro_about_text">뽀모도로 기법은 집중과 휴식을 번갈아 하는 방법이에요. 집중 시간에는 일하고, 그다음 짧게 또는 길게 쉬어요. 덜 지치고 일정한 리듬을 유지할 수 있어요.</string>
+    <string name="pomodoro_focus">집중</string>
+    <string name="pomodoro_short_break">짧은 휴식</string>
+    <string name="pomodoro_long_break">긴 휴식</string>
+    <string name="pomodoro_long_break_every">긴 휴식 간격</string>
+    <string name="pomodoro_long_break_every_help">이 횟수만큼 사이클을 마치면 긴 휴식이 와요. 1사이클은 집중 1회와 짧은 휴식 1회예요.</string>
+    <plurals name="pomodoro_cycles">
+        <item quantity="other">%1$d사이클</item>
+    </plurals>
+    <string name="pomodoro_notifications">알림</string>
+    <!-- Таймер помодоро -->
+    <string name="error_pomodoro_failed">뽀모도로를 업데이트하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="channel_pomodoro">뽀모도로</string>
+    <string name="channel_pomodoro_description">집중과 휴식 종료</string>
+    <string name="pomodoro_idle_title">집중할 준비 됐어요?</string>
+    <string name="pomodoro_running_title">집중</string>
+    <string name="pomodoro_paused_title">일시중지됨</string>
+    <string name="pomodoro_session">세션 %1$d/%2$d</string>
+    <string name="pomodoro_start">시작</string>
+    <string name="pomodoro_pause">일시중지</string>
+    <string name="pomodoro_resume">계속</string>
+    <string name="pomodoro_stop">중지</string>
+    <string name="pomodoro_finish">종료</string>
+    <string name="pomodoro_rest_title">쉬는 시간이에요</string>
+    <string name="pomodoro_break_over_title">휴식이 끝났어요</string>
+    <string name="pomodoro_round_done_title">라운드 완료</string>
+    <string name="pomodoro_round_done_text">새 뽀모도로를 시작할까요, 아니면 끝낼까요?</string>
+    <string name="pomodoro_next_short_break">짧은 휴식 · %1$s</string>
+    <string name="pomodoro_next_long_break">긴 휴식 · %1$s</string>
+    <string name="pomodoro_next_focus">집중 · %1$s</string>
+    <string name="pomodoro_start_break">휴식 시작</string>
+    <string name="pomodoro_start_focus">집중 시작</string>
+    <string name="pomodoro_start_new">새 뽀모도로</string>
+    <string name="pomodoro_focus_started">집중을 시작했어요</string>
+    <string name="pomodoro_break_started">짧은 휴식을 시작했어요</string>
+    <string name="pomodoro_long_break_started">긴 휴식을 시작했어요</string>
+    <string name="pomodoro_until">%1$s까지</string>
+    <string name="pomodoro_exact_alarms_text">알림이 몇 분 늦게 올 수 있어요. 정확한 알람을 허용하면 타이머가 제때 울려요.</string>
+    <string name="pomodoro_exact_alarms_allow">허용</string>
+    <string name="pomodoro_summary_title">수고하셨어요!</string>
+    <string name="pomodoro_summary_text">%1$s 동안 집중했어요.</string>
+    <string name="pomodoro_summary_sessions">세션</string>
+    <string name="pomodoro_summary_focus_minutes">집중 시간(분)</string>
+    <!-- Две строки окна итогов: сколько работали и «серия завершена» -->
+    <string name="pomodoro_series_done">라운드 완료. 다음은 긴 휴식이에요.</string>
+    <!-- Бэкап -->
+    <string name="settings_data">데이터</string>
+    <!-- «О приложении» (PLAN.md, этап 6а; SPEC.md, «Реклама») -->
+    <string name="settings_about">앱 정보</string>
+    <string name="about_privacy_policy">개인정보처리방침</string>
+    <string name="about_privacy_settings">개인정보 설정</string>
+    <!-- Страница политики на сайте — на языке приложения -->
+    <string name="about_privacy_policy_url">https://sneznaev.github.io/privacy/</string>
+    <string name="about_crash_reports">오류 보고서 보내기</string>
+    <string name="about_crash_reports_help">앱이 비정상 종료되면 짧은 기술 보고서가 저희에게 전송돼요. 코드의 어느 부분에서 문제가 생겼는지, 휴대전화 모델, Android 버전이 담겨요. 활동이나 시간은 포함되지 않고, 기록은 휴대전화에만 남아요. 보고서는 버그를 찾아 고치는 데 도움이 돼요. 끄면 다음에 앱을 열 때부터 적용돼요.</string>
+    <string name="about_developer">개발자 소개</string>
+    <string name="about_developer_url">https://sneznaev.github.io/about/</string>
+    <string name="about_licenses">오픈소스 라이선스</string>
+    <string name="about_contact">문의하기</string>
+    <string name="about_rate">Google Play에서 평가하기</string>
+    <!-- Нет почтовой программы — страница «Написать нам» на сайте, на языке приложения -->
+    <string name="about_contact_url">https://sneznaev.github.io/contact/</string>
+    <string name="feedback_subject">Timespan %1$s — 의견</string>
+    <!-- Внизу письма: модель телефона и версия Android — чтобы понять, где ошибка -->
+    <string name="feedback_body">\n\n—\n휴대전화: %1$s\nAndroid %2$s</string>
+    <string name="backup_about">모든 활동, 기록, 뽀모도로, 설정이 담긴 파일이에요. 휴대전화나 클라우드 등 원하는 곳에 보관하세요. 데이터는 어디에도 전송되지 않아요.</string>
+    <string name="backup_save">파일로 저장</string>
+    <string name="backup_restore">파일에서 복원</string>
+    <string name="backup_saved">백업을 저장했어요</string>
+    <string name="backup_restored">데이터를 복원했어요</string>
+    <string name="backup_restore_title">파일에서 복원할까요?</string>
+    <string name="backup_restore_text">현재 데이터가 모두 파일의 데이터로 바뀌어요. 되돌릴 수 없으니 필요하면 먼저 백업을 저장하세요.</string>
+    <string name="backup_restore_confirm">복원</string>
+    <string name="backup_not_backup">Timespan 백업 파일이 아니에요.</string>
+    <string name="backup_newer">더 새로운 버전의 앱으로 저장된 파일이에요. Timespan을 업데이트한 후 다시 시도해 주세요.</string>
+    <string name="backup_broken">백업 파일이 손상되어 사용할 수 없어요. 아무것도 변경되지 않았어요.</string>
+    <string name="error_backup_save_failed">파일을 저장하지 못했어요. 다른 위치를 선택해 주세요.</string>
+    <string name="error_backup_restore_failed">데이터를 복원하지 못했어요. 아무것도 변경되지 않았어요.</string>
+    <string name="backup_too_big">Timespan 백업 파일치고는 너무 커요. 다른 파일인 것 같아요.</string>
+    <string name="backup_restored_notes">데이터를 복원했어요. %1$s</string>
+    <string name="backup_note_settings">이 버전에서 지원하지 않는 설정이 있어 기본값으로 되돌렸어요.</string>
+    <string name="backup_note_sounds">다른 휴대전화에서 쓰던 뽀모도로 소리는 옮겨지지 않을 수 있어요. 다시 선택해 주세요.</string>
+    <string name="backup_note_sounds_and_noise">다른 휴대전화에서 쓰던 뽀모도로 소리와 배경 소음 파일은 옮겨지지 않을 수 있어요. 다시 선택해 주세요.</string>
+    <string name="backup_note_noise">다른 휴대전화에서 쓰던 배경 소음 파일은 옮겨지지 않을 수 있어요. 다시 선택해 주세요.</string>
+    <plurals name="backup_note_zones">
+        <item quantity="other">기록 %1$d개의 시간대를 이 휴대전화에서 인식하지 못해 현재 시간대로 표시해요.</item>
+    </plurals>
+    <string name="backup_restored_partial">기록은 복원했지만 다음 항목은 실패했어요: %1$s. 다시 복원해 보세요.</string>
+    <string name="backup_part_icons">이미지</string>
+    <string name="backup_part_marks">내부 데이터</string>
+    <string name="backup_part_settings">설정</string>
+    <string name="backup_part_days">날짜 재계산</string>
+    <string name="backup_part_language">언어</string>
+    <string name="backup_saved_missing_picture">데이터를 저장했어요. 뽀모도로 이미지를 찾지 못해서 복원하면 기본 토마토가 표시돼요.</string>
+    <string name="backup_saved_missing_icons">데이터를 저장했어요. 찾지 못한 이미지: %1$s — 이 활동에는 기본 하트 아이콘이 표시돼요.</string>
+    <string name="error_backup_export_failed">백업할 데이터를 준비하지 못했어요. 파일은 저장되지 않았어요.</string>
+    <string name="error_backup_unreadable">파일을 열지 못했어요. 다시 선택해 주세요.</string>
+    <string name="error_backup_no_picker">이 휴대전화에는 파일 선택 기능이 없어요.</string>
+    <!-- Похвала -->
+    <string name="error_evening_summary_failed">하루 요약을 표시하지 못했어요.</string>
+    <string name="evening_summary_title">오늘 하루</string>
+    <string name="evening_summary_line">%1$s — %2$s · %3$s</string>
+    <string name="evening_summary_total">합계 %1$s</string>
+    <string name="channel_day_summary">하루 요약</string>
+    <string name="channel_day_summary_description">수면으로 전환하면 하루를 한눈에 보여 줘요</string>
+    <string name="praise_morning_title">좋은 아침이에요!</string>
+    <string name="praise_yesterday">어제</string>
+    <string name="praise_quote_title">오늘의 명언</string>
+    <string name="praise_good_night_title">편안한 밤 보내세요!</string>
+    <string name="praise_good_night_ok">자러 갈게요</string>
+    <string name="praise_slept_title">푹 잤네요!</string>
+    <string name="praise_slept_text">%1$s 잤어요. 좋은 하루 보내세요!</string>
+    <string-array name="praise_support">
+        <item>할 수 있어요!</item>
+        <item>화이팅!</item>
+        <item>한 걸음씩 가까워지고 있어요!</item>
+        <item>시작이 반이에요!</item>
+        <item>술술 잘 풀리길 바라요!</item>
+        <item>행운을 빌어요!</item>
+        <item>지금처럼만 해요!</item>
+        <item>잘하고 있어요!</item>
+        <item>제대로 가고 있어요!</item>
+        <item>충분히 해낼 수 있어요!</item>
+        <item>멈추지 말고 앞으로!</item>
+        <item>작은 걸음이 큰 변화를 만들어요!</item>
+        <item>다 잘될 거예요!</item>
+        <item>집중하면 다 해낼 수 있어요!</item>
+        <item>이 시간을 알차게 보내요!</item>
+        <item>내 속도대로 천천히!</item>
+        <item>오늘이 딱 좋은 날이에요!</item>
+    </string-array>
+    <string name="praise_go">출발!</string>
+    <!-- Цитаты: временно одна; корейские подберёт отдельный помощник -->
+    <string-array name="praise_quotes">
+        <item>“천 리 길도 한 걸음부터”\n— 속담</item>
+        <item>“시작이 반이다”\n— 속담</item>
+        <item>“티끌 모아 태산”\n— 속담</item>
+        <item>“낙숫물이 댓돌을 뚫는다”\n— 속담</item>
+        <item>“구슬이 서 말이라도 꿰어야 보배”\n— 속담</item>
+        <item>“고생 끝에 낙이 온다”\n— 속담</item>
+        <item>“공든 탑이 무너지랴”\n— 속담</item>
+        <item>“첫술에 배부르랴”\n— 속담</item>
+        <item>“칠전팔기(七顚八起)”\n— 사자성어</item>
+        <item>“우공이산(愚公移山): 꾸준히 하면 산도 옮길 수 있다”\n— 고사성어</item>
+        <item>“마부작침(磨斧作針): 도끼를 갈아 바늘을 만든다”\n— 고사성어</item>
+        <item>“시련은 있어도 실패는 없다”\n— 정주영</item>
+        <item>“이봐, 해봤어?”\n— 정주영</item>
+        <item>“인생은 자전거를 타는 것과 같다. 균형을 잡으려면 계속 움직여야 한다.”\n— 알베르트 아인슈타인</item>
+        <item>“당신의 시간은 한정되어 있다. 그러니 다른 사람의 삶을 사느라 시간을 낭비하지 마라.”\n— 스티브 잡스</item>
+        <item>“나를 죽이지 못하는 것은 나를 더 강하게 만든다.”\n— 프리드리히 니체</item>
+        <item>“가장 큰 영광은 한 번도 넘어지지 않는 것이 아니라, 넘어질 때마다 다시 일어서는 데 있다.”\n— 올리버 골드스미스</item>
+        <item>“지금 있는 곳에서, 가진 것으로, 할 수 있는 일을 하라.”\n— 시어도어 루스벨트</item>
+        <item>“남을 이기는 사람은 힘이 있고, 자신을 이기는 사람은 강하다.”\n— 노자</item>
+        <item>“일이 어려워서 감히 하지 못하는 것이 아니라, 감히 하지 못하기 때문에 어려운 것이다.”\n— 세네카</item>
+        <item>“우리 가운데 인물이 없는 것은 인물이 되려고 마음먹고 힘쓰는 사람이 없는 까닭이다.”\n— 안창호</item>
+        <item>“하늘은 스스로 돕는 자를 돕는다”\n— 속담</item>
+        <item>“초지일관(初志一貫)”\n— 사자성어</item>
+        <item>“수적천석(水滴穿石)”\n— 고사성어</item>
+    </string-array>
+    <string name="pomodoro_done">완료</string>
+    <string name="pomodoro_switch_title">뽀모도로 진행 중</string>
+    <string name="pomodoro_switch_sleep_text">수면으로 전환해요. 뽀모도로를 중지할까요?</string>
+    <string name="pomodoro_switch_text">집중을 멈출까요, 계속할까요?</string>
+    <string name="pomodoro_switch_continue">계속하기</string>
+    <string name="pomodoro_switch_interrupt">중지</string>
+    <string name="pomodoro_skip">휴식 건너뛰기</string>
+    <string name="pomodoro_notifications_off_text">알림이 꺼져 있어요. 앱이 닫혀 있으면 단계가 끝나도 알 수 없어요.</string>
+    <string name="stats_focus_with_pomodoros">%1$s · 집중 %2$s</string>
+    <string name="stats_focus_only">집중 %1$s</string>
+    <!-- TalkBack: ряд помидорок в статистике -->
+    <plurals name="stats_pomodoro_count">
+        <item quantity="other">뽀모도로 %1$d회</item>
+    </plurals>
+    <string name="pomodoro_phase_paused">%1$s(일시중지됨)</string>
+    <string name="settings_general">일반</string>
+    <string name="settings_week_start">주 시작 요일</string>
+    <string name="action_expand">펼치기</string>
+    <string name="action_collapse">접기</string>
+    <string name="pomodoro_section_time">시간</string>
+    <string name="pomodoro_section_auto_start">자동 시작</string>
+    <string name="pomodoro_section_signals">알림 방식</string>
+    <string name="pomodoro_picture">이미지</string>
+    <string name="pomodoro_picture_hint">타이머 아래에 표시(모래시계 제외)</string>
+    <string name="pomodoro_picture_pick">사진 선택</string>
+    <string name="pomodoro_picture_reset">토마토로 되돌리기</string>
+    <string name="pomodoro_section_screen">화면 · 타이머 모양</string>
+    <string name="pomodoro_auto_start_breaks">휴식</string>
+    <string name="pomodoro_auto_start_breaks_help">집중이 끝날 때마다 탭하지 않아도 휴식이 자동으로 시작돼요.</string>
+    <string name="pomodoro_auto_start_focus">다음 뽀모도로</string>
+    <string name="pomodoro_auto_start_focus_help">짧은 휴식이 끝나면 다음 뽀모도로가 자동으로 시작돼요. 긴 휴식이 끝난 뒤에는 새 라운드를 시작할지 항상 물어봐요.</string>
+    <string name="pomodoro_signal_sound">소리</string>
+    <string name="pomodoro_signal_vibration">진동</string>
+    <string name="pomodoro_sound_focus">집중 시작 소리</string>
+    <string name="pomodoro_sound_break">휴식 시작 소리</string>
+    <string name="pomodoro_sound_default">기본 알림음</string>
+    <string name="pomodoro_sound_picker_title">소리</string>
+    <string name="pomodoro_keep_screen_on">화면 켜짐 유지</string>
+    <string name="pomodoro_keep_screen_on_help">뽀모도로가 진행 중이고 앱이 열려 있으면 화면이 꺼지지 않아요.</string>
+    <string name="pomodoro_signal_sound_help">단계가 바뀔 때 짧은 소리가 나요. 앱이 열려 있든 닫혀 있든 울려요.</string>
+    <string name="pomodoro_signal_vibration_help">단계가 바뀔 때 휴대전화가 짧게 진동해요.</string>
+    <string name="pomodoro_notifications_help">단계가 바뀔 때 무음 알림을 보내요. 앱이 닫혀 있으면 “휴식 시작”과 “종료” 버튼이 있는 알림으로, 열려 있으면 화면 아래에 한 줄로 나타나요. 소리와 진동은 따로 설정해요.</string>
+    <string name="pomodoro_face_arc">원호</string>
+    <string name="pomodoro_face_grid">격자</string>
+    <string name="pomodoro_face_hourglass">모래시계</string>
+    <string name="error_noise_failed">배경 소음을 재생하지 못했어요.</string>
+    <string name="pomodoro_section_noise">배경 소음</string>
+    <string name="pomodoro_noise_file">내 파일</string>
+    <string name="pomodoro_noise_file_name">파일: %1$s</string>
+    <string name="pomodoro_noise_file_pick">변경</string>
+    <string name="error_noise_file_keep">소음 파일을 열지 못했어요. 다시 선택해 주세요.</string>
+    <string name="error_noise_file_gone">소음 파일을 열 수 없어요. 삭제되었거나 옮겨졌을 수 있어요. 뽀모도로 설정에서 다시 선택해 주세요.</string>
+    <string name="error_sleep_trim_failed">깜빡하고 하루 넘게 켜 둔 수면 기록을 바로잡지 못했어요. 넘친 시간은 “%1$s”에 들어가야 해요. 다음에 앱을 열 때 다시 시도할게요.</string>
+    <string name="error_days_recompute_failed">새 기준으로 날짜를 다시 계산하지 못했어요. 지난 날짜의 통계가 정확하지 않을 수 있어요. 다음에 앱을 열 때 다시 시도할게요.</string>
+    <string name="pomodoro_noise_in_breaks">휴식 중에도</string>
+    <string name="pomodoro_noise_yielded">다른 앱에서 소리가 재생되어 소음을 멈췄어요.</string>
+    <string name="pomodoro_noise_resume">소음 다시 켜기</string>
+    <string name="pomodoro_noise">집중할 때 소음</string>
+    <string name="pomodoro_noise_help">소음은 집중하는 동안 재생되고(체크하면 휴식 중에도), 일시중지하면 함께 멈춰요. 앱이 닫혀 있어도 마찬가지예요. 다른 앱에서 소리가 재생되면 소음이 멈추니, 뽀모도로 화면에서 다시 켜세요. 음량은 휴대전화의 음량 버튼으로 조절해요. 화이트는 ‘쉬—’ 하는 소리, 핑크는 그보다 부드럽고, 브라운은 낮게 웅웅거려요. 블루는 화이트보다 밝고, 바이올렛은 휘파람에 가까워요. 그레이는 고르게 들리고, 그린은 숲처럼 중간 음역이에요. 빗소리는 띄엄띄엄 떨어지는 빗방울, 바람 소리는 불었다 멎었다 해요.</string>
+    <string name="pomodoro_noise_off">끔</string>
+    <string name="pomodoro_noise_white">화이트</string>
+    <string name="pomodoro_noise_pink">핑크</string>
+    <string name="pomodoro_noise_brown">브라운</string>
+    <string name="pomodoro_noise_blue">블루</string>
+    <string name="pomodoro_noise_violet">바이올렛</string>
+    <string name="pomodoro_noise_grey">그레이</string>
+    <string name="pomodoro_noise_green">그린</string>
+    <string name="pomodoro_noise_rain">빗소리</string>
+    <string name="pomodoro_noise_wind">바람 소리</string>
+    <string name="pomodoro_section_focus_mode">집중 모드</string>
+    <string name="pomodoro_strict_mode">엄격 모드</string>
+    <string name="pomodoro_strict_mode_help">완전히 몰입하는 모드예요. 집중하는 동안에는 일시중지할 수 없어요. 다른 앱으로 전환하면 10초 안에 돌아와야 하고, 그렇지 않으면 세션이 취소돼요. 화면을 끄거나 잠그는 건 괜찮아요. 휴대전화를 내려놓아도 돼요.</string>
+    <string name="pomodoro_strict_warning_title">집중으로 돌아오세요</string>
+    <string name="pomodoro_strict_warning_text">엄격 모드: %1$d⁠초 후 세션이 취소돼요</string>
+    <string name="pomodoro_strict_cancelled_title">세션이 취소됐어요</string>
+    <string name="pomodoro_strict_cancelled_text">엄격 모드로 집중하는 중에 앱을 벗어났어요</string>
+    <string name="error_focus_dnd_failed">휴대전화의 방해 금지 모드를 바꾸지 못했어요.</string>
+    <string name="pomodoro_dnd">방해 금지 모드</string>
+    <string name="pomodoro_dnd_help">집중하는 동안 다른 앱의 알림을 울리지 않게 해요. 휴대전화가 ‘중요 알림만 허용’으로 바뀌고(휴대전화 설정에서 허용한 전화와 알람은 계속 울려요), 집중이 끝나면 원래대로 돌아가요. 일시중지나 휴식 중에는 바뀌지 않아요.</string>
+    <string name="pomodoro_dnd_access_needed">방해 금지 모드 접근 권한이 필요해요</string>
+    <string name="pomodoro_dnd_access_hint">휴대전화 설정에서 Timespan을 허용해 주세요. 허용하지 않으면 이 모드가 켜지지 않아요.</string>
+    <string name="error_focus_dnd_left_on">Timespan이 집중을 위해 방해 금지 모드를 켰는데, 접근 권한이 취소됐어요. 빠른 설정에서 방해 금지 모드를 꺼 주세요.</string>
+    <string name="pomodoro_strict_needs_notifications">알림이 꺼져 있어요. 10초 전 경고가 표시되지 않아요.</string>
+
+    <!-- Иконки пака: названия для TalkBack (IconPack.kt) -->
+    <string name="pack_smile">미소</string>
+    <string name="pack_heart">하트</string>
+    <string name="pack_team">팀</string>
+    <string name="pack_kids">아이들</string>
+    <string name="pack_baby">아기</string>
+    <string name="pack_stroller">유모차</string>
+    <string name="pack_girl">여자아이</string>
+    <string name="pack_boy">남자아이</string>
+    <string name="pack_girlface">여자아이 얼굴</string>
+    <string name="pack_boyface">남자아이 얼굴</string>
+    <string name="pack_doll">인형</string>
+    <string name="pack_duck">고무 오리</string>
+    <string name="pack_toys">장난감</string>
+    <string name="pack_cat">고양이</string>
+    <string name="pack_dog">강아지</string>
+    <string name="pack_run">달리기</string>
+    <string name="pack_walk">걷기</string>
+    <string name="pack_hiking">등산</string>
+    <string name="pack_bicycle">자전거</string>
+    <string name="pack_bike">로드바이크</string>
+    <string name="pack_swim">수영</string>
+    <string name="pack_dumb">아령</string>
+    <string name="pack_gymbag">운동 가방</string>
+    <string name="pack_sneaker">운동화</string>
+    <string name="pack_yoga">요가</string>
+    <string name="pack_asana">요가 자세</string>
+    <string name="pack_stretch">스트레칭</string>
+    <string name="pack_dance">춤</string>
+    <string name="pack_house">집</string>
+    <string name="pack_sofa">소파</string>
+    <string name="pack_bath">욕조</string>
+    <string name="pack_shower">샤워</string>
+    <string name="pack_handwash">손 씻기</string>
+    <string name="pack_toothbrush">칫솔</string>
+    <string name="pack_touch">네일</string>
+    <string name="pack_broom">빗자루</string>
+    <string name="pack_washer">세탁기</string>
+    <string name="pack_iron">다리미</string>
+    <string name="pack_hanger">옷걸이</string>
+    <string name="pack_pot">냄비</string>
+    <string name="pack_cutlery">포크와 숟가락</string>
+    <string name="pack_mug">머그잔</string>
+    <string name="pack_bottle">물병</string>
+    <string name="pack_tomato">토마토</string>
+    <string name="pack_plant">식물</string>
+    <string name="pack_tools">공구</string>
+    <string name="pack_hammer">망치</string>
+    <string name="pack_case">서류 가방</string>
+    <string name="pack_vest">정장</string>
+    <string name="pack_laptop">노트북</string>
+    <string name="pack_phone">휴대전화</string>
+    <string name="pack_call">전화 통화</string>
+    <string name="pack_video">영상 통화</string>
+    <string name="pack_chat">채팅</string>
+    <string name="pack_envelope">봉투</string>
+    <string name="pack_mailpen">편지 쓰기</string>
+    <string name="pack_notes">메모</string>
+    <string name="pack_paper">문서</string>
+    <string name="pack_bills">청구서</string>
+    <string name="pack_trading">주식 차트</string>
+    <string name="pack_news">뉴스</string>
+    <string name="pack_learn">학습</string>
+    <string name="pack_gradcap">학사모</string>
+    <string name="pack_book">책</string>
+    <string name="pack_reading">독서</string>
+    <string name="pack_language">외국어</string>
+    <string name="pack_melody">음악</string>
+    <string name="pack_guitar">기타</string>
+    <string name="pack_piano">피아노</string>
+    <string name="pack_sing">노래</string>
+    <string name="pack_mic">마이크</string>
+    <string name="pack_tv">TV</string>
+    <string name="pack_clapper">슬레이트</string>
+    <string name="pack_theater">극장</string>
+    <string name="pack_camera">카메라</string>
+    <string name="pack_gamepad">게임패드</string>
+    <string name="pack_brush">붓</string>
+    <string name="pack_brush2">그림붓</string>
+    <string name="pack_scissors">가위</string>
+    <string name="pack_yarn">뜨개질</string>
+    <string name="pack_wine">와인</string>
+    <string name="pack_beer">맥주</string>
+    <string name="pack_shop">가게</string>
+    <string name="pack_eshop">온라인 쇼핑</string>
+    <string name="pack_basket">장바구니</string>
+    <string name="pack_kraftbag">쇼핑백</string>
+    <string name="pack_backpack">배낭</string>
+    <string name="pack_car">자동차</string>
+    <string name="pack_car2">스포츠카</string>
+    <string name="pack_taxi">택시</string>
+    <string name="pack_bus">버스</string>
+    <string name="pack_train">기차</string>
+    <string name="pack_motorcycle">오토바이</string>
+    <string name="pack_scooter">스쿠터</string>
+    <string name="pack_plane">비행기</string>
+    <string name="pack_compass">나침반</string>
+    <string name="pack_palm">야자수</string>
+    <string name="pack_doctor">의사</string>
+    <string name="pack_pills">약</string>
+    <string name="pack_drop">물방울</string>
+    <string name="pack_fire">불</string>
+    <string name="pack_flower">꽃</string>
+    <string name="pack_tree">나무</string>
+    <string name="pack_moon">달</string>
+</resources>

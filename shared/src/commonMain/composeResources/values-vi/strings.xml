@@ -1,0 +1,807 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Вьетнамский: к пользователю — «bạn», как Android и Google; без anh/chị/em и частиц,
+         выдающих возраст или пол. Приложение о себе — без местоимения («Timespan sẽ…»),
+         о команде — «chúng tôi». Перевод — с тайского со сверкой по английскому. -->
+    <!-- Общие действия -->
+    <string name="action_next">Tiếp</string>
+    <string name="action_back">Quay lại</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="action_add">Thêm</string>
+    <string name="action_edit">Sửa</string>
+    <string name="action_delete">Xóa</string>
+    <!-- Сдвиг времени: «позже / раньше» — как в sleep_later / sleep_earlier -->
+    <string name="action_increase">Muộn hơn</string>
+    <string name="action_decrease">Sớm hơn</string>
+
+    <!-- Ошибки -->
+    <string name="error_save_failed">Không lưu được. Vui lòng thử lại.</string>
+    <string name="error_load_failed">Không tải được dữ liệu.</string>
+    <string name="error_switch_failed">Không chuyển được hoạt động. Vui lòng thử lại.</string>
+
+    <!-- Длительности (DurationFormatter): коротко и слитно, как «7h 45p» в повседневной переписке;
+         варианты «7 giờ 45 phút», «7h 45ph» — на выбор пользователя -->
+    <string name="duration_less_than_minute">dưới 1\u00A0phút</string>
+    <string name="duration_minutes">%1$dp</string>
+    <string name="duration_hours">%1$dh</string>
+    <string name="duration_hours_minutes">%1$dh %2$dp</string>
+
+    <!-- Онбординг -->
+    <string name="onboarding_welcome_title">Chào bạn! Đây là Timespan</string>
+    <string name="onboarding_welcome_text">Chạm vào việc bạn đang làm — Timespan sẽ bấm giờ giúp bạn. Chỉ sau một, hai ngày, bạn sẽ thấy thời gian của mình đi đâu về đâu.</string>
+    <string name="onboarding_pick_title">Mỗi ngày bạn thường làm gì?</string>
+    <string name="onboarding_pick_text">Chọn những hoạt động bạn làm hằng ngày. Sau này, nhấn giữ một hoạt động bất kỳ để sửa hoặc xóa.</string>
+    <string name="onboarding_add_custom">Tự thêm</string>
+    <string name="onboarding_flags_title">Tùy chọn hoạt động</string>
+    <string name="onboarding_flags_text">Thức dậy sau giấc ngủ là bắt đầu ngày mới. “Chuỗi” đếm số ngày liên tiếp và chúc mừng khi bạn đạt mốc. “Động viên” dành cho những lúc bạn cần thêm động lực: khi bắt đầu, bạn sẽ nhận được lời chúc may mắn và một câu nói hay.</string>
+    <string name="onboarding_start">Bắt đầu thôi</string>
+
+    <!-- Главный экран -->
+    <string name="freedom">Thời gian rảnh</string>
+    <string name="freedom_button">%1$s — dừng bấm giờ</string>
+    <string name="tracker_empty_title">Bạn đang làm gì?</string>
+    <string name="tracker_empty_text">Chạm vào một biểu tượng bên dưới — đồng hồ chạy ngay.</string>
+    <string name="tracker_since">từ %1$s</string>
+    <string name="tracker_started_ago">Bắt đầu cách đây %1$s</string>
+    <string name="tracker_pick_start">Chọn giờ…</string>
+    <string name="start_dialog_title">“%1$s” bắt đầu lúc nào?</string>
+    <string name="start_mode_time">Lúc</string>
+    <string name="start_mode_minutes">Mấy phút trước</string>
+    <string name="start_minutes_label">Số phút</string>
+    <string name="start_preview">Bắt đầu lúc %1$s — cách đây %2$s</string>
+    <string name="start_preview_clamped">Đây là lúc hoạt động trước đó bắt đầu</string>
+    <string name="action_start">Bắt đầu</string>
+
+    <!-- Активности -->
+    <string name="activities_title">Hoạt động của tôi</string>
+    <string name="activities_add">Hoạt động mới</string>
+    <string name="activities_archive">Lưu trữ</string>
+    <string name="activities_freedom_section">Khi không bấm giờ</string>
+    <string name="activity_new_title">Hoạt động mới</string>
+    <string name="activity_edit_title">Hoạt động</string>
+    <string name="activity_name">Tên</string>
+    <string name="activity_change_emoji">Đổi biểu tượng</string>
+    <string name="icon_tab_pack">Biểu tượng</string>
+    <string name="icon_tab_emoji">Emoji</string>
+    <string name="icon_tab_sticker">Nhãn dán</string>
+    <string name="icon_tab_photo">Ảnh</string>
+    <string name="icon_sticker_hint">Trong Gboard, nhập hai emoji vào ô — các hình ghép Emoji Kitchen sẽ hiện phía trên bàn phím. Chạm vào hình bạn thích để dùng làm biểu tượng.</string>
+    <string name="icon_sticker_field">Emoji hoặc nhãn dán</string>
+    <string name="icon_photo_hint">Chọn một ảnh, rồi dùng ngón tay để di chuyển và phóng to: phần nằm trong vòng tròn sẽ thành biểu tượng.</string>
+    <string name="icon_photo_pick">Chọn ảnh</string>
+    <string name="photo_crop_title">Căn chỉnh ảnh</string>
+    <string name="photo_crop_hint">Kéo ảnh bằng một ngón tay; dùng hai ngón tay để phóng to.</string>
+    <string name="error_photo_unreadable">Không mở được ảnh. Vui lòng chọn lại.</string>
+    <string name="icon_draft_lost">Hình bạn đã chọn chưa được lưu. Vui lòng chọn lại.</string>
+    <string name="error_icon_failed">Không lưu được hình. Vui lòng thử lại.</string>
+    <string name="error_no_photo_picker">Điện thoại này không có trình chọn ảnh.</string>
+    <string name="activity_color">Màu viền</string>
+    <!-- Названия цветов дела — для TalkBack (кружки палитры) -->
+    <string name="color_red">Đỏ</string>
+    <string name="color_orange">Cam</string>
+    <string name="color_amber">Vàng hổ phách</string>
+    <string name="color_lime">Xanh nõn chuối</string>
+    <string name="color_green">Xanh lá</string>
+    <string name="color_teal">Xanh ngọc</string>
+    <string name="color_cyan">Xanh lơ</string>
+    <string name="color_sky">Xanh da trời</string>
+    <string name="color_blue">Xanh dương</string>
+    <string name="color_indigo">Xanh chàm</string>
+    <string name="color_violet">Tím</string>
+    <string name="color_pink">Hồng</string>
+    <string name="color_brown">Nâu</string>
+    <string name="color_slate">Xám đá</string>
+    <string name="activity_archive">Chuyển vào lưu trữ</string>
+    <string name="activity_unarchive">Bỏ lưu trữ</string>
+    <string name="activity_archive_hint">Hoạt động này đã có lịch sử nên không xóa được — hoạt động đã lưu trữ vẫn hiện trong thống kê.</string>
+    <string name="activity_freedom_hint">Khoảng thời gian bạn không bấm giờ cho việc nào: không có lời nhắc nhưng vẫn hiện trong thống kê. Bạn có thể đổi tên, biểu tượng và màu.</string>
+    <string name="activity_delete_confirm">Xóa hoạt động này?</string>
+    <string name="activity_remove_delete_title">Xóa “%1$s”?</string>
+    <string name="activity_remove_archive_title">Chuyển “%1$s” vào lưu trữ?</string>
+    <string name="flag_sleep">Ngủ</string>
+    <string name="flag_sleep_hint">Thức dậy là bắt đầu ngày mới; không nhắc trong lúc ngủ</string>
+    <string name="flag_support">Động viên</string>
+    <string name="flag_support_hint">Dành cho những lúc bạn cần thêm động lực: khi bắt đầu, bạn sẽ nhận được lời chúc may mắn và một câu nói hay</string>
+    <string name="flag_support_short">Động viên</string>
+    <!-- Галочка в строке дела для TalkBack: «Sleep: Reading» -->
+    <string name="flag_for_activity">%1$s: %2$s</string>
+    <string name="activity_flags_title">Tùy chọn</string>
+    <!-- «How it works» — «Cách dùng»: «hoạt động» здесь путалось бы с «активностью» -->
+    <string name="activities_how_title">Cách dùng</string>
+    <string name="activities_how_text">Thức dậy sau giấc ngủ là bắt đầu ngày mới. “Chuỗi” đếm số ngày liên tiếp và chúc mừng khi bạn đạt mốc. “Động viên” dành cho những lúc bạn cần thêm động lực: khi bắt đầu, bạn sẽ nhận được lời chúc may mắn và một câu nói hay. Chạm vào biểu tượng bất kỳ để đổi màu viền.</string>
+    <plurals name="activities_total">
+        <item quantity="other">Tổng cộng %1$d hoạt động</item>
+    </plurals>
+    <string name="unsaved_title">Lưu thay đổi?</string>
+    <string name="unsaved_discard">Không lưu</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_theme">Giao diện</string>
+    <string name="theme_system">Theo hệ thống</string>
+    <string name="theme_light">Sáng</string>
+    <string name="theme_dark">Tối</string>
+    <string name="settings_language">Ngôn ngữ</string>
+    <string name="language_system">Theo hệ thống</string>
+    <string name="settings_timer_style">Bộ đếm giờ</string>
+    <string name="timer_style_digital">hh:mm:ss</string>
+    <string name="timer_style_ring">Vòng tròn</string>
+    <!-- «Clock» — часы со стрелками: «Đồng hồ kim», чтобы не путать с другими циферблатами -->
+    <string name="timer_style_clock">Đồng hồ kim</string>
+    <!-- «Calm» — «Thư thái» (спокойно, без спешки); варианты: Nhẹ nhàng, Tĩnh lặng -->
+    <string name="timer_style_words">Thư thái</string>
+    <!-- Clocks shared by the timer and pomodoro (user's mockup) -->
+    <string name="clock_dots">Ma trận chấm</string>
+    <string name="clock_worms">Con sâu</string>
+    <string name="clock_steps">Bậc thang</string>
+    <!-- Odometer — «Công-tơ-mét»: так во Вьетнаме называют счётчик пробега мотобайка -->
+    <string name="clock_drums">Công-tơ-mét</string>
+    <string name="clock_flip">Đồng hồ lật</string>
+    <string name="clock_label_hours">GIỜ</string>
+    <string name="clock_label_minutes">PHÚT</string>
+    <string name="clock_label_seconds">GIÂY</string>
+    <string name="settings_day_boundary">Ngày mới bắt đầu lúc</string>
+    <string name="settings_day_boundary_hint">Chỉ áp dụng khi bạn không đánh dấu giấc ngủ. Nếu có, ngày mới bắt đầu lúc bạn thức dậy.</string>
+    <string name="settings_sleep_goal">Mục tiêu ngủ</string>
+    <string name="settings_sleep_goal_hint">Dùng để so sánh trong thống kê giấc ngủ của bạn.</string>
+
+    <!-- Готовый набор активностей -->
+    <string name="preset_toilet">Đi vệ sinh</string>
+    <string name="preset_shower">Tắm</string>
+    <string name="preset_workout">Tập thể dục</string>
+    <string name="preset_yoga">Yoga</string>
+    <string name="preset_run">Chạy bộ</string>
+    <string name="preset_bicycle">Đạp xe</string>
+    <string name="preset_swim">Bơi</string>
+    <string name="preset_cooking">Nấu ăn</string>
+    <string name="preset_eating">Ăn uống</string>
+    <string name="preset_coffee">Cà phê</string>
+    <string name="preset_music">Nghe nhạc</string>
+    <string name="preset_feed">Mạng xã hội</string>
+    <string name="preset_tv">TV/Phim</string>
+    <string name="preset_games">Chơi game</string>
+    <string name="preset_reading">Đọc sách</string>
+    <string name="preset_study">Học</string>
+    <string name="preset_languages">Học ngoại ngữ</string>
+    <string name="preset_work">Làm việc</string>
+    <string name="preset_computer">Máy tính</string>
+    <string name="preset_meeting">Họp</string>
+    <string name="preset_call">Gọi điện</string>
+    <string name="preset_driving">Lái xe</string>
+    <string name="preset_transport">Đi lại</string>
+    <string name="preset_walk">Đi dạo</string>
+    <string name="preset_shopping">Mua sắm</string>
+    <string name="preset_cleaning">Dọn dẹp</string>
+    <string name="preset_laundry">Giặt giũ</string>
+    <string name="preset_kids">Chăm con</string>
+    <string name="preset_pet">Thú cưng</string>
+    <string name="preset_friends">Bạn bè</string>
+    <string name="preset_hobby">Sở thích</string>
+    <string name="preset_health">Sức khỏe</string>
+    <string name="preset_rest">Nghỉ ngơi</string>
+    <string name="preset_sleep">Ngủ</string>
+    <!-- Уведомления (этап 2) -->
+    <string name="error_notifications_failed">Không cập nhật được thông báo.</string>
+    <string name="error_open_settings_failed">Không mở được cài đặt hệ thống.</string>
+    <string name="error_open_page_failed">Không mở được trang.</string>
+    <string name="channel_ongoing">Hoạt động hiện tại</string>
+    <string name="channel_ongoing_description">Đồng hồ và nút chuyển nhanh trên thanh thông báo</string>
+    <string name="channel_reminders">Lời nhắc</string>
+    <string name="channel_reminders_description">Hỏi “Vẫn đang làm chứ?” theo khoảng thời gian bạn đặt</string>
+    <string name="channel_problems">Lỗi</string>
+    <string name="channel_problems_description">Khi có sự cố trong lúc ứng dụng đang đóng</string>
+    <string name="problem_title">Đã xảy ra lỗi</string>
+    <string name="morning_title">☀️ Ngày mới rồi!</string>
+    <string name="morning_text">Chạm vào hoạt động đầu tiên — đồng hồ sẽ chạy ngay</string>
+    <string name="reminder_title">%1$s — vẫn đang làm chứ?</string>
+    <string name="reminder_text">%1$s · đã %2$s</string>
+    <string name="reminder_yes">Đúng vậy</string>
+    <string name="reminder_change">Đổi</string>
+    <string name="ongoing_text_quiet">%1$s · %2$s</string>
+
+    <!-- Не беспокоить: своя тишина напоминаний — «Tạm dừng nhắc», системный режим — «Không làm phiền» (как в тайском) -->
+    <string name="dnd_title">Tạm dừng nhắc</string>
+    <string name="dnd_menu_header">Tạm thời đừng nhắc</string>
+    <string name="dnd_hour_1">Trong 1\u00A0giờ</string>
+    <string name="dnd_hour_2">Trong 2\u00A0giờ</string>
+    <string name="dnd_hour_3">Trong 3\u00A0giờ</string>
+    <string name="dnd_until_switch">Đến khi đổi hoạt động</string>
+    <string name="dnd_until_morning">Đến sáng mai</string>
+    <string name="dnd_until_time_menu">Đến %1$s</string>
+    <string name="dnd_off">Bật lại lời nhắc</string>
+    <string name="dnd_until_time">🔕 đến %1$s</string>
+    <string name="dnd_until_switch_short">🔕 đến khi đổi</string>
+    <string name="dnd_keep_title">Vẫn tắt lời nhắc?</string>
+    <string name="dnd_keep_text">Lời nhắc đang tắt đến %1$s. Tắt luôn cho hoạt động mới chứ?</string>
+    <string name="dnd_keep_yes">Vẫn tắt</string>
+    <string name="dnd_keep_no">Nhắc tôi</string>
+
+    <!-- Просьба включить уведомления -->
+    <string name="notifications_banner_text">Thông báo đang tắt — không có đồng hồ trên thanh thông báo và không có lời nhắc.</string>
+    <string name="notifications_banner_enable">Bật</string>
+    <string name="action_close">Đóng</string>
+    <string name="action_ok">OK</string>
+    <string name="onboarding_notify_title">Đồng hồ trên thanh thông báo</string>
+    <string name="onboarding_notify_text">Hãy cho phép thông báo: đồng hồ và nút chuyển nhanh sẽ nằm trên thanh thông báo, và thỉnh thoảng Timespan sẽ hỏi “Vẫn đang làm chứ?”.</string>
+    <string name="onboarding_notify_allow">Cho phép thông báo</string>
+    <string name="onboarding_notify_granted">Đã bật thông báo ✓</string>
+
+    <!-- Настройки уведомлений -->
+    <string name="settings_notifications">Thông báo</string>
+    <string name="settings_reminders">Hỏi lại sau mỗi</string>
+    <string name="reminders_off">Tắt</string>
+    <string name="settings_wake_time">Giờ thức dậy</string>
+    <string name="settings_wake_time_hint">Cho lời chào buổi sáng và “Tạm dừng nhắc đến sáng mai”</string>
+    <string name="settings_morning_prompt">Lời chào buổi sáng</string>
+    <string name="settings_morning_prompt_hint">Nếu đến giờ thức dậy mà bạn vẫn đang ngủ hoặc chưa bấm giờ việc gì, bạn sẽ nhận được thông báo nhắc ghi lại hoạt động đầu tiên</string>
+    <string name="settings_notifications_off">Thông báo đang tắt</string>
+    <string name="settings_notifications_trouble">Không nhận được lời nhắc?</string>
+
+    <!-- Если напоминания не приходят. Пункты меню — слово в слово из docs/phone-settings-labels.md (vi) -->
+    <string name="help_notifications_title">1. Thông báo</string>
+    <string name="help_notifications_on">Đang bật ✓</string>
+    <string name="help_notifications_off">Đang tắt — không có đồng hồ trên thanh thông báo và không có lời nhắc</string>
+    <string name="help_open_notification_settings">Mở cài đặt thông báo</string>
+    <string name="help_battery_title">2. Tối ưu hóa pin</string>
+    <string name="help_battery_text">Android có thể cho ứng dụng “ngủ”, khiến lời nhắc đến trễ. Tìm Timespan trong danh sách và chọn “Không tối ưu hóa”.</string>
+    <string name="help_battery_ok">Timespan không bị hạn chế ✓</string>
+    <string name="help_open_battery_settings">Mở cài đặt pin</string>
+    <string name="help_vendor_title">3. Cài đặt của nhà sản xuất</string>
+    <string name="help_vendor_text">Một số điện thoại tự đóng ứng dụng. Hãy tìm hãng điện thoại của bạn:</string>
+    <!-- OnePlus: вьетнамских страниц OnePlus нет — как в тайском, только старый путь словами AOSP (А); новый путь
+         ColorOS найден лишь в блогах (В), замок — без цитаты -->
+    <string name="help_vendor_oneplus">OnePlus: Cài đặt → Pin → Tối ưu hóa pin → Timespan → Không tối ưu hóa. Trong màn hình ứng dụng gần đây, hãy khóa Timespan (biểu tượng ổ khóa).</string>
+    <!-- Xiaomi: «Quản lý ứng dụng», «Tự khởi chạy», «Tiết kiệm pin», «Không hạn chế» — прошивка HyperOS (А);
+         на странице mi.com/vn «Tự động khởi động nền» — проверить на телефоне Xiaomi -->
+    <string name="help_vendor_xiaomi">Xiaomi, Redmi, POCO: Cài đặt → Ứng dụng → Quản lý ứng dụng → Timespan → bật “Tự khởi chạy”; Tiết kiệm pin → Không hạn chế.</string>
+    <!-- Huawei: «Khởi chạy ứng dụng», «Quản lý tự động» — А (docs/phone-settings-labels.md); окна «Управление
+         вручную» по-вьетнамски не нашлось — поэтому «выключите автоматическое управление» -->
+    <string name="help_vendor_huawei">Huawei, Honor: Cài đặt → Pin → Khởi chạy ứng dụng → Timespan → tắt “Quản lý tự động”, bật cả ba công tắc.</string>
+    <!-- Samsung: путь и «Không hạn chế» — docs/phone-settings-labels.md (vi) -->
+    <string name="help_vendor_samsung">Samsung: Cài đặt → Ứng dụng → Timespan → Pin → Không hạn chế.</string>
+    <string name="help_vendor_more">Điện thoại khác: %1$s</string>
+    <!-- Статистика (этап 3) -->
+    <string name="stats_title">Thống kê</string>
+    <string name="stats_today">Hôm nay</string>
+    <string name="stats_yesterday">Hôm qua</string>
+    <string name="stats_previous_day">Ngày trước</string>
+    <string name="stats_next_day">Ngày sau</string>
+    <string name="stats_previous_week">Tuần trước</string>
+    <string name="stats_next_week">Tuần sau</string>
+    <string name="stats_previous_month">Tháng trước</string>
+    <string name="stats_next_month">Tháng sau</string>
+    <string name="stats_open_summary">xem tóm tắt</string>
+    <string name="stats_no_data">Chưa có dữ liệu nào. Chạm vào một hoạt động trên màn hình chính — thống kê sẽ hiện ở đây.</string>
+    <string name="stats_empty_day">Ngày này không ghi lại gì.</string>
+    <string name="stats_total">tổng</string>
+    <string name="stats_wake_up">Thức dậy lúc %1$s</string>
+    <string name="stats_percent">%1$d%</string>
+    <string name="stats_percent_below_one">&lt;1%</string>
+    <string name="stats_timeline">Dòng thời gian</string>
+    <string name="stats_day_pomodoros">Pomodoro: %1$d · tập trung %2$s</string>
+    <string name="stats_interval">%1$s – %2$s</string>
+    <string name="stats_now">bây giờ</string>
+    <!-- Меню статистики: верхний ряд — о чём, второй — за какое время или в каком виде -->
+    <string name="stats_section_general">Tổng quan</string>
+    <string name="stats_section_activity">Hoạt động</string>
+    <string name="stats_section_sleep">Giấc ngủ</string>
+    <string name="stats_view_day">Ngày</string>
+    <string name="stats_view_week">Tuần</string>
+    <string name="stats_view_month">Tháng</string>
+    <!-- «All days» — «Lịch sử», как в тайском и индонезийском: «Tất cả các ngày» длинно и читается как «каждый день» -->
+    <string name="stats_view_all_days">Lịch sử</string>
+    <string name="activity_view_summary">Tóm tắt</string>
+    <string name="activity_view_year">Năm</string>
+    <string name="stats_load_more">Xem các ngày trước</string>
+    <!-- «Активность»: календарь месяца и карта года -->
+    <string name="day_activity">%1$s %2$s</string>
+    <!-- Запятая между делами в списке: в арабском своя — «،» -->
+    <string name="list_separator">,\u0020</string>
+    <string name="calendar_summary">%1$s · tổng %2$s</string>
+    <plurals name="calendar_days">
+        <item quantity="other">%1$d\u00A0ngày</item>
+    </plurals>
+    <string name="calendar_none">Chưa có ngày nào</string>
+    <string name="calendar_less">ít</string>
+    <string name="calendar_more">nhiều</string>
+    <!-- Сравнение с прошлым периодом («Неделя», «Месяц») -->
+    <string name="compare_week">Mũi tên: so với tuần trước</string>
+    <string name="compare_month">Mũi tên: so với tháng trước</string>
+    <string name="compare_week_soon">Từ %1$s sẽ có so sánh với tuần trước</string>
+    <string name="compare_month_soon">Từ %1$s sẽ có so sánh với tháng trước</string>
+    <!-- Период ещё идёт: сравнение с такой же частью предыдущего — «Arrows compare with October 1–24» -->
+    <string name="compare_same_part">Mũi tên: so với %1$s</string>
+    <string name="change_new">mới</string>
+    <string name="change_more_spoken">nhiều hơn %1$s</string>
+    <string name="change_less_spoken">ít hơn %1$s</string>
+    <string name="change_same_spoken">gần như không đổi</string>
+    <string name="change_new_spoken">mới trong kỳ này</string>
+    <!-- «Сон» -->
+    <string name="sleep_compare">So với các đêm %1$s</string>
+    <string name="sleep_earlier">sớm hơn %1$s</string>
+    <string name="sleep_later">muộn hơn %1$s</string>
+    <string name="sleep_same_time">không đổi</string>
+    <string name="sleep_none">Tháng qua chưa có giấc ngủ nào được ghi lại. Hãy đánh dấu “Ngủ” cho một hoạt động trong mục Hoạt động của tôi — lịch ngủ của bạn sẽ hiện ở đây.</string>
+    <string name="sleep_average">Trung bình</string>
+    <string name="sleep_bed">Giờ đi ngủ</string>
+    <string name="sleep_wake">Giờ thức dậy</string>
+    <string name="sleep_pattern">Lịch ngủ</string>
+    <plurals name="sleep_nights">
+        <item quantity="other">%1$d\u00A0đêm</item>
+    </plurals>
+    <string name="sleep_well_rested">Ngủ đủ (từ %1$s trở lên): %2$s</string>
+    <plurals name="sleep_well_rested_nights">
+        <item quantity="other">%1$d trên %2$d\u00A0đêm</item>
+    </plurals>
+    <string name="sleep_usual_marks">Các vạch cho biết giờ thường ngày của bạn</string>
+    <string name="sleep_night_spoken">%1$s · đi ngủ lúc %2$s, dậy lúc %3$s, %4$s</string>
+    <!-- «Сводка» активности -->
+    <string name="summary_total">Tổng</string>
+    <string name="summary_per_day">Mỗi ngày có làm</string>
+    <string name="summary_per_week">Mỗi tuần</string>
+    <string name="summary_active_days">Số ngày có làm</string>
+    <string name="summary_active_days_value">%1$d trên %2$d</string>
+    <!-- Пояснения к числам «Сводки» по нажатию (решение пользователя 2026-11-25); %1$s — день первой записи: «Oct 8» -->
+    <string name="stats_how_counted">xem cách tính</string>
+    <string name="summary_total_hint">Toàn bộ thời gian đã ghi cho hoạt động này kể từ %1$s</string>
+    <string name="summary_per_day_hint">Tổng chia cho số ngày có làm hoạt động này.</string>
+    <string name="summary_per_week_hint">Tổng chia cho số ngày kể từ lần ghi đầu tiên (tính cả hôm nay), rồi nhân với 7.</string>
+    <string name="summary_active_days_hint">Số ngày có làm hoạt động này trên tổng số ngày kể từ lần ghi đầu tiên.</string>
+    <string name="summary_weeks">Theo tuần</string>
+    <plurals name="summary_weeks_count">
+        <item quantity="other">%1$d\u00A0tuần</item>
+    </plurals>
+    <string name="summary_weekdays">Theo thứ trong tuần</string>
+    <string name="summary_average">trung bình</string>
+    <string name="summary_hours">Khung giờ trong ngày</string>
+    <string name="summary_peak">Chủ yếu từ %1$s đến %2$s</string>
+    <string name="summary_records">Kỷ lục</string>
+    <string name="record_longest_session">Lần dài nhất</string>
+    <string name="record_busiest_day">Ngày làm nhiều nhất</string>
+    <string name="record_streak">Chuỗi dài nhất</string>
+    <string name="record_first">Lần đầu ghi</string>
+    <!-- Серии «дней подряд» -->
+    <plurals name="streak_days">
+        <item quantity="other">%1$d\u00A0ngày</item>
+    </plurals>
+    <!-- Число дней коротко — в таблицах серий и рекордов, в календаре дела; вслух — streak_days / calendar_days.
+         «ngày» и так короткое; сокращение «26ng» вьетнамцу непривычно — число и слово через неразрывный пробел -->
+    <plurals name="days_short">
+        <item quantity="other">%1$d\u00A0ngày</item>
+    </plurals>
+    <plurals name="streak_in_a_row">
+        <item quantity="other">ngày liên tiếp</item>
+    </plurals>
+    <string name="streak_since">từ %1$s</string>
+    <string name="streak_record">Kỷ lục</string>
+    <string name="streak_record_value">Kỷ lục: %1$s</string>
+    <string name="streak_spoken">Chuỗi: %1$d %2$s, kỷ lục %3$s</string>
+    <string name="streak_row_spoken">%1$s · %2$s, %3$s</string>
+    <string name="streak_none">chưa có chuỗi</string>
+    <string name="streaks_title">Chuỗi ngày</string>
+    <string name="streaks_how_title">Cách tính</string>
+    <string name="streaks_how_text">Chuỗi là những ngày liên tiếp bạn dành cho một hoạt động ít nhất %1$s. Chỉ cần làm trước giờ đi ngủ là chuỗi vẫn được giữ. Mỗi chấm là một ngày — chấm màu cam là ngày được tính. Bạn có thể bật chuỗi cho bất kỳ hoạt động nào trong Cài đặt.</string>
+    <string name="streaks_empty">Chưa có chuỗi nào.</string>
+    <string name="flag_streak">Chuỗi</string>
+    <!-- Подпись столбца в шапке таблицы галочек (онбординг, «Мои активности»); короче полной, если язык просит -->
+    <string name="flag_streak_short">Chuỗi</string>
+    <string name="flag_streak_hint">Đếm số ngày liên tiếp và chúc mừng khi đạt mốc</string>
+    <string name="praise_streak_title">Ngày thứ %1$d của chuỗi!</string>
+    <string name="praise_streak_text">“%1$s”: ngày này qua ngày khác, không bỏ ngày nào. %2$s</string>
+    <string name="praise_streak_record">Kỷ lục của bạn là %1$s.</string>
+    <string name="praise_streak_best">Đây là chuỗi dài nhất của bạn!</string>
+    <string name="praise_streak_ok">Cứ thế phát huy nhé!</string>
+    <!-- Месяц у тепловой карты: «Thg 1» — сокращение самого Android; «T1» путалось бы с днями недели (T2 = понедельник) -->
+    <string-array name="month_short">
+        <item>Thg 1</item>
+        <item>Thg 2</item>
+        <item>Thg 3</item>
+        <item>Thg 4</item>
+        <item>Thg 5</item>
+        <item>Thg 6</item>
+        <item>Thg 7</item>
+        <item>Thg 8</item>
+        <item>Thg 9</item>
+        <item>Thg 10</item>
+        <item>Thg 11</item>
+        <item>Thg 12</item>
+    </string-array>
+    <string name="calendar_open_day">xem ngày này</string>
+    <string name="calendar_day_description">%1$s · %2$s</string>
+    <string name="calendar_day_empty">không có gì</string>
+    <!-- Правка ленты дня -->
+    <string name="edit_change_activity">Đổi hoạt động</string>
+    <string name="edit_move_start">Đổi giờ bắt đầu</string>
+    <string name="edit_move_end">Đổi giờ kết thúc</string>
+    <string name="edit_insert">Chèn hoạt động vào giữa…</string>
+    <string name="edit_choose_activity">Hoạt động nào?</string>
+    <string name="edit_start_title">“%1$s” bắt đầu lúc nào?</string>
+    <string name="edit_end_title">“%1$s” kết thúc lúc nào?</string>
+    <string name="edit_insert_from_title">“%1$s”: từ mấy giờ?</string>
+    <string name="edit_insert_to_title">“%1$s”: đến mấy giờ?</string>
+    <string name="edit_insert_bounds">Trong khoảng từ %1$s đến %2$s</string>
+    <string name="edit_confirm_title">Các mục này sẽ bị xóa</string>
+    <string name="edit_confirm_text">Thay đổi của bạn sẽ ghi đè lên chúng:</string>
+    <string name="edit_removed_row">%1$s %2$s–%3$s</string>
+    <string name="edit_confirm_yes">Đổi</string>
+    <string name="edit_rejected_future">Chưa tới thời điểm đó</string>
+    <string name="edit_rejected_empty">Giờ kết thúc phải sau giờ bắt đầu</string>
+    <string name="edit_rejected_no_previous">Trước đó chưa có ghi nhận nào — chỉ có thể dời giờ bắt đầu sớm hơn</string>
+    <string name="edit_rejected_outside">Thời gian phải trong khoảng từ %1$s đến %2$s</string>
+    <string name="edit_rejected_running">Hoạt động này vẫn đang diễn ra — chưa có giờ kết thúc</string>
+    <string name="edit_rejected_gone">Mục này đã thay đổi. Vui lòng thử lại.</string>
+    <!-- Подписи только для TalkBack (SPEC.md, «Подписи для TalkBack…») -->
+    <string name="action_explain">Về %1$s</string>
+    <string name="action_more">Thêm: %1$s</string>
+    <string name="action_less">Bớt: %1$s</string>
+    <string name="action_more_actions">hiện thêm thao tác</string>
+    <string name="edit_session_spoken">Sửa: %1$s, %2$s–%3$s</string>
+    <string name="pomodoro_chip_spoken">Pomodoro: còn %1$s</string>
+    <string name="pomodoro_chip_paused_spoken">Pomodoro đang tạm dừng: còn %1$s</string>
+    <string name="pomodoro_settings_spoken">Cài đặt Pomodoro</string>
+    <string name="pomodoro_allow_dnd_spoken">Cho phép truy cập Không làm phiền</string>
+    <string name="pomodoro_allow_exact_alarms_spoken">Cho phép báo thức chính xác</string>
+    <string name="pomodoro_noise_file_pick_spoken">Đổi tệp tiếng ồn</string>
+    <string name="dnd_spoken_until">Tạm dừng nhắc: đến %1$s</string>
+    <string name="dnd_spoken_until_switch">Tạm dừng nhắc: đến khi bạn đổi hoạt động</string>
+    <string name="dnd_spoken_off">Tạm dừng nhắc: tắt</string>
+    <string name="language_spoken">Ngôn ngữ: %1$s</string>
+    <string name="activities_move_up">Di chuyển lên</string>
+    <string name="activities_move_down">Di chuyển xuống</string>
+    <string name="pomodoro_settings_title">Pomodoro</string>
+    <string name="pomodoro_about_title">Phương pháp Pomodoro là gì</string>
+    <string name="pomodoro_about_text">Pomodoro xen kẽ giữa tập trung và nghỉ ngơi: bạn làm việc trong một phiên tập trung, rồi nghỉ ngắn hoặc nghỉ dài. Nhờ vậy bạn đỡ mệt và giữ được nhịp đều đặn.</string>
+    <string name="pomodoro_focus">Tập trung</string>
+    <string name="pomodoro_short_break">Nghỉ ngắn</string>
+    <string name="pomodoro_long_break">Nghỉ dài</string>
+    <string name="pomodoro_long_break_every">Nghỉ dài sau</string>
+    <string name="pomodoro_long_break_every_help">Sau số chu kỳ này sẽ có một lần nghỉ dài. Một chu kỳ gồm một phiên tập trung và một lần nghỉ ngắn.</string>
+    <plurals name="pomodoro_cycles">
+        <item quantity="other">%1$d\u00A0chu kỳ</item>
+    </plurals>
+    <string name="pomodoro_notifications">Thông báo</string>
+    <!-- Таймер помодоро. Session — «phiên», cycle — «chu kỳ», round (серия до длинного перерыва) — «vòng» -->
+    <string name="error_pomodoro_failed">Không cập nhật được Pomodoro. Vui lòng thử lại.</string>
+    <string name="channel_pomodoro">Pomodoro</string>
+    <string name="channel_pomodoro_description">Khi hết phiên tập trung và giờ nghỉ</string>
+    <string name="pomodoro_idle_title">Sẵn sàng tập trung chưa?</string>
+    <string name="pomodoro_running_title">Tập trung</string>
+    <string name="pomodoro_paused_title">Tạm dừng</string>
+    <string name="pomodoro_session">Phiên %1$d/%2$d</string>
+    <string name="pomodoro_start">Bắt đầu</string>
+    <string name="pomodoro_pause">Tạm dừng</string>
+    <string name="pomodoro_resume">Tiếp tục</string>
+    <string name="pomodoro_stop">Dừng</string>
+    <string name="pomodoro_finish">Kết thúc</string>
+    <string name="pomodoro_rest_title">Đến giờ nghỉ rồi</string>
+    <string name="pomodoro_break_over_title">Hết giờ nghỉ</string>
+    <string name="pomodoro_round_done_title">Xong một vòng</string>
+    <string name="pomodoro_round_done_text">Bắt đầu Pomodoro mới hay kết thúc?</string>
+    <string name="pomodoro_next_short_break">Nghỉ ngắn · %1$s</string>
+    <string name="pomodoro_next_long_break">Nghỉ dài · %1$s</string>
+    <string name="pomodoro_next_focus">Tập trung · %1$s</string>
+    <string name="pomodoro_start_break">Bắt đầu nghỉ</string>
+    <string name="pomodoro_start_focus">Bắt đầu tập trung</string>
+    <string name="pomodoro_start_new">Pomodoro mới</string>
+    <string name="pomodoro_focus_started">Đã bắt đầu tập trung</string>
+    <string name="pomodoro_break_started">Đã bắt đầu nghỉ ngắn</string>
+    <string name="pomodoro_long_break_started">Đã bắt đầu nghỉ dài</string>
+    <string name="pomodoro_until">đến %1$s</string>
+    <string name="pomodoro_exact_alarms_text">Âm báo có thể đến trễ vài phút. Hãy cho phép báo thức chính xác để đồng hồ reo đúng giờ.</string>
+    <string name="pomodoro_exact_alarms_allow">Cho phép</string>
+    <string name="pomodoro_summary_title">Làm tốt lắm!</string>
+    <string name="pomodoro_summary_text">Bạn đã tập trung được %1$s.</string>
+    <string name="pomodoro_summary_sessions">Phiên</string>
+    <string name="pomodoro_summary_focus_minutes">Phút tập trung</string>
+    <!-- Две строки окна итогов: сколько работали и «серия завершена» -->
+    <string name="pomodoro_series_done">Xong một vòng. Tiếp theo là nghỉ dài.</string>
+    <!-- Бэкап -->
+    <string name="settings_data">Dữ liệu</string>
+    <!-- «О приложении» (PLAN.md, этап 6а; SPEC.md, «Реклама») -->
+    <string name="settings_about">Giới thiệu</string>
+    <string name="about_privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="about_privacy_settings">Cài đặt quyền riêng tư</string>
+    <!-- Страница политики на сайте — на языке приложения -->
+    <string name="about_privacy_policy_url">https://sneznaev.github.io/privacy/</string>
+    <string name="about_crash_reports">Gửi báo cáo sự cố</string>
+    <string name="about_crash_reports_help">Khi ứng dụng gặp sự cố, chúng tôi sẽ nhận được một báo cáo kỹ thuật ngắn: lỗi nằm ở đâu trong mã, mẫu điện thoại và phiên bản Android. Báo cáo không chứa hoạt động hay thời gian nào — dữ liệu của bạn vẫn chỉ nằm trên điện thoại. Báo cáo giúp chúng tôi tìm và sửa lỗi. Nếu tắt mục này, thay đổi sẽ có hiệu lực từ lần mở ứng dụng tiếp theo.</string>
+    <string name="about_developer">Về chúng tôi</string>
+    <string name="about_developer_url">https://sneznaev.github.io/about/</string>
+    <string name="about_licenses">Giấy phép nguồn mở</string>
+    <string name="about_contact">Liên hệ với chúng tôi</string>
+    <string name="about_rate">Đánh giá trên Google Play</string>
+    <!-- Нет почтовой программы — страница «Написать нам» на сайте, на языке приложения -->
+    <string name="about_contact_url">https://sneznaev.github.io/contact/</string>
+    <string name="feedback_subject">Timespan %1$s — góp ý</string>
+    <!-- Внизу письма: модель телефона и версия Android — чтобы понять, где ошибка -->
+    <string name="feedback_body">\n\n—\nĐiện thoại: %1$s\nAndroid %2$s</string>
+    <string name="backup_about">Một tệp chứa toàn bộ hoạt động, lịch sử, Pomodoro và cài đặt của bạn. Lưu ở đâu tùy bạn — trên điện thoại hay trên đám mây. Dữ liệu của bạn không bao giờ bị gửi đi đâu cả.</string>
+    <string name="backup_save">Lưu vào tệp</string>
+    <string name="backup_restore">Khôi phục từ tệp</string>
+    <string name="backup_saved">Đã lưu bản sao lưu</string>
+    <string name="backup_restored">Đã khôi phục dữ liệu</string>
+    <string name="backup_restore_title">Khôi phục từ tệp?</string>
+    <string name="backup_restore_text">Toàn bộ dữ liệu hiện tại sẽ bị thay bằng dữ liệu trong tệp. Không thể hoàn tác — hãy sao lưu trước nếu cần.</string>
+    <string name="backup_restore_confirm">Khôi phục</string>
+    <string name="backup_not_backup">Đây không phải tệp sao lưu của Timespan.</string>
+    <string name="backup_newer">Tệp này được lưu bằng phiên bản ứng dụng mới hơn. Hãy cập nhật Timespan rồi thử lại.</string>
+    <string name="backup_broken">Tệp sao lưu bị hỏng và không dùng được. Chưa có gì thay đổi.</string>
+    <string name="error_backup_save_failed">Không lưu được tệp. Vui lòng thử lưu vào chỗ khác.</string>
+    <string name="error_backup_restore_failed">Không khôi phục được dữ liệu. Chưa có gì thay đổi.</string>
+    <string name="backup_too_big">Tệp quá lớn, không thể là bản sao lưu của Timespan — có vẻ bạn đã chọn nhầm tệp.</string>
+    <string name="backup_restored_notes">Đã khôi phục dữ liệu. %1$s</string>
+    <string name="backup_note_settings">Một số cài đặt không được hỗ trợ trong phiên bản này nên đã được đặt về mặc định.</string>
+    <string name="backup_note_sounds">Âm thanh Pomodoro có thể không chuyển được từ điện thoại khác. Vui lòng chọn lại.</string>
+    <string name="backup_note_sounds_and_noise">Âm thanh Pomodoro và tệp tiếng ồn nền của bạn có thể không chuyển được từ điện thoại khác. Vui lòng chọn lại.</string>
+    <string name="backup_note_noise">Tệp tiếng ồn nền của bạn có thể không chuyển được từ điện thoại khác. Vui lòng chọn lại.</string>
+    <plurals name="backup_note_zones">
+        <item quantity="other">%1$d bản ghi có múi giờ mà điện thoại này không nhận ra — sẽ dùng múi giờ của điện thoại.</item>
+    </plurals>
+    <string name="backup_restored_partial">Đã khôi phục lịch sử, nhưng có lỗi ở phần %1$s. Hãy thử khôi phục lại.</string>
+    <string name="backup_part_icons">hình ảnh</string>
+    <string name="backup_part_marks">dữ liệu nội bộ</string>
+    <string name="backup_part_settings">cài đặt</string>
+    <string name="backup_part_days">tính lại các ngày</string>
+    <string name="backup_part_language">ngôn ngữ</string>
+    <string name="backup_saved_missing_picture">Đã lưu dữ liệu. Không tìm thấy hình Pomodoro — sau khi khôi phục sẽ hiện quả cà chua mặc định.</string>
+    <string name="backup_saved_missing_icons">Đã lưu dữ liệu. Không tìm thấy hình: %1$s — các hoạt động này sẽ hiện biểu tượng trái tim mặc định.</string>
+    <string name="error_backup_export_failed">Không chuẩn bị được dữ liệu để sao lưu. Tệp chưa được lưu.</string>
+    <string name="error_backup_unreadable">Không mở được tệp. Vui lòng chọn lại.</string>
+    <string name="error_backup_no_picker">Điện thoại này không có trình chọn tệp.</string>
+    <!-- Похвала -->
+    <string name="error_evening_summary_failed">Không hiện được tóm tắt ngày.</string>
+    <string name="evening_summary_title">Ngày của bạn</string>
+    <string name="evening_summary_line">%1$s — %2$s · %3$s</string>
+    <string name="evening_summary_total">Tổng %1$s</string>
+    <string name="channel_day_summary">Tóm tắt ngày</string>
+    <string name="channel_day_summary_description">Xem nhanh cả ngày của bạn khi bạn chuyển sang ngủ</string>
+    <string name="praise_morning_title">Chào buổi sáng!</string>
+    <string name="praise_yesterday">Hôm qua</string>
+    <string name="praise_quote_title">Câu nói hôm nay</string>
+    <string name="praise_good_night_title">Chúc ngủ ngon!</string>
+    <string name="praise_good_night_ok">Đi ngủ thôi</string>
+    <string name="praise_slept_title">Ngủ đủ giấc rồi!</string>
+    <string name="praise_slept_text">Bạn đã ngủ %1$s. Chúc một ngày tốt lành!</string>
+    <string-array name="praise_support">
+        <item>Bạn làm được mà!</item>
+        <item>Cố lên!</item>
+        <item>Mỗi bước đi đều đưa bạn đến gần đích hơn!</item>
+        <item>Đầu xuôi thì đuôi lọt!</item>
+        <item>Chúc mọi việc suôn sẻ!</item>
+        <item>Chúc may mắn!</item>
+        <item>Cứ thế phát huy nhé!</item>
+        <item>Bạn đang làm rất tốt!</item>
+        <item>Bạn đang đi đúng hướng!</item>
+        <item>Bạn hoàn toàn đủ sức!</item>
+        <item>Cứ tiếp tục tiến lên!</item>
+        <item>Từng bước nhỏ làm nên thay đổi lớn!</item>
+        <item>Mọi thứ đều trong tầm tay bạn!</item>
+        <item>Cứ tập trung, mọi việc sẽ đâu vào đấy!</item>
+        <item>Tận dụng thời gian này thật tốt nhé!</item>
+        <item>Cứ thong thả, theo nhịp của riêng bạn!</item>
+        <item>Hôm nay là ngày tuyệt vời để làm việc này!</item>
+    </string-array>
+    <string name="praise_go">Bắt tay vào việc thôi!</string>
+    <string-array name="praise_quotes">
+        <item>“Có công mài sắt, có ngày nên kim.”\n— Tục ngữ</item>
+        <item>“Kiến tha lâu cũng đầy tổ.”\n— Tục ngữ</item>
+        <item>“Nước chảy đá mòn.”\n— Tục ngữ</item>
+        <item>“Có chí thì nên.”\n— Tục ngữ</item>
+        <item>“Chớ thấy sóng cả mà ngã tay chèo.”\n— Tục ngữ</item>
+        <item>“Lửa thử vàng, gian nan thử sức.”\n— Tục ngữ</item>
+        <item>“Việc hôm nay chớ để ngày mai.”\n— Tục ngữ</item>
+        <item>“Muốn biết phải hỏi, muốn giỏi phải học.”\n— Tục ngữ</item>
+        <item>“Luyện mãi thành tài, miệt mài tất giỏi.”\n— Tục ngữ</item>
+        <item>“Ai ơi giữ chí cho bền, dù ai xoay hướng đổi nền mặc ai.”\n— Ca dao</item>
+        <item>“Ai ơi đã quyết thì hành, đã đan thì lận tròn vành mới thôi.”\n— Ca dao</item>
+        <item>“Trời nào có phụ ai đâu, hay làm thì giàu, có chí thì nên.”\n— Ca dao</item>
+        <item>“Đường đi khó, không khó vì ngăn sông cách núi, mà khó vì lòng người ngại núi e sông.”\n— Nguyễn Bá Học</item>
+        <item>“Hành trình vạn dặm bắt đầu từ một bước chân.”\n— Lão Tử</item>
+        <item>“Kì thực trên mặt đất vốn làm gì có đường. Người ta đi mãi thì thành đường thôi.”\n— Lỗ Tấn</item>
+        <item>“Cuộc sống cũng giống như đang lái một chiếc xe đạp, để giữ thăng bằng cần phải đạp không ngừng.”\n— Albert Einstein</item>
+        <item>“Thời gian của bạn có hạn, vì vậy đừng lãng phí nó để sống cuộc đời của người khác.”\n— Steve Jobs</item>
+        <item>“Thiên tài một phần trăm là cảm hứng và chín mươi chín phần trăm là mồ hôi.”\n— Thomas Edison</item>
+        <item>“Điều gì không giết được ta sẽ khiến ta mạnh mẽ hơn.”\n— Friedrich Nietzsche</item>
+        <item>“Ngã bảy lần, đứng dậy tám lần.”\n— Tục ngữ Nhật Bản</item>
+        <item>“Không có việc gì khó, chỉ sợ lòng không bền, đào núi và lấp biển, quyết chí ắt làm nên.”\n— Hồ Chí Minh</item>
+        <item>“Đời phải trải qua giông tố nhưng không được cúi đầu trước giông tố.”\n— Đặng Thùy Trâm</item>
+        <item>“Thắng được người là có sức mạnh, thắng được mình là kiên cường.”\n— Lão Tử</item>
+        <item>“Có đi mới đến, có học mới hay.”\n— Tục ngữ</item>
+        <item>“Người đời ai khỏi gian nan, gian nan có thuở thanh nhàn có khi.”\n— Ca dao</item>
+        <item>“Học mà không suy nghĩ thì uổng công, suy nghĩ mà không học thì nguy hiểm.”\n— Khổng Tử</item>
+        <item>“Không tích từng bước nhỏ thì không thể đi xa ngàn dặm.”\n— Tuân Tử</item>
+        <item>“Đừng đánh giá mỗi ngày bằng những gì bạn gặt hái, mà bằng những hạt giống bạn gieo.”\n— William Arthur Ward</item>
+        <item>“Nếu bạn không thể làm những việc lớn, hãy làm những việc nhỏ một cách tuyệt vời.”\n— Napoleon Hill</item>
+    </string-array>
+    <string name="pomodoro_done">Xong</string>
+    <string name="pomodoro_switch_title">Pomodoro đang chạy</string>
+    <string name="pomodoro_switch_sleep_text">Bạn sắp đi ngủ. Dừng Pomodoro nhé?</string>
+    <string name="pomodoro_switch_text">Dừng tập trung hay tiếp tục?</string>
+    <string name="pomodoro_switch_continue">Tiếp tục</string>
+    <string name="pomodoro_switch_interrupt">Dừng</string>
+    <string name="pomodoro_skip">Bỏ qua giờ nghỉ</string>
+    <string name="pomodoro_notifications_off_text">Thông báo đang tắt: khi ứng dụng đóng, bạn sẽ không biết lúc nào một giai đoạn kết thúc.</string>
+    <string name="stats_focus_with_pomodoros">%1$s · tập trung %2$s</string>
+    <string name="stats_focus_only">Tập trung %1$s</string>
+    <!-- TalkBack: ряд помидорок в статистике -->
+    <plurals name="stats_pomodoro_count">
+        <item quantity="other">%1$d Pomodoro</item>
+    </plurals>
+    <string name="pomodoro_phase_paused">%1$s (tạm dừng)</string>
+    <string name="settings_general">Chung</string>
+    <string name="settings_week_start">Tuần bắt đầu vào</string>
+    <string name="action_expand">Mở rộng</string>
+    <string name="action_collapse">Thu gọn</string>
+    <string name="pomodoro_section_time">Thời gian</string>
+    <string name="pomodoro_section_auto_start">Tự động bắt đầu</string>
+    <string name="pomodoro_section_signals">Báo hiệu</string>
+    <string name="pomodoro_picture">Hình ảnh</string>
+    <string name="pomodoro_picture_hint">Dưới đồng hồ (trừ Đồng hồ cát)</string>
+    <string name="pomodoro_picture_pick">Chọn ảnh</string>
+    <string name="pomodoro_picture_reset">Quay lại quả cà chua</string>
+    <string name="pomodoro_section_screen">Màn hình · mặt đồng hồ</string>
+    <string name="pomodoro_auto_start_breaks">Giờ nghỉ</string>
+    <string name="pomodoro_auto_start_breaks_help">Giờ nghỉ tự bắt đầu sau mỗi phiên tập trung — không cần chạm.</string>
+    <string name="pomodoro_auto_start_focus">Pomodoro tiếp theo</string>
+    <string name="pomodoro_auto_start_focus_help">Pomodoro tiếp theo trong vòng sẽ tự bắt đầu sau giờ nghỉ ngắn. Sau giờ nghỉ dài, ứng dụng luôn hỏi có bắt đầu vòng mới không.</string>
+    <string name="pomodoro_signal_sound">Âm thanh</string>
+    <string name="pomodoro_signal_vibration">Rung</string>
+    <string name="pomodoro_sound_focus">Âm báo bắt đầu tập trung</string>
+    <string name="pomodoro_sound_break">Âm báo bắt đầu nghỉ</string>
+    <string name="pomodoro_sound_default">Âm thông báo mặc định</string>
+    <string name="pomodoro_sound_picker_title">Âm thanh</string>
+    <string name="pomodoro_keep_screen_on">Giữ màn hình luôn sáng</string>
+    <string name="pomodoro_keep_screen_on_help">Màn hình không tắt khi Pomodoro đang chạy và ứng dụng đang mở.</string>
+    <string name="pomodoro_signal_sound_help">Một âm ngắn khi chuyển giai đoạn. Âm này phát cả khi ứng dụng đang mở lẫn khi đã đóng.</string>
+    <string name="pomodoro_signal_vibration_help">Điện thoại rung nhẹ khi chuyển giai đoạn.</string>
+    <string name="pomodoro_notifications_help">Một thông báo không âm thanh khi chuyển giai đoạn. Khi ứng dụng đóng, thông báo hiện cùng các nút “Bắt đầu nghỉ” và “Kết thúc”; khi ứng dụng mở, nó hiện thành một dòng ở cuối màn hình. Âm thanh và rung có cài đặt riêng.</string>
+    <string name="pomodoro_face_arc">Vòng cung</string>
+    <string name="pomodoro_face_grid">Ô lưới</string>
+    <string name="pomodoro_face_hourglass">Đồng hồ cát</string>
+    <string name="error_noise_failed">Không phát được tiếng ồn nền.</string>
+    <string name="pomodoro_section_noise">Tiếng ồn nền</string>
+    <string name="pomodoro_noise_file">Tệp của bạn</string>
+    <string name="pomodoro_noise_file_name">Tệp: %1$s</string>
+    <string name="pomodoro_noise_file_pick">Đổi</string>
+    <string name="error_noise_file_keep">Không mở được tệp tiếng ồn. Vui lòng chọn lại.</string>
+    <string name="error_noise_file_gone">Không mở được tệp tiếng ồn. Có thể tệp đã bị xóa hoặc di chuyển. Hãy chọn lại trong cài đặt Pomodoro.</string>
+    <string name="error_sleep_trim_failed">Không sửa được giấc ngủ quên tắt (dài hơn một ngày): phần thời gian thừa lẽ ra phải thành “%1$s”. Ứng dụng sẽ thử lại vào lần mở tiếp theo.</string>
+    <string name="error_days_recompute_failed">Không tính lại được các ngày theo quy tắc mới. Thống kê những ngày cũ có thể bị lệch; ứng dụng sẽ thử lại vào lần mở tiếp theo.</string>
+    <string name="pomodoro_noise_in_breaks">Cả trong giờ nghỉ</string>
+    <string name="pomodoro_noise_yielded">Tiếng ồn đã dừng vì một ứng dụng khác bắt đầu phát âm thanh.</string>
+    <string name="pomodoro_noise_resume">Bật lại tiếng ồn</string>
+    <string name="pomodoro_noise">Tiếng ồn khi tập trung</string>
+    <string name="pomodoro_noise_help">Tiếng ồn phát trong các phiên tập trung (và cả giờ nghỉ, nếu bạn đánh dấu ô đó), tạm dừng khi bạn tạm dừng, kể cả khi ứng dụng đã đóng. Nếu ứng dụng khác bắt đầu phát âm thanh, tiếng ồn sẽ dừng; bạn có thể bật lại trên màn hình Pomodoro. Chỉnh âm lượng bằng nút âm lượng của điện thoại. Trắng nghe như tiếng xì, hồng êm hơn, nâu là tiếng ù trầm; xanh dương trong hơn trắng, tím gần như tiếng huýt; xám nghe đều; xanh lá ở giữa, như tiếng rừng; mưa là những giọt thưa; gió thổi từng cơn.</string>
+    <string name="pomodoro_noise_off">Tắt</string>
+    <string name="pomodoro_noise_white">Trắng</string>
+    <string name="pomodoro_noise_pink">Hồng</string>
+    <string name="pomodoro_noise_brown">Nâu</string>
+    <string name="pomodoro_noise_blue">Xanh dương</string>
+    <string name="pomodoro_noise_violet">Tím</string>
+    <string name="pomodoro_noise_grey">Xám</string>
+    <string name="pomodoro_noise_green">Xanh lá</string>
+    <string name="pomodoro_noise_rain">Mưa</string>
+    <string name="pomodoro_noise_wind">Gió</string>
+    <string name="pomodoro_section_focus_mode">Chế độ tập trung</string>
+    <string name="pomodoro_strict_mode">Chế độ nghiêm ngặt</string>
+    <string name="pomodoro_strict_mode_help">Dốc toàn lực: không thể tạm dừng khi đang tập trung. Nếu bạn chuyển sang ứng dụng khác, bạn có 10\u00A0giây để quay lại, nếu không phiên sẽ bị hủy. Tắt hoặc khóa màn hình thì không sao — bạn cứ đặt điện thoại xuống.</string>
+    <string name="pomodoro_strict_warning_title">Quay lại tập trung nào</string>
+    <string name="pomodoro_strict_warning_text">Chế độ nghiêm ngặt: phiên sẽ bị hủy sau %1$d\u00A0giây</string>
+    <string name="pomodoro_strict_cancelled_title">Đã hủy phiên</string>
+    <string name="pomodoro_strict_cancelled_text">Bạn đã rời ứng dụng trong phiên tập trung ở chế độ nghiêm ngặt</string>
+    <string name="error_focus_dnd_failed">Không đổi được chế độ Không làm phiền của điện thoại.</string>
+    <string name="pomodoro_dnd">Không làm phiền</string>
+    <!-- «Chỉ ưu tiên» — пункт AOSP (Priority only) по памяти; сверить с docs/phone-settings-labels.md -->
+    <string name="pomodoro_dnd_help">Tắt tiếng các ứng dụng khác khi bạn tập trung: điện thoại chuyển sang “Chỉ cho các mục ưu tiên” (cuộc gọi và báo thức bạn đã cho phép trong cài đặt điện thoại vẫn đổ chuông) và trở lại như cũ khi phiên tập trung kết thúc. Trong lúc tạm dừng và giờ nghỉ, điện thoại không bị tắt tiếng.</string>
+    <string name="pomodoro_dnd_access_needed">Cần quyền truy cập Không làm phiền</string>
+    <string name="pomodoro_dnd_access_hint">Hãy cho phép Timespan trong cài đặt điện thoại, nếu không chế độ này sẽ không bật được.</string>
+    <string name="error_focus_dnd_left_on">Timespan đã bật Không làm phiền cho phiên tập trung, nhưng quyền truy cập đã bị thu hồi. Vui lòng tắt Không làm phiền trong Cài đặt nhanh.</string>
+    <string name="pomodoro_strict_needs_notifications">Thông báo đang tắt: bạn sẽ không thấy cảnh báo 10\u00A0giây.</string>
+
+    <!-- Иконки пака: названия для TalkBack (IconPack.kt) -->
+    <string name="pack_smile">Mặt cười</string>
+    <string name="pack_heart">Trái tim</string>
+    <string name="pack_team">Nhóm</string>
+    <string name="pack_kids">Trẻ em</string>
+    <string name="pack_baby">Em bé</string>
+    <string name="pack_stroller">Xe đẩy em bé</string>
+    <string name="pack_girl">Bé gái</string>
+    <string name="pack_boy">Bé trai</string>
+    <string name="pack_girlface">Mặt bé gái</string>
+    <string name="pack_boyface">Mặt bé trai</string>
+    <string name="pack_doll">Búp bê</string>
+    <string name="pack_duck">Vịt cao su</string>
+    <string name="pack_toys">Đồ chơi</string>
+    <string name="pack_cat">Mèo</string>
+    <string name="pack_dog">Chó</string>
+    <string name="pack_run">Chạy bộ</string>
+    <string name="pack_walk">Đi bộ</string>
+    <string name="pack_hiking">Leo núi</string>
+    <string name="pack_bicycle">Xe đạp</string>
+    <string name="pack_bike">Xe đạp đua</string>
+    <string name="pack_swim">Bơi</string>
+    <string name="pack_dumb">Tạ tay</string>
+    <string name="pack_gymbag">Túi tập gym</string>
+    <string name="pack_sneaker">Giày thể thao</string>
+    <string name="pack_yoga">Yoga</string>
+    <string name="pack_asana">Tư thế yoga</string>
+    <string name="pack_stretch">Giãn cơ</string>
+    <string name="pack_dance">Nhảy</string>
+    <string name="pack_house">Ngôi nhà</string>
+    <string name="pack_sofa">Ghế sofa</string>
+    <string name="pack_bath">Bồn tắm</string>
+    <string name="pack_shower">Vòi sen</string>
+    <string name="pack_handwash">Rửa tay</string>
+    <string name="pack_toothbrush">Bàn chải đánh răng</string>
+    <string name="pack_touch">Làm móng</string>
+    <string name="pack_broom">Cây chổi</string>
+    <string name="pack_washer">Máy giặt</string>
+    <string name="pack_iron">Bàn là</string>
+    <string name="pack_hanger">Móc áo</string>
+    <string name="pack_pot">Nồi</string>
+    <string name="pack_cutlery">Thìa và nĩa</string>
+    <string name="pack_mug">Cốc</string>
+    <string name="pack_bottle">Bình nước</string>
+    <string name="pack_tomato">Cà chua</string>
+    <string name="pack_plant">Cây cảnh</string>
+    <string name="pack_tools">Dụng cụ</string>
+    <string name="pack_hammer">Búa</string>
+    <string name="pack_case">Cặp tài liệu</string>
+    <string name="pack_vest">Bộ vest</string>
+    <string name="pack_laptop">Máy tính xách tay</string>
+    <string name="pack_phone">Điện thoại</string>
+    <string name="pack_call">Cuộc gọi</string>
+    <string name="pack_video">Gọi video</string>
+    <string name="pack_chat">Trò chuyện</string>
+    <string name="pack_envelope">Phong bì</string>
+    <string name="pack_mailpen">Viết thư</string>
+    <string name="pack_notes">Ghi chú</string>
+    <string name="pack_paper">Tài liệu</string>
+    <string name="pack_bills">Hóa đơn</string>
+    <string name="pack_trading">Biểu đồ chứng khoán</string>
+    <string name="pack_news">Tin tức</string>
+    <string name="pack_learn">Học tập</string>
+    <string name="pack_gradcap">Mũ tốt nghiệp</string>
+    <string name="pack_book">Sách</string>
+    <string name="pack_reading">Đọc sách</string>
+    <string name="pack_language">Ngoại ngữ</string>
+    <string name="pack_melody">Âm nhạc</string>
+    <string name="pack_guitar">Đàn guitar</string>
+    <string name="pack_piano">Đàn piano</string>
+    <string name="pack_sing">Ca hát</string>
+    <string name="pack_mic">Micro</string>
+    <string name="pack_tv">TV</string>
+    <string name="pack_clapper">Bảng clap phim</string>
+    <string name="pack_theater">Nhà hát</string>
+    <string name="pack_camera">Máy ảnh</string>
+    <string name="pack_gamepad">Tay cầm chơi game</string>
+    <string name="pack_brush">Cọ sơn</string>
+    <string name="pack_brush2">Cọ vẽ</string>
+    <string name="pack_scissors">Kéo</string>
+    <string name="pack_yarn">Đan len</string>
+    <string name="pack_wine">Rượu vang</string>
+    <string name="pack_beer">Bia</string>
+    <string name="pack_shop">Cửa hàng</string>
+    <string name="pack_eshop">Cửa hàng trực tuyến</string>
+    <string name="pack_basket">Giỏ mua sắm</string>
+    <string name="pack_kraftbag">Túi mua sắm</string>
+    <string name="pack_backpack">Ba lô</string>
+    <string name="pack_car">Ô tô</string>
+    <string name="pack_car2">Xe thể thao</string>
+    <string name="pack_taxi">Taxi</string>
+    <string name="pack_bus">Xe buýt</string>
+    <string name="pack_train">Tàu hỏa</string>
+    <string name="pack_motorcycle">Xe máy</string>
+    <string name="pack_scooter">Xe scooter</string>
+    <string name="pack_plane">Máy bay</string>
+    <string name="pack_compass">La bàn</string>
+    <string name="pack_palm">Cây cọ</string>
+    <string name="pack_doctor">Bác sĩ</string>
+    <string name="pack_pills">Thuốc</string>
+    <string name="pack_drop">Giọt nước</string>
+    <string name="pack_fire">Lửa</string>
+    <string name="pack_flower">Bông hoa</string>
+    <string name="pack_tree">Cây xanh</string>
+    <string name="pack_moon">Mặt trăng</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Пауза: две скруглённые полоски. Контур, как значки макета; цвет задаёт экран (tint). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M7,5 L8,5 Q10,5 10,7 L10,17 Q10,19 8,19 L7,19 Q5,19 5,17 L5,7 Q5,5 7,5 Z"
+        android:strokeWidth="1.5"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M16,5 L17,5 Q19,5 19,7 L19,17 Q19,19 17,19 L16,19 Q14,19 14,17 L14,7 Q14,5 16,5 Z"
+        android:strokeWidth="1.5"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

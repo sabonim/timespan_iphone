@@ -1,0 +1,794 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Общие действия -->
+    <string name="action_next">Suivant</string>
+    <string name="action_back">Retour</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_add">Ajouter</string>
+    <string name="action_edit">Modifier</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_increase">Plus tard</string>
+    <string name="action_decrease">Plus tôt</string>
+
+    <!-- Ошибки -->
+    <string name="error_save_failed">Impossible d’enregistrer. Veuillez réessayer.</string>
+    <string name="error_load_failed">Impossible de charger les données.</string>
+    <string name="error_switch_failed">Impossible de changer d’activité. Veuillez réessayer.</string>
+
+    <!-- Длительности (DurationFormatter) -->
+    <string name="duration_less_than_minute">moins d’une minute</string>
+    <string name="duration_minutes">%1$dmin</string>
+    <string name="duration_hours">%1$dh</string>
+    <string name="duration_hours_minutes">%1$dh %2$dmin</string>
+
+    <!-- Онбординг -->
+    <string name="onboarding_welcome_title">Bonjour\u00A0! Moi, c’est Timespan</string>
+    <string name="onboarding_welcome_text">Appuyez sur ce que vous faites, je m’occupe du chrono. D’ici un jour ou deux, vous saurez où passe votre temps.</string>
+    <string name="onboarding_pick_title">De quoi sont faites vos journées\u00A0?</string>
+    <string name="onboarding_pick_text">Choisissez vos activités du quotidien. Plus tard, maintenez le doigt sur l’une d’elles pour la modifier ou la supprimer.</string>
+    <string name="onboarding_add_custom">Ajouter la vôtre</string>
+    <string name="onboarding_flags_title">Options des activités</string>
+    <string name="onboarding_flags_text">Le réveil marque le début d’une nouvelle journée. «\u00A0Série\u00A0» compte les jours d’affilée et fête chaque palier franchi. «\u00A0Soutien\u00A0», c’est pour les moments où un coup de pouce ne serait pas de refus\u00A0: au démarrage, vous recevez un petit mot d’encouragement et une citation.</string>
+    <string name="onboarding_start">C’est parti</string>
+
+    <!-- Главный экран -->
+    <string name="freedom">Temps libre</string>
+    <string name="freedom_button">%1$s — arrêter le suivi</string>
+    <string name="tracker_empty_title">Que faites-vous en ce moment\u00A0?</string>
+    <string name="tracker_empty_text">Appuyez sur une icône ci-dessous\u00A0: le chrono démarre aussitôt.</string>
+    <string name="tracker_since">depuis %1$s</string>
+    <string name="tracker_started_ago">En cours depuis %1$s</string>
+    <string name="tracker_pick_start">Choisir l’heure…</string>
+    <string name="start_dialog_title">Quand avez-vous commencé «\u00A0%1$s\u00A0»\u00A0?</string>
+    <string name="start_mode_time">Heure</string>
+    <string name="start_mode_minutes">Il y a…</string>
+    <string name="start_minutes_label">Nombre de minutes</string>
+    <string name="start_preview">Début à %1$s, il y a %2$s</string>
+    <string name="start_preview_clamped">C’est l’heure de début de l’activité précédente</string>
+    <string name="action_start">Démarrer</string>
+
+    <!-- Активности -->
+    <string name="activities_title">Mes activités</string>
+    <string name="activities_add">Nouvelle activité</string>
+    <string name="activities_archive">Archives</string>
+    <string name="activities_freedom_section">Quand vous ne suivez rien</string>
+    <string name="activity_new_title">Nouvelle activité</string>
+    <string name="activity_edit_title">Activité</string>
+    <string name="activity_name">Nom</string>
+    <string name="activity_change_emoji">Changer d’icône</string>
+    <string name="icon_tab_pack">Icônes</string>
+    <string name="icon_tab_emoji">Emoji</string>
+    <string name="icon_tab_sticker">Sticker</string>
+    <string name="icon_tab_photo">Photo</string>
+    <string name="icon_sticker_hint">Dans Gboard, saisissez deux emoji dans le champ\u00A0: des combinaisons Emoji Kitchen apparaîtront au-dessus du clavier. Appuyez sur celle qui vous plaît, elle deviendra l’icône.</string>
+    <string name="icon_sticker_field">Emoji ou sticker</string>
+    <string name="icon_photo_hint">Choisissez une photo, puis déplacez-la et zoomez avec les doigts\u00A0: ce qui se trouve dans le cercle deviendra l’icône.</string>
+    <string name="icon_photo_pick">Choisir une photo</string>
+    <string name="photo_crop_title">Cadrez votre photo</string>
+    <string name="photo_crop_hint">Faites glisser la photo avec un doigt\u00A0; écartez deux doigts pour zoomer.</string>
+    <string name="error_photo_unreadable">Impossible d’ouvrir la photo. Veuillez la choisir à nouveau.</string>
+    <string name="icon_draft_lost">L’image choisie n’a pas été enregistrée. Veuillez la choisir à nouveau.</string>
+    <string name="error_icon_failed">Impossible d’enregistrer l’image. Veuillez réessayer.</string>
+    <string name="error_no_photo_picker">Ce téléphone n’a pas de sélecteur de photos.</string>
+    <string name="activity_color">Couleur du contour</string>
+    <!-- Названия цветов дела — для TalkBack (кружки палитры) -->
+    <string name="color_red">Rouge</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_amber">Ambre</string>
+    <string name="color_lime">Vert citron</string>
+    <string name="color_green">Vert</string>
+    <string name="color_teal">Bleu canard</string>
+    <string name="color_cyan">Cyan</string>
+    <string name="color_sky">Bleu ciel</string>
+    <string name="color_blue">Bleu</string>
+    <string name="color_indigo">Indigo</string>
+    <string name="color_violet">Violet</string>
+    <string name="color_pink">Rose</string>
+    <string name="color_brown">Marron</string>
+    <string name="color_slate">Gris ardoise</string>
+    <string name="activity_archive">Archiver</string>
+    <string name="activity_unarchive">Désarchiver</string>
+    <string name="activity_archive_hint">Cette activité a un historique, elle ne peut donc pas être supprimée\u00A0: les activités archivées restent dans vos statistiques.</string>
+    <string name="activity_freedom_hint">Le temps où vous ne suivez rien\u00A0: pas de rappels, mais il apparaît quand même dans vos statistiques. Vous pouvez changer son nom, son icône et sa couleur.</string>
+    <string name="activity_delete_confirm">Supprimer cette activité\u00A0?</string>
+    <string name="activity_remove_delete_title">Supprimer «\u00A0%1$s\u00A0»\u00A0?</string>
+    <string name="activity_remove_archive_title">Archiver «\u00A0%1$s\u00A0»\u00A0?</string>
+    <string name="flag_sleep">Sommeil</string>
+    <string name="flag_sleep_hint">Le réveil marque une nouvelle journée\u00A0; pas de rappels pendant le sommeil</string>
+    <string name="flag_support">Soutien</string>
+    <string name="flag_support_hint">Pour les moments où un coup de pouce ne serait pas de refus\u00A0: au démarrage, un petit mot d’encouragement et une citation</string>
+    <string name="flag_support_short">Soutien</string>
+    <!-- Галочка в строке дела для TalkBack: «Sleep: Reading» -->
+    <string name="flag_for_activity">%1$s\u00A0: %2$s</string>
+    <string name="activity_flags_title">Options</string>
+    <string name="activities_how_title">Comment ça marche</string>
+    <string name="activities_how_text">Le réveil marque le début d’une nouvelle journée. «\u00A0Série\u00A0» compte les jours d’affilée et fête chaque palier franchi. «\u00A0Soutien\u00A0», c’est pour les moments où un coup de pouce ne serait pas de refus\u00A0: au démarrage, vous recevez un petit mot d’encouragement et une citation. Appuyez sur une icône pour changer la couleur de son contour.</string>
+    <plurals name="activities_total">
+        <item quantity="one">%1$d activité au total</item>
+        <item quantity="many">%1$d activités au total</item>
+        <item quantity="other">%1$d activités au total</item>
+    </plurals>
+    <string name="unsaved_title">Enregistrer les modifications\u00A0?</string>
+    <string name="unsaved_discard">Ignorer</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">Réglages</string>
+    <string name="settings_theme">Thème</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="settings_language">Langue</string>
+    <string name="language_system">Système</string>
+    <string name="settings_timer_style">Chrono</string>
+    <string name="timer_style_digital">hh:mm:ss</string>
+    <string name="timer_style_ring">Anneau</string>
+    <string name="timer_style_clock">Horloge</string>
+    <string name="timer_style_words">Zen</string>
+    <!-- Clocks shared by the timer and pomodoro (user's mockup) -->
+    <string name="clock_dots">Points</string>
+    <string name="clock_worms">Chenilles</string>
+    <string name="clock_steps">Escalier</string>
+    <string name="clock_drums">Compteur</string>
+    <string name="clock_flip">Palettes</string>
+    <string name="clock_label_hours">H</string>
+    <string name="clock_label_minutes">MIN</string>
+    <string name="clock_label_seconds">SEC</string>
+    <string name="settings_day_boundary">La journée commence à</string>
+    <string name="settings_day_boundary_hint">Ne sert que si aucun sommeil n’est noté. Sinon, la journée commence à votre réveil.</string>
+    <string name="settings_sleep_goal">Objectif de sommeil</string>
+    <string name="settings_sleep_goal_hint">Vos statistiques de sommeil sont comparées à cet objectif.</string>
+
+    <!-- Готовый набор активностей -->
+    <string name="preset_toilet">Toilettes</string>
+    <string name="preset_shower">Douche</string>
+    <string name="preset_workout">Sport</string>
+    <string name="preset_yoga">Yoga</string>
+    <string name="preset_run">Jogging</string>
+    <string name="preset_bicycle">Vélo</string>
+    <string name="preset_swim">Natation</string>
+    <string name="preset_cooking">Cuisine</string>
+    <string name="preset_eating">Repas</string>
+    <string name="preset_coffee">Café</string>
+    <string name="preset_music">Musique</string>
+    <string name="preset_feed">Réseaux</string>
+    <string name="preset_tv">Séries</string>
+    <string name="preset_games">Jeux</string>
+    <string name="preset_reading">Lecture</string>
+    <string name="preset_study">Études</string>
+    <string name="preset_languages">Langues</string>
+    <string name="preset_work">Travail</string>
+    <string name="preset_computer">Ordi</string>
+    <string name="preset_meeting">Réunion</string>
+    <string name="preset_call">Appel</string>
+    <string name="preset_driving">Conduite</string>
+    <string name="preset_transport">Trajets</string>
+    <string name="preset_walk">Balade</string>
+    <string name="preset_shopping">Courses</string>
+    <string name="preset_cleaning">Ménage</string>
+    <string name="preset_laundry">Lessive</string>
+    <string name="preset_kids">Enfants</string>
+    <string name="preset_pet">Animal</string>
+    <string name="preset_friends">Amis</string>
+    <string name="preset_hobby">Loisirs</string>
+    <string name="preset_health">Santé</string>
+    <string name="preset_rest">Repos</string>
+    <string name="preset_sleep">Sommeil</string>
+    <!-- Уведомления (этап 2) -->
+    <string name="error_notifications_failed">Impossible de mettre à jour les notifications.</string>
+    <string name="error_open_settings_failed">Impossible d’ouvrir les paramètres du système.</string>
+    <string name="error_open_page_failed">Impossible d’ouvrir la page.</string>
+    <string name="channel_ongoing">Activité en cours</string>
+    <string name="channel_ongoing_description">Chrono et boutons de changement rapide dans le volet des notifications</string>
+    <string name="channel_reminders">Rappels</string>
+    <string name="channel_reminders_description">Petites questions «\u00A0Toujours en cours\u00A0?\u00A0» à l’intervalle choisi</string>
+    <string name="channel_problems">Erreurs</string>
+    <string name="channel_problems_description">Si un problème est survenu pendant que l’application était fermée</string>
+    <string name="problem_title">Un problème est survenu</string>
+    <string name="morning_title">☀️ Nouvelle journée\u00A0!</string>
+    <string name="morning_text">Appuyez sur votre première activité, je lance le chrono</string>
+    <string name="reminder_title">%1$s — toujours en cours\u00A0?</string>
+    <string name="reminder_text">%1$s · déjà %2$s</string>
+    <string name="reminder_yes">Oui</string>
+    <string name="reminder_change">Changer</string>
+    <string name="ongoing_text_quiet">%1$s · %2$s</string>
+
+    <!-- Не беспокоить -->
+    <string name="dnd_title">Ne pas déranger</string>
+    <string name="dnd_menu_header">Pas de rappels</string>
+    <string name="dnd_hour_1">Pendant 1\u00A0heure</string>
+    <string name="dnd_hour_2">Pendant 2\u00A0heures</string>
+    <string name="dnd_hour_3">Pendant 3\u00A0heures</string>
+    <string name="dnd_until_switch">Jusqu’au changement d’activité</string>
+    <string name="dnd_until_morning">Jusqu’à demain matin</string>
+    <string name="dnd_until_time_menu">Jusqu’à %1$s</string>
+    <string name="dnd_off">Réactiver les rappels</string>
+    <string name="dnd_until_time">🔕 jusqu’à %1$s</string>
+    <string name="dnd_until_switch_short">🔕 jusqu’au changement</string>
+    <string name="dnd_keep_title">Laisser les rappels coupés\u00A0?</string>
+    <string name="dnd_keep_text">Les rappels sont coupés jusqu’à %1$s. Les laisser coupés aussi pour la nouvelle activité\u00A0?</string>
+    <string name="dnd_keep_yes">Laisser coupés</string>
+    <string name="dnd_keep_no">Réactiver</string>
+
+    <!-- Просьба включить уведомления -->
+    <string name="notifications_banner_text">Notifications désactivées\u00A0: ni chrono dans le volet des notifications, ni rappels.</string>
+    <string name="notifications_banner_enable">Activer</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_ok">OK</string>
+    <string name="onboarding_notify_title">Le chrono dans le volet</string>
+    <string name="onboarding_notify_text">Autorisez les notifications\u00A0: le chrono et les boutons de changement rapide resteront dans le volet des notifications, et de temps en temps je vous demanderai «\u00A0Toujours en cours\u00A0?\u00A0».</string>
+    <string name="onboarding_notify_allow">Autoriser les notifications</string>
+    <string name="onboarding_notify_granted">Notifications activées ✓</string>
+
+    <!-- Настройки уведомлений -->
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_reminders">Rappel toutes les</string>
+    <string name="reminders_off">Jamais</string>
+    <string name="settings_wake_time">Heure du réveil</string>
+    <string name="settings_wake_time_hint">Pour le message du matin et «\u00A0Ne pas déranger jusqu’à demain matin\u00A0»</string>
+    <string name="settings_morning_prompt">Message du matin</string>
+    <string name="settings_morning_prompt_hint">Si, à l’heure du réveil, vous dormez encore ou ne suivez rien, une notification vous invite à noter votre première activité</string>
+    <string name="settings_notifications_off">Les notifications sont désactivées</string>
+    <string name="settings_notifications_trouble">Les rappels n’arrivent pas\u00A0?</string>
+
+    <!-- Если напоминания не приходят -->
+    <string name="help_notifications_title">1. Notifications</string>
+    <string name="help_notifications_on">Activées ✓</string>
+    <string name="help_notifications_off">Désactivées\u00A0: ni chrono dans le volet des notifications, ni rappels</string>
+    <string name="help_open_notification_settings">Ouvrir les paramètres des notifications</string>
+    <string name="help_battery_title">2. Optimisation de la batterie</string>
+    <string name="help_battery_text">Android peut mettre l’application en veille et retarder les rappels. Trouvez Timespan dans la liste et choisissez «\u00A0Ne pas optimiser\u00A0».</string>
+    <string name="help_battery_ok">Aucune restriction pour Timespan ✓</string>
+    <string name="help_open_battery_settings">Ouvrir les paramètres de la batterie</string>
+    <string name="help_vendor_title">3. Paramètres du fabricant</string>
+    <string name="help_vendor_text">Certains téléphones ferment les applications d’eux-mêmes. Trouvez votre marque\u00A0:</string>
+    <string name="help_vendor_oneplus">OnePlus\u00A0: Paramètres → Batterie → Optimisation de la batterie → Timespan → Ne pas optimiser. Sur les modèles récents : Paramètres → Applis → Gestion d’applis → Timespan → Utilisation de la batterie → Autoriser l’activité en arrière-plan. Dans les applications récentes, verrouillez Timespan (l’icône du cadenas).</string>
+    <string name="help_vendor_xiaomi">Xiaomi, Redmi, POCO\u00A0: Paramètres → Applications → Timespan → Démarrage automatique activé\u00A0; Économiseur de batterie → Pas de restriction.</string>
+    <string name="help_vendor_huawei">Huawei, Honor\u00A0: Paramètres → Batterie → Lancement d’application → Timespan → Gérer manuellement, les trois boutons activés.</string>
+    <string name="help_vendor_samsung">Samsung\u00A0: Paramètres → Applications → Timespan → Batterie → Non restreinte.</string>
+    <string name="help_vendor_more">Autres téléphones\u00A0: %1$s</string>
+    <!-- Статистика (этап 3) -->
+    <string name="stats_title">Statistiques</string>
+    <string name="stats_today">Aujourd’hui</string>
+    <string name="stats_yesterday">Hier</string>
+    <string name="stats_previous_day">Jour précédent</string>
+    <string name="stats_next_day">Jour suivant</string>
+    <string name="stats_previous_week">Semaine précédente</string>
+    <string name="stats_next_week">Semaine suivante</string>
+    <string name="stats_previous_month">Mois précédent</string>
+    <string name="stats_next_month">Mois suivant</string>
+    <string name="stats_open_summary">ouvrir son bilan</string>
+    <string name="stats_no_data">Rien n’est encore enregistré. Appuyez sur une activité sur l’écran principal\u00A0: les statistiques s’afficheront ici.</string>
+    <string name="stats_empty_day">Rien n’a été enregistré ce jour-là.</string>
+    <string name="stats_total">total</string>
+    <string name="stats_wake_up">Réveil à %1$s</string>
+    <string name="stats_percent">%1$d\u00A0%</string>
+    <string name="stats_percent_below_one">&lt;1\u00A0%</string>
+    <string name="stats_timeline">Chronologie</string>
+    <string name="stats_day_pomodoros">Pomodoros\u00A0: %1$d · %2$s de concentration</string>
+    <string name="stats_interval">%1$s – %2$s</string>
+    <string name="stats_now">maintenant</string>
+    <!-- Меню статистики: верхний ряд — о чём, второй — за какое время или в каком виде -->
+    <string name="stats_section_general">Général</string>
+    <string name="stats_section_activity">Activité</string>
+    <string name="stats_section_sleep">Sommeil</string>
+    <string name="stats_view_day">Jour</string>
+    <string name="stats_view_week">Semaine</string>
+    <string name="stats_view_month">Mois</string>
+    <string name="stats_view_all_days">Historique</string>
+    <string name="activity_view_summary">Bilan</string>
+    <string name="activity_view_year">Année</string>
+    <string name="stats_load_more">Voir les précédents</string>
+    <!-- «Активность»: календарь месяца и карта года -->
+    <string name="day_activity">%1$s %2$s</string>
+    <!-- Запятая между делами в списке: в арабском своя — «،» -->
+    <string name="list_separator">,\u0020</string>
+    <string name="calendar_summary">%1$s · %2$s au total</string>
+    <plurals name="calendar_days">
+        <item quantity="one">%1$d jour</item>
+        <item quantity="many">%1$d jours</item>
+        <item quantity="other">%1$d jours</item>
+    </plurals>
+    <string name="calendar_none">Aucun jour pour l’instant</string>
+    <string name="calendar_less">moins</string>
+    <string name="calendar_more">plus</string>
+    <!-- Сравнение с прошлым периодом («Неделя», «Месяц») -->
+    <string name="compare_week">Flèches\u00A0: par rapport à la semaine précédente</string>
+    <string name="compare_month">Flèches\u00A0: par rapport au mois précédent</string>
+    <string name="compare_week_soon">La comparaison avec la semaine précédente commencera le %1$s</string>
+    <string name="compare_month_soon">La comparaison avec le mois précédent commencera le %1$s</string>
+    <!-- Период ещё идёт: сравнение с такой же частью предыдущего — «Arrows compare with October 1–24» -->
+    <string name="compare_same_part">Flèches\u00A0: par rapport à la période %1$s</string>
+    <string name="change_new">nouveau</string>
+    <string name="change_more_spoken">%1$s de plus</string>
+    <string name="change_less_spoken">%1$s de moins</string>
+    <string name="change_same_spoken">à peu près pareil</string>
+    <string name="change_new_spoken">nouveau cette fois</string>
+    <!-- «Сон» -->
+    <string name="sleep_compare">Par rapport aux nuits du %1$s</string>
+    <string name="sleep_earlier">%1$s plus tôt</string>
+    <string name="sleep_later">%1$s plus tard</string>
+    <string name="sleep_same_time">à la même heure</string>
+    <string name="sleep_none">Aucun sommeil enregistré ce dernier mois. Cochez «\u00A0Sommeil\u00A0» pour une activité dans Mes activités\u00A0: vos horaires de sommeil s’afficheront ici.</string>
+    <string name="sleep_average">Moyenne</string>
+    <string name="sleep_bed">Coucher</string>
+    <string name="sleep_wake">Lever</string>
+    <string name="sleep_pattern">Horaires</string>
+    <plurals name="sleep_nights">
+        <item quantity="one">%1$d nuit</item>
+        <item quantity="many">%1$d nuits</item>
+        <item quantity="other">%1$d nuits</item>
+    </plurals>
+    <string name="sleep_well_rested">Nuits complètes (%1$s ou plus)\u00A0: %2$s</string>
+    <plurals name="sleep_well_rested_nights">
+        <item quantity="one">%1$d nuit sur %2$d</item>
+        <item quantity="many">%1$d nuits sur %2$d</item>
+        <item quantity="other">%1$d nuits sur %2$d</item>
+    </plurals>
+    <string name="sleep_usual_marks">Les traits indiquent vos horaires habituels</string>
+    <string name="sleep_night_spoken">%1$s · coucher à %2$s, lever à %3$s, %4$s</string>
+    <!-- «Сводка» активности -->
+    <string name="summary_total">Total</string>
+    <string name="summary_per_day">Par jour actif</string>
+    <string name="summary_per_week">Par semaine</string>
+    <string name="summary_active_days">Jours actifs</string>
+    <string name="summary_active_days_value">%1$d sur %2$d</string>
+    <!-- Пояснения к числам «Сводки» по нажатию (решение пользователя 2026-11-25); %1$s — день первой записи: «Oct 8» -->
+    <string name="stats_how_counted">voir le mode de calcul</string>
+    <string name="summary_total_hint">Tout le temps enregistré pour cette activité depuis le %1$s</string>
+    <string name="summary_per_day_hint">Le total divisé par le nombre de jours actifs.</string>
+    <string name="summary_per_week_hint">Le total divisé par le nombre de jours écoulés depuis le premier enregistrement de cette activité (aujourd’hui compris), multiplié par 7.</string>
+    <string name="summary_active_days_hint">Jours avec cette activité, sur l’ensemble des jours depuis son premier enregistrement.</string>
+    <string name="summary_weeks">Par semaine</string>
+    <plurals name="summary_weeks_count">
+        <item quantity="one">%1$d semaine</item>
+        <item quantity="many">%1$d semaines</item>
+        <item quantity="other">%1$d semaines</item>
+    </plurals>
+    <string name="summary_weekdays">Par jour de la semaine</string>
+    <string name="summary_average">en moyenne</string>
+    <string name="summary_hours">Moment de la journée</string>
+    <string name="summary_peak">Surtout de %1$s à %2$s</string>
+    <string name="summary_records">Records</string>
+    <string name="record_longest_session">Plus longue session</string>
+    <string name="record_busiest_day">Journée la plus remplie</string>
+    <string name="record_streak">Plus longue série</string>
+    <string name="record_first">Premier enregistrement</string>
+    <!-- Серии «дней подряд» -->
+    <plurals name="streak_days">
+        <item quantity="one">%1$d jour</item>
+        <item quantity="many">%1$d jours</item>
+        <item quantity="other">%1$d jours</item>
+    </plurals>
+    <plurals name="days_short">
+        <item quantity="one">%1$dj</item>
+        <item quantity="many">%1$dj</item>
+        <item quantity="other">%1$dj</item>
+    </plurals>
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">jour d’affilée</item>
+        <item quantity="many">jours d’affilée</item>
+        <item quantity="other">jours d’affilée</item>
+    </plurals>
+    <string name="streak_since">depuis le %1$s</string>
+    <string name="streak_record">Record</string>
+    <string name="streak_record_value">Record\u00A0: %1$s</string>
+    <string name="streak_spoken">Série\u00A0: %1$d %2$s, record %3$s</string>
+    <string name="streak_row_spoken">%1$s · %2$s, %3$s</string>
+    <string name="streak_none">aucune série</string>
+    <string name="streaks_title">Séries</string>
+    <string name="streaks_how_title">Mode de calcul</string>
+    <string name="streaks_how_text">Une série, ce sont des jours d’affilée avec au moins %1$s consacrés à une activité. Vous avez jusqu’au coucher pour la prolonger. Chaque point est un jour\u00A0: les points orange comptent. Vous pouvez activer les séries pour n’importe quelle activité dans Réglages.</string>
+    <string name="streaks_empty">Aucune série pour l’instant.</string>
+    <string name="flag_streak">Série</string>
+    <string name="flag_streak_short">Série</string>
+    <string name="flag_streak_hint">Compter les jours d’affilée et fêter chaque palier franchi</string>
+    <string name="praise_streak_title">Jour %1$d de votre série\u00A0!</string>
+    <string name="praise_streak_text">«\u00A0%1$s\u00A0»\u00A0: jour après jour, sans en manquer un seul. %2$s</string>
+    <string name="praise_streak_record">Votre record\u00A0: %1$s.</string>
+    <string name="praise_streak_best">Votre plus longue série à ce jour\u00A0!</string>
+    <string name="praise_streak_ok">Continuez comme ça\u00A0!</string>
+    <string-array name="month_short">
+        <item>janv</item>
+        <item>févr</item>
+        <item>mars</item>
+        <item>avr</item>
+        <item>mai</item>
+        <item>juin</item>
+        <item>juil</item>
+        <item>août</item>
+        <item>sept</item>
+        <item>oct</item>
+        <item>nov</item>
+        <item>déc</item>
+    </string-array>
+    <string name="calendar_open_day">ouvrir la journée</string>
+    <string name="calendar_day_description">%1$s · %2$s</string>
+    <string name="calendar_day_empty">rien</string>
+    <!-- Правка ленты дня -->
+    <string name="edit_change_activity">Changer d’activité</string>
+    <string name="edit_move_start">Modifier le début</string>
+    <string name="edit_move_end">Modifier la fin</string>
+    <string name="edit_insert">Insérer une activité…</string>
+    <string name="edit_choose_activity">Quelle activité\u00A0?</string>
+    <string name="edit_start_title">«\u00A0%1$s\u00A0»\u00A0: début à quelle heure\u00A0?</string>
+    <string name="edit_end_title">«\u00A0%1$s\u00A0»\u00A0: fin à quelle heure\u00A0?</string>
+    <string name="edit_insert_from_title">«\u00A0%1$s\u00A0»\u00A0: à partir de quelle heure\u00A0?</string>
+    <string name="edit_insert_to_title">«\u00A0%1$s\u00A0»\u00A0: jusqu’à quelle heure\u00A0?</string>
+    <string name="edit_insert_bounds">Entre %1$s et %2$s</string>
+    <string name="edit_confirm_title">Ces entrées seront supprimées</string>
+    <string name="edit_confirm_text">Votre modification va les remplacer\u00A0:</string>
+    <string name="edit_removed_row">%1$s %2$s–%3$s</string>
+    <string name="edit_confirm_yes">Modifier</string>
+    <string name="edit_rejected_future">Cette heure n’est pas encore arrivée</string>
+    <string name="edit_rejected_empty">La fin doit être après le début</string>
+    <string name="edit_rejected_no_previous">Rien n’est enregistré avant\u00A0: son début ne peut être déplacé que plus tôt</string>
+    <string name="edit_rejected_outside">L’heure doit être comprise entre %1$s et %2$s</string>
+    <string name="edit_rejected_running">Cette activité est toujours en cours\u00A0: elle n’a pas encore de fin</string>
+    <string name="edit_rejected_gone">Cette entrée a changé. Veuillez réessayer.</string>
+    <!-- Подписи только для TalkBack (SPEC.md, «Подписи для TalkBack…») -->
+    <string name="action_explain">En savoir plus\u00A0: %1$s</string>
+    <string name="action_more">Plus\u00A0: %1$s</string>
+    <string name="action_less">Moins\u00A0: %1$s</string>
+    <string name="action_more_actions">afficher plus d’actions</string>
+    <string name="edit_session_spoken">Modifier\u00A0: %1$s, %2$s–%3$s</string>
+    <string name="pomodoro_chip_spoken">Pomodoro\u00A0: il reste %1$s</string>
+    <string name="pomodoro_chip_paused_spoken">Pomodoro en pause\u00A0: il reste %1$s</string>
+    <string name="pomodoro_settings_spoken">Réglages du pomodoro</string>
+    <string name="pomodoro_allow_dnd_spoken">Autoriser l’accès à Ne pas déranger</string>
+    <string name="pomodoro_allow_exact_alarms_spoken">Autoriser les alarmes exactes</string>
+    <string name="pomodoro_noise_file_pick_spoken">Changer le fichier de bruit</string>
+    <string name="dnd_spoken_until">Ne pas déranger\u00A0: jusqu’à %1$s</string>
+    <string name="dnd_spoken_until_switch">Ne pas déranger\u00A0: jusqu’au changement d’activité</string>
+    <string name="dnd_spoken_off">Ne pas déranger\u00A0: désactivé</string>
+    <string name="language_spoken">Langue\u00A0: %1$s</string>
+    <string name="activities_move_up">Monter</string>
+    <string name="activities_move_down">Descendre</string>
+    <string name="pomodoro_settings_title">Pomodoro</string>
+    <string name="pomodoro_about_title">Comment fonctionne la méthode</string>
+    <string name="pomodoro_about_text">La méthode Pomodoro alterne concentration et repos\u00A0: vous travaillez pendant une phase de concentration, puis vous faites une pause courte ou longue. Résultat\u00A0: moins de fatigue et un rythme régulier.</string>
+    <string name="pomodoro_focus">Concentration</string>
+    <string name="pomodoro_short_break">Pause courte</string>
+    <string name="pomodoro_long_break">Pause longue</string>
+    <string name="pomodoro_long_break_every">Pause longue après</string>
+    <string name="pomodoro_long_break_every_help">La pause longue arrive après ce nombre de cycles. Un cycle, c’est une session de concentration suivie d’une pause courte.</string>
+    <plurals name="pomodoro_cycles">
+        <item quantity="one">%1$d cycle</item>
+        <item quantity="many">%1$d cycles</item>
+        <item quantity="other">%1$d cycles</item>
+    </plurals>
+    <string name="pomodoro_notifications">Notification</string>
+    <!-- Таймер помодоро -->
+    <string name="error_pomodoro_failed">Impossible de mettre à jour le pomodoro. Veuillez réessayer.</string>
+    <string name="channel_pomodoro">Pomodoro</string>
+    <string name="channel_pomodoro_description">Fin des phases de concentration et des pauses</string>
+    <string name="pomodoro_idle_title">On se concentre\u00A0?</string>
+    <string name="pomodoro_running_title">Concentration</string>
+    <string name="pomodoro_paused_title">En pause</string>
+    <string name="pomodoro_session">Session %1$d/%2$d</string>
+    <string name="pomodoro_start">Démarrer</string>
+    <string name="pomodoro_pause">Pause</string>
+    <string name="pomodoro_resume">Reprendre</string>
+    <string name="pomodoro_stop">Arrêter</string>
+    <string name="pomodoro_finish">Terminer</string>
+    <string name="pomodoro_rest_title">C’est l’heure de la pause</string>
+    <string name="pomodoro_break_over_title">Fin de la pause</string>
+    <string name="pomodoro_round_done_title">Tour terminé</string>
+    <string name="pomodoro_round_done_text">Lancer un nouveau pomodoro ou terminer\u00A0?</string>
+    <string name="pomodoro_next_short_break">Pause courte · %1$s</string>
+    <string name="pomodoro_next_long_break">Pause longue · %1$s</string>
+    <string name="pomodoro_next_focus">Concentration · %1$s</string>
+    <string name="pomodoro_start_break">Lancer la pause</string>
+    <string name="pomodoro_start_focus">Se concentrer</string>
+    <string name="pomodoro_start_new">Nouveau pomodoro</string>
+    <string name="pomodoro_focus_started">Début de la concentration</string>
+    <string name="pomodoro_break_started">Début de la pause courte</string>
+    <string name="pomodoro_long_break_started">Début de la pause longue</string>
+    <string name="pomodoro_until">jusqu’à %1$s</string>
+    <string name="pomodoro_exact_alarms_text">Les alertes peuvent arriver avec quelques minutes de retard. Autorisez les alarmes exactes pour que le minuteur sonne à l’heure.</string>
+    <string name="pomodoro_exact_alarms_allow">Autoriser</string>
+    <string name="pomodoro_summary_title">Beau travail\u00A0!</string>
+    <string name="pomodoro_summary_text">%1$s de concentration au compteur.</string>
+    <string name="pomodoro_summary_sessions">Sessions</string>
+    <string name="pomodoro_summary_focus_minutes">Minutes de concentration</string>
+    <!-- Две строки окна итогов: сколько работали и «серия завершена» -->
+    <string name="pomodoro_series_done">Tour terminé. Place à la pause longue.</string>
+    <!-- Бэкап -->
+    <string name="settings_data">Données</string>
+    <!-- «О приложении» (PLAN.md, этап 6а; SPEC.md, «Реклама») -->
+    <string name="settings_about">À propos</string>
+    <string name="about_privacy_policy">Politique de confidentialité</string>
+    <string name="about_privacy_settings">Options de confidentialité</string>
+    <!-- Страница политики на сайте — на языке приложения -->
+    <string name="about_privacy_policy_url">https://sneznaev.github.io/privacy/</string>
+    <string name="about_crash_reports">Envoyer les rapports de plantage</string>
+    <string name="about_crash_reports_help">Si l’application plante, un court rapport technique nous est envoyé\u00A0: l’endroit où le code a échoué, le modèle de votre téléphone et la version d’Android. Aucune activité, aucun horaire\u00A0: vos données restent sur votre téléphone. Ces rapports nous aident à trouver et à corriger les bugs. Si vous désactivez cette option, le changement prendra effet à la prochaine ouverture de l’application.</string>
+    <string name="about_developer">Qui sommes-nous</string>
+    <string name="about_developer_url">https://sneznaev.github.io/about/</string>
+    <string name="about_licenses">Licences open source</string>
+    <string name="about_contact">Nous contacter</string>
+    <string name="about_rate">Nous noter sur Google Play</string>
+    <!-- Нет почтовой программы — страница «Написать нам» на сайте, на языке приложения -->
+    <string name="about_contact_url">https://sneznaev.github.io/contact/</string>
+    <string name="feedback_subject">Timespan %1$s\u00A0: commentaires</string>
+    <!-- Внизу письма: модель телефона и версия Android — чтобы понять, где ошибка -->
+    <string name="feedback_body">\n\n—\nTéléphone\u00A0: %1$s\nAndroid %2$s</string>
+    <string name="backup_about">Un fichier avec toutes vos activités, votre historique, vos pomodoros et vos réglages. Rangez-le où vous voulez\u00A0: sur votre téléphone ou dans le cloud. Vos données ne sont jamais envoyées nulle part.</string>
+    <string name="backup_save">Enregistrer dans un fichier</string>
+    <string name="backup_restore">Restaurer depuis un fichier</string>
+    <string name="backup_saved">Sauvegarde enregistrée</string>
+    <string name="backup_restored">Données restaurées</string>
+    <string name="backup_restore_title">Restaurer depuis le fichier\u00A0?</string>
+    <string name="backup_restore_text">Toutes les données actuelles seront remplacées par celles du fichier. Cette action est irréversible\u00A0: si besoin, faites d’abord une sauvegarde.</string>
+    <string name="backup_restore_confirm">Restaurer</string>
+    <string name="backup_not_backup">Ce fichier n’est pas une sauvegarde Timespan.</string>
+    <string name="backup_newer">Ce fichier a été créé par une version plus récente de l’application. Mettez Timespan à jour, puis réessayez.</string>
+    <string name="backup_broken">Le fichier de sauvegarde est endommagé et inutilisable. Rien n’a été modifié.</string>
+    <string name="error_backup_save_failed">Impossible d’enregistrer le fichier. Essayez un autre emplacement.</string>
+    <string name="error_backup_restore_failed">Impossible de restaurer les données. Rien n’a été modifié.</string>
+    <string name="backup_too_big">Ce fichier est trop volumineux pour une sauvegarde Timespan\u00A0: ce n’est sans doute pas le bon.</string>
+    <string name="backup_restored_notes">Données restaurées. %1$s</string>
+    <string name="backup_note_settings">Certains réglages ne sont pas pris en charge par cette version et ont été réinitialisés.</string>
+    <string name="backup_note_sounds">Les sons du pomodoro n’ont peut-être pas été transférés depuis l’autre téléphone. Veuillez les choisir à nouveau.</string>
+    <string name="backup_note_sounds_and_noise">Les sons du pomodoro et votre fichier de bruit de fond n’ont peut-être pas été transférés depuis l’autre téléphone. Veuillez les choisir à nouveau.</string>
+    <string name="backup_note_noise">Votre fichier de bruit de fond n’a peut-être pas été transféré depuis l’autre téléphone. Veuillez le choisir à nouveau.</string>
+    <plurals name="backup_note_zones">
+        <item quantity="one">%1$d entrée a un fuseau horaire inconnu de ce téléphone\u00A0: celui du téléphone est utilisé.</item>
+        <item quantity="many">%1$d entrées ont un fuseau horaire inconnu de ce téléphone\u00A0: celui du téléphone est utilisé.</item>
+        <item quantity="other">%1$d entrées ont un fuseau horaire inconnu de ce téléphone\u00A0: celui du téléphone est utilisé.</item>
+    </plurals>
+    <string name="backup_restored_partial">Historique restauré, mais un élément a échoué\u00A0: %1$s. Relancez la restauration.</string>
+    <string name="backup_part_icons">images</string>
+    <string name="backup_part_marks">données internes</string>
+    <string name="backup_part_settings">réglages</string>
+    <string name="backup_part_days">recalcul des jours</string>
+    <string name="backup_part_language">langue</string>
+    <string name="backup_saved_missing_picture">Données enregistrées. L’image du pomodoro est introuvable\u00A0: après la restauration, la tomate par défaut s’affichera.</string>
+    <string name="backup_saved_missing_icons">Données enregistrées. Images introuvables\u00A0: %1$s. Ces activités afficheront l’icône par défaut, un cœur.</string>
+    <string name="error_backup_export_failed">Impossible de préparer les données pour la sauvegarde. Le fichier n’a pas été enregistré.</string>
+    <string name="error_backup_unreadable">Impossible d’ouvrir le fichier. Veuillez le choisir à nouveau.</string>
+    <string name="error_backup_no_picker">Ce téléphone n’a pas de sélecteur de fichiers.</string>
+    <!-- Похвала -->
+    <string name="error_evening_summary_failed">Impossible d’afficher le bilan de la journée.</string>
+    <string name="evening_summary_title">Votre journée</string>
+    <string name="evening_summary_line">%1$s — %2$s · %3$s</string>
+    <string name="evening_summary_total">Total\u00A0: %1$s</string>
+    <string name="channel_day_summary">Bilan de la journée</string>
+    <string name="channel_day_summary_description">Votre journée en un coup d’œil quand vous passez au sommeil</string>
+    <string name="praise_morning_title">Bonjour\u00A0!</string>
+    <string name="praise_yesterday">Hier</string>
+    <string name="praise_quote_title">Citation du jour</string>
+    <string name="praise_good_night_title">Bonne nuit\u00A0!</string>
+    <string name="praise_good_night_ok">Je vais dormir</string>
+    <string name="praise_slept_title">Belle nuit de sommeil\u00A0!</string>
+    <string name="praise_slept_text">%1$s de sommeil. Bonne journée\u00A0!</string>
+    <string-array name="praise_support">
+        <item>Vous allez y arriver\u00A0!</item>
+        <item>Vous en êtes capable\u00A0!</item>
+        <item>Chaque pas vous rapproche du but\u00A0!</item>
+        <item>Le plus dur est fait\u00A0: vous avez commencé\u00A0!</item>
+        <item>Que tout se passe bien\u00A0!</item>
+        <item>Bonne chance\u00A0!</item>
+        <item>Continuez comme ça\u00A0!</item>
+        <item>Vous vous débrouillez très bien\u00A0!</item>
+        <item>Vous êtes sur la bonne voie\u00A0!</item>
+        <item>Vous avez tout ce qu’il faut\u00A0!</item>
+        <item>Allez, toujours de l’avant\u00A0!</item>
+        <item>Petit à petit, l’oiseau fait son nid\u00A0!</item>
+        <item>Tout est sous contrôle\u00A0!</item>
+        <item>Gardez le cap, et tout ira bien\u00A0!</item>
+        <item>Tirez le meilleur de ce moment\u00A0!</item>
+        <item>À votre rythme, sans vous presser\u00A0!</item>
+        <item>C’est le jour idéal pour ça\u00A0!</item>
+    </string-array>
+    <string name="praise_go">C’est parti\u00A0!</string>
+    <string-array name="praise_quotes">
+        <item>«\u00A0La vie, c’est comme une bicyclette, il faut avancer pour ne pas perdre l’équilibre.\u00A0»\n— Albert Einstein</item>
+        <item>«\u00A0Une vie sans examen ne vaut pas la peine d’être vécue.\u00A0»\n— Socrate</item>
+        <item>«\u00A0Votre temps est compté, alors ne le gâchez pas à vivre une vie qui ne serait pas la vôtre.\u00A0»\n— Steve Jobs</item>
+        <item>«\u00A0L’expérience est le nom que chacun donne à ses erreurs.\u00A0»\n— Oscar Wilde</item>
+        <item>«\u00A0Tombe sept fois, relève-toi huit.\u00A0»\n— Proverbe japonais</item>
+        <item>«\u00A0On ne découvre pas de terre nouvelle sans consentir à perdre de vue, d’abord et longtemps, tout rivage.\u00A0»\n— André Gide</item>
+        <item>«\u00A0Ce n’est pas parce que les choses sont difficiles que nous n’osons pas, c’est parce que nous n’osons pas qu’elles sont difficiles.\u00A0»\n— Sénèque</item>
+        <item>«\u00A0Ne juge pas chaque jour à la récolte que tu fais, mais aux graines que tu sèmes.\u00A0»\n— William Arthur Ward</item>
+        <item>«\u00A0Notre plus grande gloire n’est point de tomber, mais de savoir nous relever chaque fois que nous tombons.\u00A0»\n— Oliver Goldsmith</item>
+        <item>«\u00A0Patience et longueur de temps font plus que force ni que rage.\u00A0»\n— Jean de La Fontaine</item>
+        <item>«\u00A0Un voyage de mille lieues commence toujours par un premier pas.\u00A0»\n— Lao-Tseu</item>
+        <item>«\u00A0Il n’existe pas de grand talent sans une grande volonté.\u00A0»\n— Honoré de Balzac</item>
+        <item>«\u00A0Qui domine les autres est fort. Qui se domine est puissant.\u00A0»\n— Lao-Tseu</item>
+        <item>«\u00A0Ce qui ne me tue pas me rend plus fort.\u00A0»\n— Friedrich Nietzsche</item>
+        <item>«\u00A0Travaillez, prenez de la peine\u00A0: c’est le fonds qui manque le moins.\u00A0»\n— Jean de La Fontaine</item>
+        <item>«\u00A0Paris ne s’est pas fait en un jour.\u00A0»\n— Proverbe français</item>
+    </string-array>
+    <string name="pomodoro_done">Terminé</string>
+    <string name="pomodoro_switch_title">Un pomodoro est en cours</string>
+    <string name="pomodoro_switch_sleep_text">C’est l’heure de dormir. Arrêter le pomodoro\u00A0?</string>
+    <string name="pomodoro_switch_text">Arrêter la concentration ou continuer\u00A0?</string>
+    <string name="pomodoro_switch_continue">Continuer</string>
+    <string name="pomodoro_switch_interrupt">Arrêter</string>
+    <string name="pomodoro_skip">Passer la pause</string>
+    <string name="pomodoro_notifications_off_text">Les notifications sont désactivées\u00A0: quand l’application est fermée, vous ne saurez pas quand une phase se termine.</string>
+    <string name="stats_focus_with_pomodoros">%1$s · %2$s de concentration</string>
+    <string name="stats_focus_only">%1$s de concentration</string>
+    <!-- TalkBack: ряд помидорок в статистике -->
+    <plurals name="stats_pomodoro_count">
+        <item quantity="one">%1$d pomodoro</item>
+        <item quantity="many">%1$d pomodoros</item>
+        <item quantity="other">%1$d pomodoros</item>
+    </plurals>
+    <string name="pomodoro_phase_paused">%1$s (en pause)</string>
+    <string name="settings_general">Général</string>
+    <string name="settings_week_start">Début de la semaine</string>
+    <string name="action_expand">Développer</string>
+    <string name="action_collapse">Réduire</string>
+    <string name="pomodoro_section_time">Durées</string>
+    <string name="pomodoro_section_auto_start">Démarrage automatique</string>
+    <string name="pomodoro_section_signals">Alertes</string>
+    <string name="pomodoro_picture">Image</string>
+    <string name="pomodoro_picture_hint">Sous le minuteur (sauf Sablier)</string>
+    <string name="pomodoro_picture_pick">Choisir une photo</string>
+    <string name="pomodoro_picture_reset">Revenir à la tomate</string>
+    <string name="pomodoro_section_screen">Écran · cadran du minuteur</string>
+    <string name="pomodoro_auto_start_breaks">Pauses</string>
+    <string name="pomodoro_auto_start_breaks_help">Les pauses démarrent toutes seules après chaque session de concentration, sans rien toucher.</string>
+    <string name="pomodoro_auto_start_focus">Pomodoro suivant</string>
+    <string name="pomodoro_auto_start_focus_help">Le pomodoro suivant de la série démarre tout seul après une pause courte. Après la pause longue, l’application demande toujours s’il faut lancer un nouveau tour.</string>
+    <string name="pomodoro_signal_sound">Son</string>
+    <string name="pomodoro_signal_vibration">Vibreur</string>
+    <string name="pomodoro_sound_focus">Son de début de concentration</string>
+    <string name="pomodoro_sound_break">Son de début de pause</string>
+    <string name="pomodoro_sound_default">Son de notification par défaut</string>
+    <string name="pomodoro_sound_picker_title">Son</string>
+    <string name="pomodoro_keep_screen_on">Laisser l’écran allumé</string>
+    <string name="pomodoro_keep_screen_on_help">L’écran ne s’éteint pas tant qu’un pomodoro est en cours et que l’application est ouverte.</string>
+    <string name="pomodoro_signal_sound_help">Un son bref au changement de phase, que l’application soit ouverte ou fermée.</string>
+    <string name="pomodoro_signal_vibration_help">Le téléphone vibre brièvement au changement de phase.</string>
+    <string name="pomodoro_notifications_help">Une notification silencieuse au changement de phase. Quand l’application est fermée, elle apparaît dans vos notifications avec les boutons «\u00A0Lancer la pause\u00A0» et «\u00A0Terminer\u00A0»\u00A0; quand elle est ouverte, sous forme de ligne en bas de l’écran. Le son et le vibreur se règlent séparément.</string>
+    <string name="pomodoro_face_arc">Arc</string>
+    <string name="pomodoro_face_grid">Grille</string>
+    <string name="pomodoro_face_hourglass">Sablier</string>
+    <string name="error_noise_failed">Impossible de lire le bruit de fond.</string>
+    <string name="pomodoro_section_noise">Bruit de fond</string>
+    <string name="pomodoro_noise_file">Votre fichier</string>
+    <string name="pomodoro_noise_file_name">Fichier\u00A0: %1$s</string>
+    <string name="pomodoro_noise_file_pick">Changer</string>
+    <string name="error_noise_file_keep">Impossible d’ouvrir le fichier de bruit. Veuillez le choisir à nouveau.</string>
+    <string name="error_noise_file_gone">Impossible d’ouvrir le fichier de bruit. Il a peut-être été supprimé ou déplacé. Choisissez-le à nouveau dans les réglages du pomodoro.</string>
+    <string name="error_sleep_trim_failed">Impossible de corriger un sommeil oublié (de plus d’une journée)\u00A0: le temps en trop devrait passer en «\u00A0%1$s\u00A0». Nous réessaierons à la prochaine ouverture de l’application.</string>
+    <string name="error_days_recompute_failed">Impossible de recalculer les jours avec la nouvelle règle. Les statistiques des jours précédents peuvent être faussées\u00A0; nous réessaierons à la prochaine ouverture de l’application.</string>
+    <string name="pomodoro_noise_in_breaks">Pendant les pauses aussi</string>
+    <string name="pomodoro_noise_yielded">Le bruit s’est arrêté, car une autre application diffuse du son.</string>
+    <string name="pomodoro_noise_resume">Relancer le bruit</string>
+    <string name="pomodoro_noise">Bruit pendant la concentration</string>
+    <string name="pomodoro_noise_help">Le bruit est diffusé pendant les sessions de concentration (et aussi pendant les pauses, si vous cochez la case) et se met en pause avec vous, même quand l’application est fermée. Si une autre application diffuse du son, le bruit s’arrête\u00A0; relancez-le depuis l’écran du pomodoro. Réglez le volume avec les boutons du téléphone. Le blanc chuinte, le rose est plus doux, le brun est un grondement grave\u00A0; le bleu est plus clair que le blanc, le violet siffle presque\u00A0; le gris est régulier\u00A0; le vert, entre les deux, rappelle la forêt\u00A0; la pluie tombe en gouttes éparses\u00A0; le vent souffle en rafales.</string>
+    <string name="pomodoro_noise_off">Aucun</string>
+    <string name="pomodoro_noise_white">Blanc</string>
+    <string name="pomodoro_noise_pink">Rose</string>
+    <string name="pomodoro_noise_brown">Brun</string>
+    <string name="pomodoro_noise_blue">Bleu</string>
+    <string name="pomodoro_noise_violet">Violet</string>
+    <string name="pomodoro_noise_grey">Gris</string>
+    <string name="pomodoro_noise_green">Vert</string>
+    <string name="pomodoro_noise_rain">Pluie</string>
+    <string name="pomodoro_noise_wind">Vent</string>
+    <string name="pomodoro_section_focus_mode">Mode concentration</string>
+    <string name="pomodoro_strict_mode">Mode strict</string>
+    <string name="pomodoro_strict_mode_help">Engagement total\u00A0: pas de pause pendant la concentration. Si vous passez à une autre application, vous avez 10\u00A0secondes pour revenir, sinon la session est annulée. Éteindre ou verrouiller l’écran ne pose aucun problème\u00A0: vous pouvez poser votre téléphone.</string>
+    <string name="pomodoro_strict_warning_title">Revenez vous concentrer</string>
+    <string name="pomodoro_strict_warning_text">Mode strict\u00A0: la session sera annulée dans %1$d\u00A0s</string>
+    <string name="pomodoro_strict_cancelled_title">Session annulée</string>
+    <string name="pomodoro_strict_cancelled_text">Vous avez quitté l’application pendant une session de concentration en mode strict</string>
+    <string name="error_focus_dnd_failed">Impossible de modifier le mode Ne pas déranger du téléphone.</string>
+    <string name="pomodoro_dnd">Ne pas déranger</string>
+    <string name="pomodoro_dnd_help">Fait taire les autres applications pendant la concentration\u00A0: le téléphone passe en mode «\u00A0Prioritaires uniquement\u00A0» (les appels et alarmes autorisés dans les paramètres du téléphone passent toujours) et revient à la normale à la fin de la session de concentration. Pendant les pauses, le téléphone n’est pas mis en silencieux.</string>
+    <string name="pomodoro_dnd_access_needed">L’accès à Ne pas déranger est nécessaire</string>
+    <string name="pomodoro_dnd_access_hint">Autorisez Timespan dans les paramètres du téléphone, sinon le mode ne s’activera pas.</string>
+    <string name="error_focus_dnd_left_on">Timespan a activé Ne pas déranger pour votre session de concentration, mais son accès a été révoqué. Désactivez Ne pas déranger dans les Réglages rapides.</string>
+    <string name="pomodoro_strict_needs_notifications">Les notifications sont désactivées\u00A0: vous ne verrez pas l’alerte des 10\u00A0secondes.</string>
+
+    <!-- Иконки пака: названия для TalkBack (IconPack.kt) -->
+    <string name="pack_smile">Sourire</string>
+    <string name="pack_heart">Cœur</string>
+    <string name="pack_team">Équipe</string>
+    <string name="pack_kids">Enfants</string>
+    <string name="pack_baby">Bébé</string>
+    <string name="pack_stroller">Poussette</string>
+    <string name="pack_girl">Fille</string>
+    <string name="pack_boy">Garçon</string>
+    <string name="pack_girlface">Visage de fille</string>
+    <string name="pack_boyface">Visage de garçon</string>
+    <string name="pack_doll">Poupée</string>
+    <string name="pack_duck">Canard en caoutchouc</string>
+    <string name="pack_toys">Jouets</string>
+    <string name="pack_cat">Chat</string>
+    <string name="pack_dog">Chien</string>
+    <string name="pack_run">Course</string>
+    <string name="pack_walk">Marche</string>
+    <string name="pack_hiking">Randonnée</string>
+    <string name="pack_bicycle">Vélo</string>
+    <string name="pack_bike">Vélo de route</string>
+    <string name="pack_swim">Natation</string>
+    <string name="pack_dumb">Haltère</string>
+    <string name="pack_gymbag">Sac de sport</string>
+    <string name="pack_sneaker">Basket</string>
+    <string name="pack_yoga">Yoga</string>
+    <string name="pack_asana">Posture de yoga</string>
+    <string name="pack_stretch">Étirements</string>
+    <string name="pack_dance">Danse</string>
+    <string name="pack_house">Maison</string>
+    <string name="pack_sofa">Canapé</string>
+    <string name="pack_bath">Bain</string>
+    <string name="pack_shower">Douche</string>
+    <string name="pack_handwash">Lavage des mains</string>
+    <string name="pack_toothbrush">Brosse à dents</string>
+    <string name="pack_touch">Manucure</string>
+    <string name="pack_broom">Balai</string>
+    <string name="pack_washer">Lave-linge</string>
+    <string name="pack_iron">Fer à repasser</string>
+    <string name="pack_hanger">Cintre</string>
+    <string name="pack_pot">Casserole</string>
+    <string name="pack_cutlery">Fourchette et cuillère</string>
+    <string name="pack_mug">Mug</string>
+    <string name="pack_bottle">Gourde</string>
+    <string name="pack_tomato">Tomate</string>
+    <string name="pack_plant">Plante</string>
+    <string name="pack_tools">Outils</string>
+    <string name="pack_hammer">Marteau</string>
+    <string name="pack_case">Mallette</string>
+    <string name="pack_vest">Costume</string>
+    <string name="pack_laptop">Ordinateur portable</string>
+    <string name="pack_phone">Téléphone</string>
+    <string name="pack_call">Appel</string>
+    <string name="pack_video">Appel vidéo</string>
+    <string name="pack_chat">Discussion</string>
+    <string name="pack_envelope">Enveloppe</string>
+    <string name="pack_mailpen">Écrire une lettre</string>
+    <string name="pack_notes">Notes</string>
+    <string name="pack_paper">Document</string>
+    <string name="pack_bills">Factures</string>
+    <string name="pack_trading">Graphique boursier</string>
+    <string name="pack_news">Actualités</string>
+    <string name="pack_learn">Apprentissage</string>
+    <string name="pack_gradcap">Toque de diplômé</string>
+    <string name="pack_book">Livre</string>
+    <string name="pack_reading">Lecture</string>
+    <string name="pack_language">Langues</string>
+    <string name="pack_melody">Musique</string>
+    <string name="pack_guitar">Guitare</string>
+    <string name="pack_piano">Piano</string>
+    <string name="pack_sing">Chant</string>
+    <string name="pack_mic">Micro</string>
+    <string name="pack_tv">Télé</string>
+    <string name="pack_clapper">Clap de cinéma</string>
+    <string name="pack_theater">Théâtre</string>
+    <string name="pack_camera">Appareil photo</string>
+    <string name="pack_gamepad">Manette</string>
+    <string name="pack_brush">Pinceau</string>
+    <string name="pack_brush2">Brosse de peintre</string>
+    <string name="pack_scissors">Ciseaux</string>
+    <string name="pack_yarn">Tricot</string>
+    <string name="pack_wine">Vin</string>
+    <string name="pack_beer">Bière</string>
+    <string name="pack_shop">Boutique</string>
+    <string name="pack_eshop">Boutique en ligne</string>
+    <string name="pack_basket">Panier</string>
+    <string name="pack_kraftbag">Sac de courses</string>
+    <string name="pack_backpack">Sac à dos</string>
+    <string name="pack_car">Voiture</string>
+    <string name="pack_car2">Voiture de sport</string>
+    <string name="pack_taxi">Taxi</string>
+    <string name="pack_bus">Bus</string>
+    <string name="pack_train">Train</string>
+    <string name="pack_motorcycle">Moto</string>
+    <string name="pack_scooter">Scooter</string>
+    <string name="pack_plane">Avion</string>
+    <string name="pack_compass">Boussole</string>
+    <string name="pack_palm">Palmier</string>
+    <string name="pack_doctor">Médecin</string>
+    <string name="pack_pills">Médicaments</string>
+    <string name="pack_drop">Goutte d’eau</string>
+    <string name="pack_fire">Feu</string>
+    <string name="pack_flower">Fleur</string>
+    <string name="pack_tree">Arbre</string>
+    <string name="pack_moon">Lune</string>
+</resources>

@@ -1,0 +1,779 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Общие действия -->
+    <string name="action_next">Berikutnya</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_add">Tambah</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_increase">Lebih lambat</string>
+    <string name="action_decrease">Lebih awal</string>
+
+    <!-- Ошибки -->
+    <string name="error_save_failed">Tidak dapat menyimpan. Coba lagi.</string>
+    <string name="error_load_failed">Tidak dapat memuat data.</string>
+    <string name="error_switch_failed">Tidak dapat mengganti aktivitas. Coba lagi.</string>
+
+    <!-- Длительности (DurationFormatter) -->
+    <string name="duration_less_than_minute">kurang dari semenit</string>
+    <string name="duration_minutes">%1$dmnt</string>
+    <string name="duration_hours">%1$dj</string>
+    <string name="duration_hours_minutes">%1$dj %2$dmnt</string>
+
+    <!-- Онбординг -->
+    <string name="onboarding_welcome_title">Halo! Saya Timespan</string>
+    <string name="onboarding_welcome_text">Ketuk apa yang sedang Anda lakukan — saya yang mencatat waktunya. Dalam satu-dua hari, Anda akan tahu ke mana saja waktu Anda habis.</string>
+    <string name="onboarding_pick_title">Apa saja aktivitas harian Anda?</string>
+    <string name="onboarding_pick_text">Pilih yang biasa Anda lakukan. Nanti, tekan lama salah satunya untuk mengedit atau menghapusnya.</string>
+    <string name="onboarding_add_custom">Tambah sendiri</string>
+    <string name="onboarding_flags_title">Opsi aktivitas</string>
+    <string name="onboarding_flags_text">Bangun tidur menandai awal hari baru. “Runtunan” menghitung hari berturut-turut dan merayakan setiap pencapaian. “Penyemangat” untuk saat Anda butuh dorongan: begitu dimulai, Anda mendapat kata-kata semangat dan sebuah kutipan.</string>
+    <string name="onboarding_start">Ayo mulai</string>
+
+    <!-- Главный экран -->
+    <string name="freedom">Waktu luang</string>
+    <string name="freedom_button">%1$s — berhenti mencatat</string>
+    <string name="tracker_empty_title">Sedang apa sekarang?</string>
+    <string name="tracker_empty_text">Ketuk ikon di bawah — waktu langsung mulai dihitung.</string>
+    <string name="tracker_since">sejak %1$s</string>
+    <string name="tracker_started_ago">Dimulai %1$s lalu</string>
+    <string name="tracker_pick_start">Pilih waktu…</string>
+    <string name="start_dialog_title">Kapan “%1$s” dimulai?</string>
+    <string name="start_mode_time">Pukul</string>
+    <string name="start_mode_minutes">Menit lalu</string>
+    <string name="start_minutes_label">Berapa menit</string>
+    <string name="start_preview">Mulai pukul %1$s — %2$s lalu</string>
+    <string name="start_preview_clamped">Saat itulah aktivitas sebelumnya dimulai</string>
+    <string name="action_start">Mulai</string>
+
+    <!-- Активности -->
+    <string name="activities_title">Aktivitas saya</string>
+    <string name="activities_add">Aktivitas baru</string>
+    <string name="activities_archive">Arsip</string>
+    <string name="activities_freedom_section">Saat Anda tidak mencatat apa pun</string>
+    <string name="activity_new_title">Aktivitas baru</string>
+    <string name="activity_edit_title">Aktivitas</string>
+    <string name="activity_name">Nama</string>
+    <string name="activity_change_emoji">Ganti ikon</string>
+    <string name="icon_tab_pack">Ikon</string>
+    <string name="icon_tab_emoji">Emoji</string>
+    <string name="icon_tab_sticker">Stiker</string>
+    <string name="icon_tab_photo">Foto</string>
+    <string name="icon_sticker_hint">Di Gboard, ketik dua emoji di kolom — gabungan Emoji Kitchen akan muncul di atas keyboard. Ketuk yang Anda suka, itulah ikonnya.</string>
+    <string name="icon_sticker_field">Emoji atau stiker</string>
+    <string name="icon_photo_hint">Pilih foto, lalu geser dan perbesar dengan jari: bagian di dalam lingkaran akan menjadi ikonnya.</string>
+    <string name="icon_photo_pick">Pilih foto</string>
+    <string name="photo_crop_title">Atur posisi foto</string>
+    <string name="photo_crop_hint">Geser foto dengan satu jari; renggangkan dua jari untuk memperbesar.</string>
+    <string name="error_photo_unreadable">Tidak dapat membuka foto. Silakan pilih lagi.</string>
+    <string name="icon_draft_lost">Gambar yang Anda pilih tidak tersimpan. Silakan pilih lagi.</string>
+    <string name="error_icon_failed">Tidak dapat menyimpan gambar. Coba lagi.</string>
+    <string name="error_no_photo_picker">Ponsel ini tidak memiliki pemilih foto.</string>
+    <string name="activity_color">Warna garis tepi</string>
+    <!-- Названия цветов дела — для TalkBack (кружки палитры) -->
+    <string name="color_red">Merah</string>
+    <string name="color_orange">Oranye</string>
+    <string name="color_amber">Kuning kunyit</string>
+    <string name="color_lime">Hijau limau</string>
+    <string name="color_green">Hijau</string>
+    <string name="color_teal">Hijau toska</string>
+    <string name="color_cyan">Sian</string>
+    <string name="color_sky">Biru langit</string>
+    <string name="color_blue">Biru</string>
+    <string name="color_indigo">Nila</string>
+    <string name="color_violet">Ungu</string>
+    <string name="color_pink">Merah muda</string>
+    <string name="color_brown">Cokelat</string>
+    <string name="color_slate">Abu-abu kebiruan</string>
+    <string name="activity_archive">Pindahkan ke arsip</string>
+    <string name="activity_unarchive">Pulihkan dari arsip</string>
+    <string name="activity_archive_hint">Aktivitas ini sudah punya riwayat, jadi tidak bisa dihapus — aktivitas yang diarsipkan tetap ada di statistik Anda.</string>
+    <string name="activity_freedom_hint">Waktu saat Anda tidak mencatat apa pun: tanpa pengingat, tapi tetap muncul di statistik. Anda bisa mengubah nama, ikon, dan warnanya.</string>
+    <string name="activity_delete_confirm">Hapus aktivitas ini?</string>
+    <string name="activity_remove_delete_title">Hapus “%1$s”?</string>
+    <string name="activity_remove_archive_title">Pindahkan “%1$s” ke arsip?</string>
+    <string name="flag_sleep">Tidur</string>
+    <string name="flag_sleep_hint">Bangun tidur memulai hari baru; tanpa pengingat selama tidur</string>
+    <string name="flag_support">Penyemangat</string>
+    <string name="flag_support_hint">Untuk saat Anda butuh dorongan: begitu dimulai, Anda mendapat kata-kata semangat dan sebuah kutipan</string>
+    <string name="flag_support_short">Semangat</string>
+    <!-- Галочка в строке дела для TalkBack: «Sleep: Reading» -->
+    <string name="flag_for_activity">%1$s: %2$s</string>
+    <string name="activity_flags_title">Opsi</string>
+    <string name="activities_how_title">Cara kerjanya</string>
+    <string name="activities_how_text">Bangun tidur menandai awal hari baru. “Runtunan” menghitung hari berturut-turut dan merayakan setiap pencapaian. “Penyemangat” untuk saat Anda butuh dorongan: begitu dimulai, Anda mendapat kata-kata semangat dan sebuah kutipan. Ketuk ikon mana saja untuk mengganti warna garis tepinya.</string>
+    <plurals name="activities_total">
+        <item quantity="other">Total %1$d aktivitas</item>
+    </plurals>
+    <string name="unsaved_title">Simpan perubahan?</string>
+    <string name="unsaved_discard">Buang</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">Setelan</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_system">Sistem</string>
+    <string name="settings_timer_style">Timer</string>
+    <string name="timer_style_digital">hh:mm:ss</string>
+    <string name="timer_style_ring">Cincin</string>
+    <string name="timer_style_clock">Jam</string>
+    <string name="timer_style_words">Tenang</string>
+    <!-- Clocks shared by the timer and pomodoro (user's mockup) -->
+    <string name="clock_dots">Titik</string>
+    <string name="clock_worms">Cacing</string>
+    <string name="clock_steps">Tangga</string>
+    <string name="clock_drums">Odometer</string>
+    <string name="clock_flip">Jam flip</string>
+    <string name="clock_label_hours">JAM</string>
+    <string name="clock_label_minutes">MNT</string>
+    <string name="clock_label_seconds">DTK</string>
+    <string name="settings_day_boundary">Hari baru dimulai pukul</string>
+    <string name="settings_day_boundary_hint">Hanya dipakai jika tidak ada aktivitas yang ditandai “Tidur”. Jika ada, hari dimulai saat Anda bangun.</string>
+    <string name="settings_sleep_goal">Target tidur</string>
+    <string name="settings_sleep_goal_hint">Statistik tidur Anda dibandingkan dengan target ini.</string>
+
+    <!-- Готовый набор активностей -->
+    <string name="preset_toilet">Toilet</string>
+    <string name="preset_shower">Mandi</string>
+    <string name="preset_workout">Olahraga</string>
+    <string name="preset_yoga">Yoga</string>
+    <string name="preset_run">Lari</string>
+    <string name="preset_bicycle">Bersepeda</string>
+    <string name="preset_swim">Renang</string>
+    <string name="preset_cooking">Masak</string>
+    <string name="preset_eating">Makan</string>
+    <string name="preset_coffee">Ngopi</string>
+    <string name="preset_music">Musik</string>
+    <string name="preset_feed">Medsos</string>
+    <string name="preset_tv">TV/Film</string>
+    <string name="preset_games">Game</string>
+    <string name="preset_reading">Membaca</string>
+    <string name="preset_study">Belajar</string>
+    <string name="preset_languages">Bahasa asing</string>
+    <string name="preset_work">Kerja</string>
+    <string name="preset_computer">Komputer</string>
+    <string name="preset_meeting">Rapat</string>
+    <string name="preset_call">Telepon</string>
+    <string name="preset_driving">Menyetir</string>
+    <string name="preset_transport">Perjalanan</string>
+    <string name="preset_walk">Jalan kaki</string>
+    <string name="preset_shopping">Belanja</string>
+    <string name="preset_cleaning">Bersih-bersih</string>
+    <string name="preset_laundry">Cuci baju</string>
+    <string name="preset_kids">Anak</string>
+    <string name="preset_pet">Peliharaan</string>
+    <string name="preset_friends">Teman</string>
+    <string name="preset_hobby">Hobi</string>
+    <string name="preset_health">Kesehatan</string>
+    <string name="preset_rest">Istirahat</string>
+    <string name="preset_sleep">Tidur</string>
+    <!-- Уведомления (этап 2) -->
+    <string name="error_notifications_failed">Tidak dapat memperbarui notifikasi.</string>
+    <string name="error_open_settings_failed">Tidak dapat membuka setelan sistem.</string>
+    <string name="error_open_page_failed">Tidak dapat membuka halaman.</string>
+    <string name="channel_ongoing">Aktivitas saat ini</string>
+    <string name="channel_ongoing_description">Timer dan tombol ganti cepat di panel notifikasi</string>
+    <string name="channel_reminders">Pengingat</string>
+    <string name="channel_reminders_description">Pertanyaan “Masih lanjut?” sesuai interval yang Anda atur</string>
+    <string name="channel_problems">Masalah</string>
+    <string name="channel_problems_description">Jika ada masalah saat aplikasi ditutup</string>
+    <string name="problem_title">Terjadi masalah</string>
+    <string name="morning_title">☀️ Hari baru!</string>
+    <string name="morning_text">Ketuk aktivitas pertama Anda — saya mulai menghitung waktunya</string>
+    <string name="reminder_title">%1$s — masih lanjut?</string>
+    <string name="reminder_text">%1$s · sudah %2$s</string>
+    <string name="reminder_yes">Ya</string>
+    <string name="reminder_change">Ganti</string>
+    <string name="ongoing_text_quiet">%1$s · %2$s</string>
+
+    <!-- Не беспокоить -->
+    <string name="dnd_title">Jangan Ganggu</string>
+    <string name="dnd_menu_header">Jangan ingatkan saya</string>
+    <string name="dnd_hour_1">Selama 1\u00A0jam</string>
+    <string name="dnd_hour_2">Selama 2\u00A0jam</string>
+    <string name="dnd_hour_3">Selama 3\u00A0jam</string>
+    <string name="dnd_until_switch">Sampai saya ganti aktivitas</string>
+    <string name="dnd_until_morning">Sampai pagi</string>
+    <string name="dnd_until_time_menu">Sampai %1$s</string>
+    <string name="dnd_off">Aktifkan lagi pengingat</string>
+    <string name="dnd_until_time">🔕 sampai %1$s</string>
+    <string name="dnd_until_switch_short">🔕 sampai Anda ganti</string>
+    <string name="dnd_keep_title">Tetap matikan pengingat?</string>
+    <string name="dnd_keep_text">Pengingat dimatikan sampai %1$s. Tetap matikan juga untuk aktivitas baru?</string>
+    <string name="dnd_keep_yes">Tetap matikan</string>
+    <string name="dnd_keep_no">Ingatkan saya</string>
+
+    <!-- Просьба включить уведомления -->
+    <string name="notifications_banner_text">Notifikasi nonaktif — timer di panel notifikasi dan pengingat tidak akan muncul.</string>
+    <string name="notifications_banner_enable">Aktifkan</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_ok">OK</string>
+    <string name="onboarding_notify_title">Timer di panel notifikasi</string>
+    <string name="onboarding_notify_text">Izinkan notifikasi: timer dan tombol ganti cepat akan selalu ada di panel, dan sesekali saya akan bertanya “Masih lanjut?”.</string>
+    <string name="onboarding_notify_allow">Izinkan notifikasi</string>
+    <string name="onboarding_notify_granted">Notifikasi aktif ✓</string>
+
+    <!-- Настройки уведомлений -->
+    <string name="settings_notifications">Notifikasi</string>
+    <string name="settings_reminders">Tanyakan setiap</string>
+    <string name="reminders_off">Nonaktif</string>
+    <string name="settings_wake_time">Waktu bangun</string>
+    <string name="settings_wake_time_hint">Untuk sapaan pagi dan “Jangan Ganggu sampai pagi”</string>
+    <string name="settings_morning_prompt">Sapaan pagi</string>
+    <string name="settings_morning_prompt_hint">Jika pada jam bangun Anda masih tidur atau belum mencatat apa pun, akan ada notifikasi untuk mencatat aktivitas pertama</string>
+    <string name="settings_notifications_off">Notifikasi nonaktif</string>
+    <string name="settings_notifications_trouble">Pengingat tidak muncul?</string>
+
+    <!-- Если напоминания не приходят -->
+    <string name="help_notifications_title">1. Notifikasi</string>
+    <string name="help_notifications_on">Aktif ✓</string>
+    <string name="help_notifications_off">Nonaktif — timer di panel notifikasi dan pengingat tidak akan muncul</string>
+    <string name="help_open_notification_settings">Buka setelan notifikasi</string>
+    <string name="help_battery_title">2. Pengoptimalan baterai</string>
+    <string name="help_battery_text">Android bisa menidurkan aplikasi dan menahan pengingat. Cari Timespan di daftar, lalu pilih “Jangan optimalkan”.</string>
+    <string name="help_battery_ok">Timespan tidak dibatasi ✓</string>
+    <string name="help_open_battery_settings">Buka setelan baterai</string>
+    <string name="help_vendor_title">3. Setelan dari produsen ponsel</string>
+    <string name="help_vendor_text">Beberapa ponsel menutup aplikasi dengan sendirinya. Cari merek ponsel Anda:</string>
+    <string name="help_vendor_oneplus">OnePlus: Setelan → Baterai → Pengoptimalan baterai → Timespan → Jangan optimalkan. Di ponsel yang lebih baru: Pengaturan → Aplikasi → Manajemen Aplikasi → Timespan → Penggunaan Baterai → Izinkan aktivitas latar belakang. Di layar aplikasi terbaru, kunci Timespan (ikon gembok).</string>
+    <string name="help_vendor_xiaomi">Xiaomi, Redmi, POCO: Pengaturan → Aplikasi → Kelola aplikasi → Timespan → nyalakan Mulai otomatis latar belakang; Penghemat Baterai → Tidak Ada Pembatasan.</string>
+    <string name="help_vendor_huawei">Huawei, Honor: Pengaturan → Baterai → Peluncuran aplikasi → Timespan → matikan “Kelola secara otomatis” dan nyalakan ketiga sakelar.</string>
+    <string name="help_vendor_samsung">Samsung: Pengaturan → Aplikasi → Timespan → Baterai → Tidak dibatasi.</string>
+    <string name="help_vendor_more">Ponsel lain: %1$s</string>
+    <!-- Статистика (этап 3) -->
+    <string name="stats_title">Statistik</string>
+    <string name="stats_today">Hari ini</string>
+    <string name="stats_yesterday">Kemarin</string>
+    <string name="stats_previous_day">Hari sebelumnya</string>
+    <string name="stats_next_day">Hari berikutnya</string>
+    <string name="stats_previous_week">Minggu sebelumnya</string>
+    <string name="stats_next_week">Minggu berikutnya</string>
+    <string name="stats_previous_month">Bulan sebelumnya</string>
+    <string name="stats_next_month">Bulan berikutnya</string>
+    <string name="stats_open_summary">buka ringkasannya</string>
+    <string name="stats_no_data">Belum ada catatan. Ketuk aktivitas di layar utama — statistiknya akan muncul di sini.</string>
+    <string name="stats_empty_day">Tidak ada catatan pada hari ini.</string>
+    <string name="stats_total">total</string>
+    <string name="stats_wake_up">Bangun pukul %1$s</string>
+    <string name="stats_percent">%1$d%</string>
+    <string name="stats_percent_below_one">&lt;1%</string>
+    <string name="stats_timeline">Linimasa</string>
+    <string name="stats_day_pomodoros">Pomodoro: %1$d · fokus %2$s</string>
+    <string name="stats_interval">%1$s – %2$s</string>
+    <string name="stats_now">sekarang</string>
+    <!-- Меню статистики: верхний ряд — о чём, второй — за какое время или в каком виде -->
+    <string name="stats_section_general">Ringkasan</string>
+    <string name="stats_section_activity">Aktivitas</string>
+    <string name="stats_section_sleep">Tidur</string>
+    <string name="stats_view_day">Hari</string>
+    <string name="stats_view_week">Minggu</string>
+    <string name="stats_view_month">Bulan</string>
+    <string name="stats_view_all_days">Riwayat</string>
+    <string name="activity_view_summary">Ikhtisar</string>
+    <string name="activity_view_year">Tahun</string>
+    <string name="stats_load_more">Tampilkan yang lebih lama</string>
+    <!-- «Активность»: календарь месяца и карта года -->
+    <string name="day_activity">%1$s %2$s</string>
+    <!-- Запятая между делами в списке: в арабском своя — «،» -->
+    <string name="list_separator">,\u0020</string>
+    <string name="calendar_summary">%1$s · total %2$s</string>
+    <plurals name="calendar_days">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+    <string name="calendar_none">Belum ada hari</string>
+    <string name="calendar_less">sedikit</string>
+    <string name="calendar_more">banyak</string>
+    <!-- Сравнение с прошлым периодом («Неделя», «Месяц») -->
+    <string name="compare_week">Panah: dibandingkan dengan minggu lalu</string>
+    <string name="compare_month">Panah: dibandingkan dengan bulan lalu</string>
+    <string name="compare_week_soon">Perbandingan dengan minggu lalu mulai %1$s</string>
+    <string name="compare_month_soon">Perbandingan dengan bulan lalu mulai %1$s</string>
+    <!-- Период ещё идёт: сравнение с такой же частью предыдущего — «Arrows compare with October 1–24» -->
+    <string name="compare_same_part">Panah: dibandingkan dengan %1$s</string>
+    <string name="change_new">baru</string>
+    <string name="change_more_spoken">%1$s lebih banyak</string>
+    <string name="change_less_spoken">%1$s lebih sedikit</string>
+    <string name="change_same_spoken">kurang lebih sama</string>
+    <string name="change_new_spoken">baru kali ini</string>
+    <!-- «Сон» -->
+    <string name="sleep_compare">Dibandingkan dengan malam-malam %1$s</string>
+    <string name="sleep_earlier">%1$s lebih awal</string>
+    <string name="sleep_later">%1$s lebih lambat</string>
+    <string name="sleep_same_time">sama seperti sebelumnya</string>
+    <string name="sleep_none">Tidak ada catatan tidur dalam sebulan terakhir. Tandai aktivitas sebagai “Tidur” di Aktivitas saya, dan pola tidur Anda akan muncul di sini.</string>
+    <string name="sleep_average">Rata-rata</string>
+    <string name="sleep_bed">Tidur</string>
+    <string name="sleep_wake">Bangun</string>
+    <string name="sleep_pattern">Jadwal</string>
+    <plurals name="sleep_nights">
+        <item quantity="other">%1$d malam</item>
+    </plurals>
+    <string name="sleep_well_rested">Tidur cukup (%1$s atau lebih): %2$s</string>
+    <plurals name="sleep_well_rested_nights">
+        <item quantity="other">%1$d dari %2$d malam</item>
+    </plurals>
+    <string name="sleep_usual_marks">Garis menandai waktu biasa Anda</string>
+    <string name="sleep_night_spoken">%1$s · tidur pukul %2$s, bangun pukul %3$s, %4$s</string>
+    <!-- «Сводка» активности -->
+    <string name="summary_total">Total</string>
+    <string name="summary_per_day">Per hari aktif</string>
+    <string name="summary_per_week">Per minggu</string>
+    <string name="summary_active_days">Hari aktif</string>
+    <string name="summary_active_days_value">%1$d dari %2$d</string>
+    <!-- Пояснения к числам «Сводки» по нажатию (решение пользователя 2026-11-25); %1$s — день первой записи: «Oct 8» -->
+    <string name="stats_how_counted">lihat cara menghitungnya</string>
+    <string name="summary_total_hint">Seluruh waktu yang tercatat untuk aktivitas ini sejak %1$s</string>
+    <string name="summary_per_day_hint">Total dibagi jumlah hari aktif.</string>
+    <string name="summary_per_week_hint">Total dibagi jumlah hari sejak aktivitas ini pertama kali dicatat (termasuk hari ini), lalu dikali 7.</string>
+    <string name="summary_active_days_hint">Jumlah hari dengan aktivitas ini, dari semua hari sejak aktivitas ini pertama kali dicatat.</string>
+    <string name="summary_weeks">Mingguan</string>
+    <plurals name="summary_weeks_count">
+        <item quantity="other">%1$d minggu</item>
+    </plurals>
+    <string name="summary_weekdays">Per hari dalam seminggu</string>
+    <string name="summary_average">rata-rata</string>
+    <string name="summary_hours">Waktu dalam sehari</string>
+    <string name="summary_peak">Biasanya pukul %1$s–%2$s</string>
+    <string name="summary_records">Rekor</string>
+    <string name="record_longest_session">Sesi terlama</string>
+    <string name="record_busiest_day">Hari tersibuk</string>
+    <string name="record_streak">Runtunan terpanjang</string>
+    <string name="record_first">Pertama dicatat</string>
+    <!-- Серии «дней подряд» -->
+    <plurals name="streak_days">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+    <plurals name="days_short">
+        <item quantity="other">%1$dhr</item>
+    </plurals>
+    <plurals name="streak_in_a_row">
+        <item quantity="other">hari berturut-turut</item>
+    </plurals>
+    <string name="streak_since">sejak %1$s</string>
+    <string name="streak_record">Rekor</string>
+    <string name="streak_record_value">Rekor: %1$s</string>
+    <string name="streak_spoken">Runtunan: %1$d %2$s, rekor %3$s</string>
+    <string name="streak_row_spoken">%1$s · %2$s, %3$s</string>
+    <string name="streak_none">tidak ada runtunan</string>
+    <string name="streaks_title">Runtunan</string>
+    <string name="streaks_how_title">Cara menghitungnya</string>
+    <string name="streaks_how_text">Runtunan adalah hari berturut-turut dengan aktivitas minimal %1$s. Anda punya waktu sampai jam tidur untuk menjaganya. Satu titik = satu hari; titik oranye berarti terhitung. Anda bisa mengaktifkan runtunan untuk aktivitas apa pun di Setelan.</string>
+    <string name="streaks_empty">Belum ada runtunan.</string>
+    <string name="flag_streak">Runtunan</string>
+    <string name="flag_streak_short">Streak</string>
+    <string name="flag_streak_hint">Menghitung hari berturut-turut dan merayakan setiap pencapaian</string>
+    <string name="praise_streak_title">Runtunan hari ke-%1$d!</string>
+    <string name="praise_streak_text">“%1$s”: hari demi hari, tidak terlewat sekali pun. %2$s</string>
+    <string name="praise_streak_record">Rekor Anda %1$s.</string>
+    <string name="praise_streak_best">Ini runtunan terpanjang Anda sejauh ini!</string>
+    <string name="praise_streak_ok">Pertahankan!</string>
+    <string-array name="month_short">
+        <item>Jan</item>
+        <item>Feb</item>
+        <item>Mar</item>
+        <item>Apr</item>
+        <item>Mei</item>
+        <item>Jun</item>
+        <item>Jul</item>
+        <item>Agu</item>
+        <item>Sep</item>
+        <item>Okt</item>
+        <item>Nov</item>
+        <item>Des</item>
+    </string-array>
+    <string name="calendar_open_day">buka harinya</string>
+    <string name="calendar_day_description">%1$s · %2$s</string>
+    <string name="calendar_day_empty">tidak ada</string>
+    <!-- Правка ленты дня -->
+    <string name="edit_change_activity">Ganti aktivitas</string>
+    <string name="edit_move_start">Ubah waktu mulai</string>
+    <string name="edit_move_end">Ubah waktu selesai</string>
+    <string name="edit_insert">Sisipkan aktivitas di tengah…</string>
+    <string name="edit_choose_activity">Aktivitas apa?</string>
+    <string name="edit_start_title">Kapan “%1$s” dimulai?</string>
+    <string name="edit_end_title">Kapan “%1$s” selesai?</string>
+    <string name="edit_insert_from_title">“%1$s”: mulai pukul berapa?</string>
+    <string name="edit_insert_to_title">“%1$s”: sampai pukul berapa?</string>
+    <string name="edit_insert_bounds">Antara %1$s dan %2$s</string>
+    <string name="edit_confirm_title">Ini akan dihapus</string>
+    <string name="edit_confirm_text">Perubahan Anda akan menimpanya:</string>
+    <string name="edit_removed_row">%1$s %2$s–%3$s</string>
+    <string name="edit_confirm_yes">Ubah</string>
+    <string name="edit_rejected_future">Waktu itu belum tiba</string>
+    <string name="edit_rejected_empty">Waktu selesai harus setelah waktu mulai</string>
+    <string name="edit_rejected_no_previous">Tidak ada catatan sebelum ini — waktu mulainya hanya bisa digeser lebih awal</string>
+    <string name="edit_rejected_outside">Waktunya harus antara %1$s dan %2$s</string>
+    <string name="edit_rejected_running">Aktivitas ini masih berjalan — belum ada waktu selesainya</string>
+    <string name="edit_rejected_gone">Catatan ini sudah berubah. Coba lagi.</string>
+    <!-- Подписи только для TalkBack (SPEC.md, «Подписи для TalkBack…») -->
+    <string name="action_explain">Tentang %1$s</string>
+    <string name="action_more">Tambah: %1$s</string>
+    <string name="action_less">Kurangi: %1$s</string>
+    <string name="action_more_actions">tampilkan tindakan lainnya</string>
+    <string name="edit_session_spoken">Edit: %1$s, %2$s–%3$s</string>
+    <string name="pomodoro_chip_spoken">Pomodoro: sisa %1$s</string>
+    <string name="pomodoro_chip_paused_spoken">Pomodoro dijeda: sisa %1$s</string>
+    <string name="pomodoro_settings_spoken">Setelan pomodoro</string>
+    <string name="pomodoro_allow_dnd_spoken">Izinkan akses Jangan Ganggu</string>
+    <string name="pomodoro_allow_exact_alarms_spoken">Izinkan alarm tepat waktu</string>
+    <string name="pomodoro_noise_file_pick_spoken">Ganti file derau</string>
+    <string name="dnd_spoken_until">Jangan Ganggu: sampai %1$s</string>
+    <string name="dnd_spoken_until_switch">Jangan Ganggu: sampai Anda ganti aktivitas</string>
+    <string name="dnd_spoken_off">Jangan Ganggu: nonaktif</string>
+    <string name="language_spoken">Bahasa: %1$s</string>
+    <string name="activities_move_up">Pindahkan ke atas</string>
+    <string name="activities_move_down">Pindahkan ke bawah</string>
+    <string name="pomodoro_settings_title">Pomodoro</string>
+    <string name="pomodoro_about_title">Cara kerja metodenya</string>
+    <string name="pomodoro_about_text">Pomodoro membagi waktu menjadi sesi fokus dan istirahat: Anda bekerja selama sesi fokus, lalu istirahat sebentar atau lebih lama. Hasilnya, Anda tidak cepat lelah dan ritme kerja tetap terjaga.</string>
+    <string name="pomodoro_focus">Fokus</string>
+    <string name="pomodoro_short_break">Istirahat singkat</string>
+    <string name="pomodoro_long_break">Istirahat panjang</string>
+    <string name="pomodoro_long_break_every">Istirahat panjang setelah</string>
+    <string name="pomodoro_long_break_every_help">Istirahat panjang tiba setelah beberapa siklus. Satu siklus = satu sesi fokus + satu istirahat singkat.</string>
+    <plurals name="pomodoro_cycles">
+        <item quantity="other">%1$d siklus</item>
+    </plurals>
+    <string name="pomodoro_notifications">Notifikasi</string>
+    <!-- Таймер помодоро -->
+    <string name="error_pomodoro_failed">Tidak dapat memperbarui pomodoro. Coba lagi.</string>
+    <string name="channel_pomodoro">Pomodoro</string>
+    <string name="channel_pomodoro_description">Akhir fokus dan istirahat</string>
+    <string name="pomodoro_idle_title">Siap fokus?</string>
+    <string name="pomodoro_running_title">Fokus</string>
+    <string name="pomodoro_paused_title">Dijeda</string>
+    <string name="pomodoro_session">Sesi %1$d/%2$d</string>
+    <string name="pomodoro_start">Mulai</string>
+    <string name="pomodoro_pause">Jeda</string>
+    <string name="pomodoro_resume">Lanjutkan</string>
+    <string name="pomodoro_stop">Berhenti</string>
+    <string name="pomodoro_finish">Selesai</string>
+    <string name="pomodoro_rest_title">Waktunya istirahat</string>
+    <string name="pomodoro_break_over_title">Istirahat selesai</string>
+    <string name="pomodoro_round_done_title">Putaran selesai</string>
+    <string name="pomodoro_round_done_text">Mulai pomodoro baru atau selesai?</string>
+    <string name="pomodoro_next_short_break">Istirahat singkat · %1$s</string>
+    <string name="pomodoro_next_long_break">Istirahat panjang · %1$s</string>
+    <string name="pomodoro_next_focus">Fokus · %1$s</string>
+    <string name="pomodoro_start_break">Mulai istirahat</string>
+    <string name="pomodoro_start_focus">Mulai fokus</string>
+    <string name="pomodoro_start_new">Pomodoro baru</string>
+    <string name="pomodoro_focus_started">Fokus dimulai</string>
+    <string name="pomodoro_break_started">Istirahat singkat dimulai</string>
+    <string name="pomodoro_long_break_started">Istirahat panjang dimulai</string>
+    <string name="pomodoro_until">sampai %1$s</string>
+    <string name="pomodoro_exact_alarms_text">Pemberitahuan bisa terlambat beberapa menit. Izinkan alarm tepat waktu agar timer tidak telat berbunyi.</string>
+    <string name="pomodoro_exact_alarms_allow">Izinkan</string>
+    <string name="pomodoro_summary_title">Kerja bagus!</string>
+    <string name="pomodoro_summary_text">Anda fokus selama %1$s.</string>
+    <string name="pomodoro_summary_sessions">Sesi</string>
+    <string name="pomodoro_summary_focus_minutes">Menit fokus</string>
+    <!-- Две строки окна итогов: сколько работали и «серия завершена» -->
+    <string name="pomodoro_series_done">Putaran selesai. Berikutnya istirahat panjang.</string>
+    <!-- Бэкап -->
+    <string name="settings_data">Data</string>
+    <!-- «О приложении» (PLAN.md, этап 6а; SPEC.md, «Реклама») -->
+    <string name="settings_about">Tentang</string>
+    <string name="about_privacy_policy">Kebijakan Privasi</string>
+    <string name="about_privacy_settings">Setelan privasi</string>
+    <!-- Страница политики на сайте — на языке приложения -->
+    <string name="about_privacy_policy_url">https://sneznaev.github.io/privacy/</string>
+    <string name="about_crash_reports">Kirim laporan error</string>
+    <string name="about_crash_reports_help">Jika aplikasi error dan tertutup sendiri, laporan teknis singkat akan dikirim kepada kami: bagian kode yang bermasalah, model ponsel, dan versi Android. Aktivitas dan waktu Anda tidak ikut dikirim — catatan tetap di ponsel. Laporan ini membantu kami menemukan dan memperbaiki bug. Jika dimatikan, perubahan berlaku saat aplikasi dibuka lagi.</string>
+    <string name="about_developer">Tentang kami</string>
+    <string name="about_developer_url">https://sneznaev.github.io/about/</string>
+    <string name="about_licenses">Lisensi open source</string>
+    <string name="about_contact">Hubungi kami</string>
+    <string name="about_rate">Beri rating di Google Play</string>
+    <!-- Нет почтовой программы — страница «Написать нам» на сайте, на языке приложения -->
+    <string name="about_contact_url">https://sneznaev.github.io/contact/</string>
+    <string name="feedback_subject">Timespan %1$s — masukan</string>
+    <!-- Внизу письма: модель телефона и версия Android — чтобы понять, где ошибка -->
+    <string name="feedback_body">\n\n—\nPonsel: %1$s\nAndroid %2$s</string>
+    <string name="backup_about">File berisi semua aktivitas, riwayat, pomodoro, dan setelan Anda. Simpan di mana saja — di ponsel atau di cloud. Data Anda tidak pernah dikirim ke mana pun.</string>
+    <string name="backup_save">Simpan ke file</string>
+    <string name="backup_restore">Pulihkan dari file</string>
+    <string name="backup_saved">Cadangan disimpan</string>
+    <string name="backup_restored">Data dipulihkan</string>
+    <string name="backup_restore_title">Pulihkan dari file?</string>
+    <string name="backup_restore_text">Semua data saat ini akan diganti dengan data dari file. Tindakan ini tidak dapat diurungkan — simpan cadangan dulu jika perlu.</string>
+    <string name="backup_restore_confirm">Pulihkan</string>
+    <string name="backup_not_backup">Ini bukan file cadangan Timespan.</string>
+    <string name="backup_newer">File ini disimpan oleh versi aplikasi yang lebih baru. Perbarui Timespan, lalu coba lagi.</string>
+    <string name="backup_broken">File cadangan rusak dan tidak dapat digunakan. Tidak ada yang diubah.</string>
+    <string name="error_backup_save_failed">Tidak dapat menyimpan file. Coba lokasi lain.</string>
+    <string name="error_backup_restore_failed">Tidak dapat memulihkan data. Tidak ada yang diubah.</string>
+    <string name="backup_too_big">File ini terlalu besar untuk cadangan Timespan — sepertinya salah file.</string>
+    <string name="backup_restored_notes">Data dipulihkan. %1$s</string>
+    <string name="backup_note_settings">Beberapa setelan tidak didukung di versi ini dan dikembalikan ke default.</string>
+    <string name="backup_note_sounds">Suara pomodoro mungkin tidak ikut terbawa dari ponsel lain. Silakan pilih lagi.</string>
+    <string name="backup_note_sounds_and_noise">Suara pomodoro dan file derau latar Anda mungkin tidak ikut terbawa dari ponsel lain. Silakan pilih lagi.</string>
+    <string name="backup_note_noise">File derau latar Anda mungkin tidak ikut terbawa dari ponsel lain. Silakan pilih lagi.</string>
+    <plurals name="backup_note_zones">
+        <item quantity="other">%1$d catatan memiliki zona waktu yang tidak dikenal ponsel ini — zona waktu ponsel yang digunakan.</item>
+    </plurals>
+    <string name="backup_restored_partial">Riwayat dipulihkan, tetapi bagian ini gagal: %1$s. Coba pulihkan lagi.</string>
+    <string name="backup_part_icons">gambar</string>
+    <string name="backup_part_marks">data internal</string>
+    <string name="backup_part_settings">setelan</string>
+    <string name="backup_part_days">penghitungan ulang hari</string>
+    <string name="backup_part_language">bahasa</string>
+    <string name="backup_saved_missing_picture">Data disimpan. Gambar pomodoro tidak ditemukan — setelah dipulihkan, gambar tomat bawaan yang akan tampil.</string>
+    <string name="backup_saved_missing_icons">Data disimpan. Gambar tidak ditemukan: %1$s — aktivitas ini akan menampilkan ikon hati bawaan.</string>
+    <string name="error_backup_export_failed">Tidak dapat menyiapkan data untuk cadangan. File tidak disimpan.</string>
+    <string name="error_backup_unreadable">Tidak dapat membuka file. Silakan pilih lagi.</string>
+    <string name="error_backup_no_picker">Ponsel ini tidak memiliki pemilih file.</string>
+    <!-- Похвала -->
+    <string name="error_evening_summary_failed">Tidak dapat menampilkan ringkasan hari ini.</string>
+    <string name="evening_summary_title">Hari Anda</string>
+    <string name="evening_summary_line">%1$s — %2$s · %3$s</string>
+    <string name="evening_summary_total">Total %1$s</string>
+    <string name="channel_day_summary">Ringkasan hari</string>
+    <string name="channel_day_summary_description">Sekilas hari Anda saat Anda mulai tidur</string>
+    <string name="praise_morning_title">Selamat pagi!</string>
+    <string name="praise_yesterday">Kemarin</string>
+    <string name="praise_quote_title">Kutipan hari ini</string>
+    <string name="praise_good_night_title">Selamat tidur!</string>
+    <string name="praise_good_night_ok">Mau tidur</string>
+    <string name="praise_slept_title">Segar bugar!</string>
+    <string name="praise_slept_text">Tidur %1$s. Semoga hari Anda menyenangkan!</string>
+    <string-array name="praise_support">
+        <item>Anda pasti bisa!</item>
+        <item>Ayo, Anda bisa!</item>
+        <item>Selangkah demi selangkah, makin dekat!</item>
+        <item>Memulai adalah separuh perjalanan!</item>
+        <item>Semoga lancar!</item>
+        <item>Semoga sukses!</item>
+        <item>Pertahankan!</item>
+        <item>Anda hebat!</item>
+        <item>Anda sudah di jalur yang tepat!</item>
+        <item>Saya yakin Anda mampu!</item>
+        <item>Terus maju!</item>
+        <item>Langkah kecil membawa perubahan besar!</item>
+        <item>Semuanya terkendali!</item>
+        <item>Tetap fokus, semuanya akan beres!</item>
+        <item>Manfaatkan waktu ini sebaik-baiknya!</item>
+        <item>Pelan-pelan saja, sesuai ritme Anda!</item>
+        <item>Hari ini waktu yang pas!</item>
+    </string-array>
+    <string name="praise_go">Ayo!</string>
+    <!-- Цитаты: в том виде, как их знают в Индонезии + индонезийские авторы и пословицы;
+         варианты и источники — design/review/indonesian-quotes.html -->
+    <string-array name="praise_quotes">
+        <item>“Hidup itu seperti mengendarai sepeda. Untuk menjaga keseimbangan, kamu harus terus melaju.”\n— Albert Einstein</item>
+        <item>“Hidup yang tak teruji tak layak dijalani.”\n— Socrates</item>
+        <item>“Waktumu terbatas, jadi jangan sia-siakan dengan menjalani hidup orang lain.”\n— Steve Jobs</item>
+        <item>“Lakukan apa yang kamu bisa, dengan apa yang kamu miliki, di mana pun kamu berada.”\n— Theodore Roosevelt</item>
+        <item>“Selalu ingat bahwa tekadmu untuk sukses lebih penting daripada yang lain.”\n— Abraham Lincoln</item>
+        <item>“Pengalaman hanyalah nama yang kita berikan untuk kesalahan kita.”\n— Oscar Wilde</item>
+        <item>“Jatuh tujuh kali, bangun delapan kali.”\n— Peribahasa Jepang</item>
+        <item>“Bukan karena hal itu sulit sehingga kita tidak berani; tapi karena kita tidak berani sehingga hal itu sulit.”\n— Seneca</item>
+        <item>“Kemuliaan terbesar kita bukanlah karena tidak pernah jatuh, tetapi bangkit setiap kali kita jatuh.”\n— Oliver Goldsmith</item>
+        <item>“Perjalanan seribu mil dimulai dengan satu langkah.”\n— Lao Tzu</item>
+        <item>“Dia yang menaklukkan orang lain adalah kuat; dia yang menaklukkan dirinya sendiri adalah perkasa.”\n— Lao Tzu</item>
+        <item>“Apa yang tidak membunuhmu membuatmu lebih kuat.”\n— Friedrich Nietzsche</item>
+        <item>“Kata ‘Aku tiada dapat!’ melenyapkan rasa berani. Kalimat ‘Aku mau!’ membuat kita mudah mendaki puncak gunung.”\n— R.A. Kartini</item>
+        <item>“Kesadaran adalah matahari, kesabaran adalah bumi, keberanian menjadi cakrawala, dan perjuangan adalah pelaksanaan kata-kata.”\n— W.S. Rendra</item>
+        <item>“Sedikit demi sedikit, lama-lama menjadi bukit.”\n— Peribahasa</item>
+        <item>“Berakit-rakit ke hulu, berenang-renang ke tepian, bersakit-sakit dahulu, bersenang-senang kemudian.”\n— Peribahasa</item>
+        <item>“Rajin pangkal pandai.”\n— Peribahasa</item>
+        <item>“Alah bisa karena biasa.”\n— Peribahasa</item>
+        <item>“Punggung parang sekalipun jika selalu diasah, akan tajam juga.”\n— Peribahasa</item>
+        <item>“Di mana ada kemauan, di situ ada jalan.”\n— Peribahasa</item>
+        <item>“Jangan menilai setiap hari dari panen yang kamu tuai, tetapi dari benih yang kamu tanam.”\n— Robert Louis Stevenson</item>
+    </string-array>
+    <string name="pomodoro_done">Selesai</string>
+    <string name="pomodoro_switch_title">Pomodoro sedang berjalan</string>
+    <string name="pomodoro_switch_sleep_text">Anda akan tidur. Hentikan pomodoro?</string>
+    <string name="pomodoro_switch_text">Berhenti fokus atau lanjutkan?</string>
+    <string name="pomodoro_switch_continue">Lanjutkan</string>
+    <string name="pomodoro_switch_interrupt">Berhenti</string>
+    <string name="pomodoro_skip">Lewati istirahat</string>
+    <string name="pomodoro_notifications_off_text">Notifikasi nonaktif: saat aplikasi ditutup, Anda tidak akan tahu kapan sebuah fase berakhir.</string>
+    <string name="stats_focus_with_pomodoros">%1$s · fokus %2$s</string>
+    <string name="stats_focus_only">Fokus %1$s</string>
+    <!-- TalkBack: ряд помидорок в статистике -->
+    <plurals name="stats_pomodoro_count">
+        <item quantity="other">%1$d pomodoro</item>
+    </plurals>
+    <string name="pomodoro_phase_paused">%1$s (dijeda)</string>
+    <string name="settings_general">Umum</string>
+    <string name="settings_week_start">Awal minggu</string>
+    <string name="action_expand">Luaskan</string>
+    <string name="action_collapse">Ciutkan</string>
+    <string name="pomodoro_section_time">Waktu</string>
+    <string name="pomodoro_section_auto_start">Mulai otomatis</string>
+    <string name="pomodoro_section_signals">Pemberitahuan</string>
+    <string name="pomodoro_picture">Gambar</string>
+    <string name="pomodoro_picture_hint">Di bawah timer (kecuali Jam pasir)</string>
+    <string name="pomodoro_picture_pick">Pilih foto</string>
+    <string name="pomodoro_picture_reset">Kembali ke tomat</string>
+    <string name="pomodoro_section_screen">Layar · tampilan timer</string>
+    <string name="pomodoro_auto_start_breaks">Istirahat</string>
+    <string name="pomodoro_auto_start_breaks_help">Istirahat dimulai otomatis setelah setiap sesi fokus — tanpa perlu mengetuk.</string>
+    <string name="pomodoro_auto_start_focus">Pomodoro berikutnya</string>
+    <string name="pomodoro_auto_start_focus_help">Pomodoro berikutnya dalam rangkaian dimulai otomatis setelah istirahat singkat. Setelah istirahat panjang, aplikasi selalu bertanya apakah akan memulai putaran baru.</string>
+    <string name="pomodoro_signal_sound">Suara</string>
+    <string name="pomodoro_signal_vibration">Getar</string>
+    <string name="pomodoro_sound_focus">Suara saat fokus dimulai</string>
+    <string name="pomodoro_sound_break">Suara saat istirahat dimulai</string>
+    <string name="pomodoro_sound_default">Suara notifikasi default</string>
+    <string name="pomodoro_sound_picker_title">Suara</string>
+    <string name="pomodoro_keep_screen_on">Biarkan layar menyala</string>
+    <string name="pomodoro_keep_screen_on_help">Layar tidak mati selama pomodoro berjalan dan aplikasi terbuka.</string>
+    <string name="pomodoro_signal_sound_help">Suara singkat saat fase berganti. Berbunyi baik saat aplikasi terbuka maupun ditutup.</string>
+    <string name="pomodoro_signal_vibration_help">Ponsel bergetar sebentar saat fase berganti.</string>
+    <string name="pomodoro_notifications_help">Notifikasi senyap saat fase berganti. Saat aplikasi ditutup, notifikasi muncul dengan tombol “Mulai istirahat” dan “Selesai”; saat aplikasi terbuka, muncul sebagai baris di bagian bawah layar. Suara dan getar diatur terpisah.</string>
+    <string name="pomodoro_face_arc">Busur</string>
+    <string name="pomodoro_face_grid">Kisi</string>
+    <string name="pomodoro_face_hourglass">Jam pasir</string>
+    <string name="error_noise_failed">Tidak dapat memutar derau latar.</string>
+    <string name="pomodoro_section_noise">Derau latar</string>
+    <string name="pomodoro_noise_file">File Anda sendiri</string>
+    <string name="pomodoro_noise_file_name">File: %1$s</string>
+    <string name="pomodoro_noise_file_pick">Ganti</string>
+    <string name="error_noise_file_keep">Tidak dapat membuka file untuk derau. Silakan pilih lagi.</string>
+    <string name="error_noise_file_gone">File derau tidak dapat dibuka. Mungkin sudah dihapus atau dipindahkan. Pilih lagi di setelan pomodoro.</string>
+    <string name="error_sleep_trim_failed">Tidak dapat memperbaiki tidur yang lupa dihentikan (lebih dari sehari): kelebihan waktunya seharusnya menjadi “%1$s”. Kami akan mencoba lagi saat aplikasi dibuka lagi.</string>
+    <string name="error_days_recompute_failed">Tidak dapat menghitung ulang hari dengan aturan baru. Statistik hari-hari sebelumnya mungkin tidak tepat; kami akan mencoba lagi saat aplikasi dibuka lagi.</string>
+    <string name="pomodoro_noise_in_breaks">Juga saat istirahat</string>
+    <string name="pomodoro_noise_yielded">Derau berhenti karena aplikasi lain mulai memutar suara.</string>
+    <string name="pomodoro_noise_resume">Nyalakan lagi derau</string>
+    <string name="pomodoro_noise">Derau saat fokus</string>
+    <string name="pomodoro_noise_help">Derau diputar selama sesi fokus (dan juga saat istirahat, jika opsi itu dicentang) dan ikut berhenti saat Anda menjeda, bahkan saat aplikasi ditutup. Jika aplikasi lain mulai memutar suara, derau berhenti; nyalakan lagi dari layar pomodoro. Atur volume dengan tombol volume ponsel. Putih berdesis, merah muda lebih lembut, cokelat berdengung dalam; biru lebih tajam dari putih, ungu hampir seperti siulan; abu-abu terdengar rata; hijau di tengah-tengah, seperti hutan; hujan berupa tetesan jarang; angin datang berembus-embus.</string>
+    <string name="pomodoro_noise_off">Nonaktif</string>
+    <string name="pomodoro_noise_white">Putih</string>
+    <string name="pomodoro_noise_pink">Merah muda</string>
+    <string name="pomodoro_noise_brown">Cokelat</string>
+    <string name="pomodoro_noise_blue">Biru</string>
+    <string name="pomodoro_noise_violet">Ungu</string>
+    <string name="pomodoro_noise_grey">Abu-abu</string>
+    <string name="pomodoro_noise_green">Hijau</string>
+    <string name="pomodoro_noise_rain">Hujan</string>
+    <string name="pomodoro_noise_wind">Angin</string>
+    <string name="pomodoro_section_focus_mode">Mode fokus</string>
+    <string name="pomodoro_strict_mode">Mode ketat</string>
+    <string name="pomodoro_strict_mode_help">Komitmen penuh: tidak bisa menjeda selama fokus. Jika pindah ke aplikasi lain, Anda punya 10 detik untuk kembali — kalau tidak, sesi dibatalkan. Mematikan atau mengunci layar tidak masalah — ponsel boleh ditaruh.</string>
+    <string name="pomodoro_strict_warning_title">Kembali fokus</string>
+    <string name="pomodoro_strict_warning_text">Mode ketat: sesi akan dibatalkan dalam %1$ddtk</string>
+    <string name="pomodoro_strict_cancelled_title">Sesi dibatalkan</string>
+    <string name="pomodoro_strict_cancelled_text">Anda keluar dari aplikasi saat sesi fokus dalam mode ketat</string>
+    <string name="error_focus_dnd_failed">Tidak dapat mengubah mode Jangan Ganggu di ponsel.</string>
+    <string name="pomodoro_dnd">Jangan Ganggu</string>
+    <string name="pomodoro_dnd_help">Membisukan aplikasi lain selama Anda fokus: ponsel beralih ke “Hanya untuk prioritas” (panggilan dan alarm yang Anda izinkan di setelan ponsel tetap masuk) dan kembali normal saat sesi fokus berakhir. Selama jeda dan istirahat, ponsel tidak dibisukan.</string>
+    <string name="pomodoro_dnd_access_needed">Perlu akses Jangan Ganggu</string>
+    <string name="pomodoro_dnd_access_hint">Izinkan Timespan di setelan ponsel — tanpa izin ini, mode ini tidak bisa aktif.</string>
+    <string name="error_focus_dnd_left_on">Timespan mengaktifkan Jangan Ganggu untuk sesi fokus Anda, tetapi aksesnya telah dicabut. Matikan Jangan Ganggu di Setelan Cepat.</string>
+    <string name="pomodoro_strict_needs_notifications">Notifikasi nonaktif: Anda tidak akan melihat peringatan 10 detik.</string>
+
+    <!-- Иконки пака: названия для TalkBack (IconPack.kt) -->
+    <string name="pack_smile">Senyum</string>
+    <string name="pack_heart">Hati</string>
+    <string name="pack_team">Tim</string>
+    <string name="pack_kids">Anak-anak</string>
+    <string name="pack_baby">Bayi</string>
+    <string name="pack_stroller">Kereta bayi</string>
+    <string name="pack_girl">Anak perempuan</string>
+    <string name="pack_boy">Anak laki-laki</string>
+    <string name="pack_girlface">Wajah anak perempuan</string>
+    <string name="pack_boyface">Wajah anak laki-laki</string>
+    <string name="pack_doll">Boneka</string>
+    <string name="pack_duck">Bebek karet</string>
+    <string name="pack_toys">Mainan</string>
+    <string name="pack_cat">Kucing</string>
+    <string name="pack_dog">Anjing</string>
+    <string name="pack_run">Lari</string>
+    <string name="pack_walk">Jalan kaki</string>
+    <string name="pack_hiking">Mendaki</string>
+    <string name="pack_bicycle">Sepeda</string>
+    <string name="pack_bike">Sepeda balap</string>
+    <string name="pack_swim">Renang</string>
+    <string name="pack_dumb">Dumbel</string>
+    <string name="pack_gymbag">Tas gym</string>
+    <string name="pack_sneaker">Sepatu kets</string>
+    <string name="pack_yoga">Yoga</string>
+    <string name="pack_asana">Pose yoga</string>
+    <string name="pack_stretch">Peregangan</string>
+    <string name="pack_dance">Menari</string>
+    <string name="pack_house">Rumah</string>
+    <string name="pack_sofa">Sofa</string>
+    <string name="pack_bath">Bak mandi</string>
+    <string name="pack_shower">Pancuran</string>
+    <string name="pack_handwash">Cuci tangan</string>
+    <string name="pack_toothbrush">Sikat gigi</string>
+    <string name="pack_touch">Manikur</string>
+    <string name="pack_broom">Sapu</string>
+    <string name="pack_washer">Mesin cuci</string>
+    <string name="pack_iron">Setrika</string>
+    <string name="pack_hanger">Gantungan baju</string>
+    <string name="pack_pot">Panci</string>
+    <string name="pack_cutlery">Sendok dan garpu</string>
+    <string name="pack_mug">Mug</string>
+    <string name="pack_bottle">Botol minum</string>
+    <string name="pack_tomato">Tomat</string>
+    <string name="pack_plant">Tanaman</string>
+    <string name="pack_tools">Perkakas</string>
+    <string name="pack_hammer">Palu</string>
+    <string name="pack_case">Tas kerja</string>
+    <string name="pack_vest">Jas</string>
+    <string name="pack_laptop">Laptop</string>
+    <string name="pack_phone">Ponsel</string>
+    <string name="pack_call">Panggilan telepon</string>
+    <string name="pack_video">Panggilan video</string>
+    <string name="pack_chat">Chat</string>
+    <string name="pack_envelope">Amplop</string>
+    <string name="pack_mailpen">Menulis surat</string>
+    <string name="pack_notes">Catatan</string>
+    <string name="pack_paper">Dokumen</string>
+    <string name="pack_bills">Tagihan</string>
+    <string name="pack_trading">Grafik saham</string>
+    <string name="pack_news">Berita</string>
+    <string name="pack_learn">Belajar</string>
+    <string name="pack_gradcap">Topi wisuda</string>
+    <string name="pack_book">Buku</string>
+    <string name="pack_reading">Membaca</string>
+    <string name="pack_language">Bahasa asing</string>
+    <string name="pack_melody">Musik</string>
+    <string name="pack_guitar">Gitar</string>
+    <string name="pack_piano">Piano</string>
+    <string name="pack_sing">Bernyanyi</string>
+    <string name="pack_mic">Mikrofon</string>
+    <string name="pack_tv">TV</string>
+    <string name="pack_clapper">Clapperboard</string>
+    <string name="pack_theater">Teater</string>
+    <string name="pack_camera">Kamera</string>
+    <string name="pack_gamepad">Gamepad</string>
+    <string name="pack_brush">Kuas</string>
+    <string name="pack_brush2">Kuas lukis</string>
+    <string name="pack_scissors">Gunting</string>
+    <string name="pack_yarn">Merajut</string>
+    <string name="pack_wine">Anggur</string>
+    <string name="pack_beer">Bir</string>
+    <string name="pack_shop">Toko</string>
+    <string name="pack_eshop">Toko online</string>
+    <string name="pack_basket">Keranjang belanja</string>
+    <string name="pack_kraftbag">Tas belanja</string>
+    <string name="pack_backpack">Ransel</string>
+    <string name="pack_car">Mobil</string>
+    <string name="pack_car2">Mobil sport</string>
+    <string name="pack_taxi">Taksi</string>
+    <string name="pack_bus">Bus</string>
+    <string name="pack_train">Kereta</string>
+    <string name="pack_motorcycle">Motor</string>
+    <string name="pack_scooter">Skuter</string>
+    <string name="pack_plane">Pesawat</string>
+    <string name="pack_compass">Kompas</string>
+    <string name="pack_palm">Pohon palem</string>
+    <string name="pack_doctor">Dokter</string>
+    <string name="pack_pills">Obat</string>
+    <string name="pack_drop">Tetesan air</string>
+    <string name="pack_fire">Api</string>
+    <string name="pack_flower">Bunga</string>
+    <string name="pack_tree">Pohon</string>
+    <string name="pack_moon">Bulan</string>
+</resources>

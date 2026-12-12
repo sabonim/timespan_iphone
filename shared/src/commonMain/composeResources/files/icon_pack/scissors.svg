@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><defs><linearGradient id="b" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="90" y2="90"><stop offset="0" stop-color="#49C8FF"/><stop offset=".5" stop-color="#769FFF"/><stop offset="1" stop-color="#A978FF"/></linearGradient><linearGradient id="v" gradientUnits="userSpaceOnUse" x1="20" y1="10" x2="76" y2="90"><stop offset="0" stop-color="#A77BFF"/><stop offset="1" stop-color="#6A3FD9"/></linearGradient><linearGradient id="r" gradientUnits="userSpaceOnUse" x1="20" y1="6" x2="76" y2="90"><stop offset="0" stop-color="#FF9429"/><stop offset="1" stop-color="#FF3D1F"/></linearGradient></defs><path fill="none" stroke="url(#r)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" d="M47 56 26 65M47 56 37 72"/>
+<circle cx="17" cy="67" r="8.5" fill="none" stroke="url(#r)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="34" cy="79" r="8" fill="none" stroke="url(#r)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="url(#v)" d="M43 52 88 20c2-1 3.5 1 2 3L53 62z"/>
+<path fill="url(#b)" d="M42 59 77 10c1.5-2 4-1 3 1.5L52 64z"/>
+<circle cx="48" cy="57" r="3" fill="#fff" fill-opacity=".92"/></svg>

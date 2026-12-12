@@ -1,0 +1,812 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Хинди: переведено с корейского (values-ko), сверено с английским (values). К пользователю — на «आप»,
+         без рода: безличные обороты («अभी क्या चल रहा है?»), о себе приложение не говорит «मैं».
+         Слова — как в Android и приложениях Google на хинди: सेटिंग, सूचनाएं, ऐप, बैटरी, रिमाइंडर, बैकअप.
+         Конец предложения — точка «.», как в AOSP hi (Settings, SystemUI), а не «।»; «Quick Settings» — «क्विक सेटिंग» (AOSP). -->
+    <!-- Общие действия -->
+    <string name="action_next">आगे</string>
+    <string name="action_back">पीछे</string>
+    <string name="action_save">सेव करें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_add">जोड़ें</string>
+    <string name="action_edit">बदलें</string>
+    <string name="action_delete">मिटाएं</string>
+    <string name="action_increase">बाद में</string>
+    <string name="action_decrease">पहले</string>
+
+    <!-- Ошибки -->
+    <string name="error_save_failed">सेव नहीं हो सका. फिर से कोशिश करें.</string>
+    <string name="error_load_failed">डेटा लोड नहीं हो सका.</string>
+    <string name="error_switch_failed">गतिविधि नहीं बदली जा सकी. फिर से कोशिश करें.</string>
+
+    <!-- Длительности (DurationFormatter): короткие единицы CLDR hi — «7 घं॰ 45 मि॰», как в Android
+         (MeasureFormat, short) и Digital Wellbeing; между числом и единицей — неразрывный пробел (U+00A0).
+         Варианты на выбор пользователя: «7 घंटे 45 मिनट» (полностью), «7h 45m» (латиницей) -->
+    <string name="duration_less_than_minute">1\u00A0मिनट से कम</string>
+    <string name="duration_minutes">%1$d\u00A0मि॰</string>
+    <string name="duration_hours">%1$d\u00A0घं॰</string>
+    <string name="duration_hours_minutes">%1$d\u00A0घं॰ %2$d\u00A0मि॰</string>
+
+    <!-- Онбординг -->
+    <string name="onboarding_welcome_title">नमस्ते! Timespan में आपका स्वागत है</string>
+    <string name="onboarding_welcome_text">अभी जो चल रहा है, उस पर टैप करें — समय अपने-आप गिना जाएगा. एक-दो दिन में दिखने लगेगा कि आपका समय कहां जाता है.</string>
+    <string name="onboarding_pick_title">आपका दिन किन कामों में बीतता है?</string>
+    <string name="onboarding_pick_text">रोज़ की अपनी गतिविधियां चुनें. बाद में किसी को भी दबाकर रखें, तो उसे बदल या मिटा सकते हैं.</string>
+    <string name="onboarding_add_custom">खुद जोड़ें</string>
+    <string name="onboarding_flags_title">गतिविधि की सेटिंग</string>
+    <string name="onboarding_flags_text">नींद से जागते ही नया दिन शुरू होता है. “स्ट्रीक” लगातार दिनों को गिनती है और खास पड़ावों पर बधाई देती है. “हौसला” तब के लिए है, जब थोड़ी हिम्मत चाहिए: शुरू करते ही एक शुभकामना और एक सुविचार दिखेगा.</string>
+    <string name="onboarding_start">चलिए, शुरू करें</string>
+
+    <!-- Главный экран -->
+    <string name="freedom">खाली समय</string>
+    <string name="freedom_button">%1$s — ट्रैकिंग रोकें</string>
+    <string name="tracker_empty_title">अभी क्या चल रहा है?</string>
+    <string name="tracker_empty_text">नीचे किसी आइकॉन पर टैप करें — घड़ी तुरंत चलने लगेगी.</string>
+    <string name="tracker_since">%1$s से</string>
+    <string name="tracker_started_ago">%1$s पहले शुरू हुआ</string>
+    <string name="tracker_pick_start">समय चुनें…</string>
+    <string name="start_dialog_title">“%1$s” कब शुरू हुआ?</string>
+    <string name="start_mode_time">समय</string>
+    <string name="start_mode_minutes">मिनट पहले</string>
+    <string name="start_minutes_label">कितने मिनट पहले</string>
+    <string name="start_preview">%1$s पर शुरू — %2$s पहले</string>
+    <string name="start_preview_clamped">इसी समय पिछली गतिविधि शुरू हुई थी</string>
+    <string name="action_start">शुरू करें</string>
+
+    <!-- Активности -->
+    <string name="activities_title">मेरी गतिविधियां</string>
+    <string name="activities_add">नई गतिविधि</string>
+    <string name="activities_archive">संग्रह</string>
+    <string name="activities_freedom_section">जब कुछ ट्रैक नहीं हो रहा</string>
+    <string name="activity_new_title">नई गतिविधि</string>
+    <string name="activity_edit_title">गतिविधि</string>
+    <string name="activity_name">नाम</string>
+    <string name="activity_change_emoji">आइकॉन बदलें</string>
+    <string name="icon_tab_pack">आइकॉन</string>
+    <string name="icon_tab_emoji">इमोजी</string>
+    <string name="icon_tab_sticker">स्टिकर</string>
+    <string name="icon_tab_photo">फ़ोटो</string>
+    <string name="icon_sticker_hint">Gboard से इस फ़ील्ड में दो इमोजी डालें — कीबोर्ड के ऊपर Emoji Kitchen के स्टिकर दिखेंगे. जो पसंद आए, उस पर टैप करें, वही आइकॉन बन जाएगा.</string>
+    <string name="icon_sticker_field">इमोजी या स्टिकर</string>
+    <string name="icon_photo_hint">फ़ोटो चुनें, फिर उंगलियों से खिसकाएं और ज़ूम करें: गोले के अंदर जो दिखेगा, वही आइकॉन बनेगा.</string>
+    <string name="icon_photo_pick">फ़ोटो चुनें</string>
+    <string name="photo_crop_title">फ़ोटो सेट करें</string>
+    <string name="photo_crop_hint">एक उंगली से फ़ोटो खिसकाएं, ज़ूम करने के लिए दो उंगलियां फैलाएं.</string>
+    <string name="error_photo_unreadable">फ़ोटो नहीं खुल सकी. कृपया उसे फिर से चुनें.</string>
+    <string name="icon_draft_lost">चुनी हुई तस्वीर सेव नहीं हुई. कृपया उसे फिर से चुनें.</string>
+    <string name="error_icon_failed">तस्वीर सेव नहीं हो सकी. फिर से कोशिश करें.</string>
+    <string name="error_no_photo_picker">इस फ़ोन में फ़ोटो चुनने की सुविधा नहीं है.</string>
+    <string name="activity_color">बॉर्डर का रंग</string>
+    <!-- Названия цветов дела — для TalkBack (кружки палитры) -->
+    <string name="color_red">लाल</string>
+    <string name="color_orange">नारंगी</string>
+    <string name="color_amber">पीला</string>
+    <string name="color_lime">हल्का हरा</string>
+    <string name="color_green">हरा</string>
+    <string name="color_teal">गहरा फ़िरोज़ी</string>
+    <string name="color_cyan">फ़िरोज़ी</string>
+    <string name="color_sky">आसमानी</string>
+    <string name="color_blue">नीला</string>
+    <string name="color_indigo">गहरा नीला</string>
+    <string name="color_violet">बैंगनी</string>
+    <string name="color_pink">गुलाबी</string>
+    <string name="color_brown">भूरा</string>
+    <string name="color_slate">स्लेटी</string>
+    <string name="activity_archive">संग्रह में डालें</string>
+    <string name="activity_unarchive">संग्रह से वापस लाएं</string>
+    <string name="activity_archive_hint">इस गतिविधि का इतिहास है, इसलिए इसे मिटाया नहीं जा सकता — संग्रह में डाली गई गतिविधियां आंकड़ों में बनी रहती हैं.</string>
+    <string name="activity_freedom_hint">वह समय, जब कुछ भी ट्रैक नहीं हो रहा: रिमाइंडर नहीं आते, लेकिन आंकड़ों में यह दिखता है. इसका नाम, आइकॉन और रंग बदल सकते हैं.</string>
+    <string name="activity_delete_confirm">यह गतिविधि मिटाएं?</string>
+    <string name="activity_remove_delete_title">“%1$s” मिटाएं?</string>
+    <string name="activity_remove_archive_title">“%1$s” को संग्रह में डालें?</string>
+    <string name="flag_sleep">नींद</string>
+    <string name="flag_sleep_hint">जागते ही नया दिन शुरू होता है; सोते समय रिमाइंडर नहीं आते</string>
+    <string name="flag_support">हौसला</string>
+    <string name="flag_support_hint">जब थोड़ी हिम्मत चाहिए: शुरू करते ही एक शुभकामना और एक सुविचार दिखेगा</string>
+    <string name="flag_support_short">हौसला</string>
+    <!-- Галочка в строке дела для TalkBack: «Sleep: Reading» -->
+    <string name="flag_for_activity">%1$s: %2$s</string>
+    <string name="activity_flags_title">विकल्प</string>
+    <string name="activities_how_title">यह कैसे काम करता है</string>
+    <string name="activities_how_text">नींद से जागते ही नया दिन शुरू होता है. “स्ट्रीक” लगातार दिनों को गिनती है और खास पड़ावों पर बधाई देती है. “हौसला” तब के लिए है, जब थोड़ी हिम्मत चाहिए: शुरू करते ही एक शुभकामना और एक सुविचार दिखेगा. बॉर्डर का रंग बदलने के लिए किसी भी आइकॉन पर टैप करें.</string>
+    <plurals name="activities_total">
+        <item quantity="one">कुल %1$d गतिविधि</item>
+        <item quantity="other">कुल %1$d गतिविधियां</item>
+    </plurals>
+    <string name="unsaved_title">बदलाव सेव करें?</string>
+    <string name="unsaved_discard">सेव न करें</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">सेटिंग</string>
+    <string name="settings_theme">थीम</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="settings_language">भाषा</string>
+    <string name="language_system">सिस्टम</string>
+    <string name="settings_timer_style">टाइमर</string>
+    <string name="timer_style_digital">hh:mm:ss</string>
+    <string name="timer_style_ring">रिंग</string>
+    <string name="timer_style_clock">घड़ी</string>
+    <string name="timer_style_words">शांत</string>
+    <!-- Clocks shared by the timer and pomodoro (user's mockup) -->
+    <string name="clock_dots">डॉट मैट्रिक्स</string>
+    <string name="clock_worms">केंचुए</string>
+    <string name="clock_steps">सीढ़ियां</string>
+    <string name="clock_drums">ओडोमीटर</string>
+    <string name="clock_flip">फ़्लिप घड़ी</string>
+    <string name="clock_label_hours">घंटे</string>
+    <string name="clock_label_minutes">मिनट</string>
+    <string name="clock_label_seconds">सेकंड</string>
+    <string name="settings_day_boundary">नया दिन कब शुरू हो</string>
+    <string name="settings_day_boundary_hint">यह तभी काम आता है, जब नींद दर्ज न हो. नहीं तो दिन जागने के समय से शुरू होता है.</string>
+    <string name="settings_sleep_goal">नींद का लक्ष्य</string>
+    <string name="settings_sleep_goal_hint">नींद के आंकड़ों की तुलना इसी लक्ष्य से होती है.</string>
+
+    <!-- Готовый набор активностей -->
+    <string name="preset_toilet">टॉयलेट</string>
+    <string name="preset_shower">नहाना</string>
+    <string name="preset_workout">वर्कआउट</string>
+    <string name="preset_yoga">योग</string>
+    <string name="preset_run">दौड़</string>
+    <string name="preset_bicycle">साइकिलिंग</string>
+    <string name="preset_swim">तैराकी</string>
+    <string name="preset_cooking">खाना बनाना</string>
+    <string name="preset_eating">खाना</string>
+    <string name="preset_coffee">चाय-कॉफ़ी</string>
+    <string name="preset_music">संगीत</string>
+    <string name="preset_feed">सोशल मीडिया</string>
+    <string name="preset_tv">टीवी/शो</string>
+    <string name="preset_games">गेम</string>
+    <string name="preset_reading">पढ़ना</string>
+    <string name="preset_study">पढ़ाई</string>
+    <string name="preset_languages">भाषाएं</string>
+    <string name="preset_work">काम</string>
+    <string name="preset_computer">कंप्यूटर</string>
+    <string name="preset_meeting">मीटिंग</string>
+    <string name="preset_call">कॉल</string>
+    <string name="preset_driving">ड्राइविंग</string>
+    <string name="preset_transport">आना-जाना</string>
+    <string name="preset_walk">सैर</string>
+    <string name="preset_shopping">शॉपिंग</string>
+    <string name="preset_cleaning">सफ़ाई</string>
+    <string name="preset_laundry">कपड़े धोना</string>
+    <string name="preset_kids">बच्चे</string>
+    <string name="preset_pet">पालतू जानवर</string>
+    <string name="preset_friends">दोस्त</string>
+    <string name="preset_hobby">शौक</string>
+    <string name="preset_health">सेहत</string>
+    <string name="preset_rest">आराम</string>
+    <string name="preset_sleep">नींद</string>
+    <!-- Уведомления (этап 2) -->
+    <string name="error_notifications_failed">सूचनाएं अपडेट नहीं हो सकीं.</string>
+    <string name="error_open_settings_failed">सिस्टम सेटिंग नहीं खुल सकी.</string>
+    <string name="error_open_page_failed">पेज नहीं खुल सका.</string>
+    <string name="channel_ongoing">मौजूदा गतिविधि</string>
+    <string name="channel_ongoing_description">सूचना पैनल में टाइमर और गतिविधि बदलने के बटन</string>
+    <string name="channel_reminders">रिमाइंडर</string>
+    <string name="channel_reminders_description">तय अंतराल पर सवाल: “अब भी यही चल रहा है?”</string>
+    <string name="channel_problems">गड़बड़ियां</string>
+    <string name="channel_problems_description">ऐप बंद रहते समय हुई गड़बड़ियों के बारे में</string>
+    <string name="problem_title">कुछ गड़बड़ हो गई</string>
+    <string name="morning_title">☀️ नया दिन!</string>
+    <string name="morning_text">पहली गतिविधि पर टैप करें — घड़ी चालू हो जाएगी</string>
+    <string name="reminder_title">%1$s — अब भी चल रहा है?</string>
+    <string name="reminder_text">%1$s · %2$s हो गए</string>
+    <string name="reminder_yes">हां</string>
+    <string name="reminder_change">बदलें</string>
+    <string name="ongoing_text_quiet">%1$s · %2$s</string>
+
+    <!-- Не беспокоить: своя тишина напоминаний — «रिमाइंडर बंद», системный режим — «परेशान न करें» (AOSP) -->
+    <string name="dnd_title">रिमाइंडर बंद</string>
+    <string name="dnd_menu_header">रिमाइंडर बंद करें</string>
+    <string name="dnd_hour_1">1\u00A0घंटे के लिए</string>
+    <string name="dnd_hour_2">2\u00A0घंटे के लिए</string>
+    <string name="dnd_hour_3">3\u00A0घंटे के लिए</string>
+    <string name="dnd_until_switch">गतिविधि बदलने तक</string>
+    <string name="dnd_until_morning">सुबह तक</string>
+    <string name="dnd_until_time_menu">%1$s तक</string>
+    <string name="dnd_off">रिमाइंडर फिर से चालू करें</string>
+    <string name="dnd_until_time">🔕 %1$s तक</string>
+    <string name="dnd_until_switch_short">🔕 बदलने तक</string>
+    <string name="dnd_keep_title">रिमाइंडर बंद ही रखें?</string>
+    <string name="dnd_keep_text">रिमाइंडर %1$s तक बंद हैं. नई गतिविधि के लिए भी बंद रखें?</string>
+    <string name="dnd_keep_yes">बंद रखें</string>
+    <string name="dnd_keep_no">चालू करें</string>
+
+    <!-- Просьба включить уведомления -->
+    <string name="notifications_banner_text">सूचनाएं बंद हैं — सूचना पैनल में न टाइमर दिखेगा, न रिमाइंडर आएंगे.</string>
+    <string name="notifications_banner_enable">चालू करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_ok">ठीक है</string>
+    <string name="onboarding_notify_title">सूचना पैनल में टाइमर</string>
+    <string name="onboarding_notify_text">सूचनाएं भेजने की अनुमति दें: टाइमर और गतिविधि बदलने के बटन सूचना पैनल में रहेंगे, और बीच-बीच में पूछा जाएगा: “अब भी यही चल रहा है?”</string>
+    <string name="onboarding_notify_allow">सूचनाओं की अनुमति दें</string>
+    <string name="onboarding_notify_granted">सूचनाएं चालू हैं ✓</string>
+
+    <!-- Настройки уведомлений -->
+    <string name="settings_notifications">सूचनाएं</string>
+    <string name="settings_reminders">कितनी देर में पूछें</string>
+    <string name="reminders_off">बंद</string>
+    <string name="settings_wake_time">जागने का समय</string>
+    <string name="settings_wake_time_hint">सुबह की सूचना और “सुबह तक रिमाइंडर बंद” के लिए</string>
+    <string name="settings_morning_prompt">सुबह की सूचना</string>
+    <string name="settings_morning_prompt_hint">अगर जागने के समय भी नींद चल रही हो या कुछ ट्रैक न हो रहा हो, तो पहली गतिविधि दर्ज करने के लिए सूचना आएगी</string>
+    <string name="settings_notifications_off">सूचनाएं बंद हैं</string>
+    <string name="settings_notifications_trouble">रिमाइंडर नहीं आ रहे?</string>
+
+    <!-- Если напоминания не приходят. Пункты меню — слово в слово из docs/phone-settings-labels.md (hi, чистый
+         Android, уровень А; символы — из docs/phone-settings-aosp/android-main.txt) -->
+    <string name="help_notifications_title">1. सूचनाएं</string>
+    <string name="help_notifications_on">चालू ✓</string>
+    <string name="help_notifications_off">बंद — सूचना पैनल में न टाइमर दिखेगा, न रिमाइंडर आएंगे</string>
+    <string name="help_open_notification_settings">सूचना सेटिंग खोलें</string>
+    <string name="help_battery_title">2. बैटरी ऑप्‍टिमाइज़ेशन</string>
+    <!-- меню: проверить -->
+    <string name="help_battery_text">Android ऐप को स्लीप में डाल सकता है, तब रिमाइंडर देर से आते हैं. “बैटरी ऑप्‍टिमाइज़ेशन” की सूची में Timespan ढूंढें और “ऑप्‍टिमाइज़ ना करें” चुनें.</string>
+    <string name="help_battery_ok">Timespan पर कोई पाबंदी नहीं है ✓</string>
+    <string name="help_open_battery_settings">बैटरी सेटिंग खोलें</string>
+    <string name="help_vendor_title">3. फ़ोन कंपनी की सेटिंग</string>
+    <string name="help_vendor_text">कुछ फ़ोन ऐप को अपने-आप बंद कर देते हैं. अपने फ़ोन का ब्रांड ढूंढें:</string>
+    <!-- меню: проверить. OnePlus: хинди не найден — только старый путь словами AOSP (А), новый путь 12–15 не цитируется, замок — без цитаты -->
+    <string name="help_vendor_oneplus">OnePlus: सेटिंग → बैटरी → बैटरी ऑप्‍टिमाइज़ेशन → Timespan → ऑप्‍टिमाइज़ ना करें. हाल में खोले गए ऐप वाली स्क्रीन पर Timespan को लॉक करें (ताले वाला आइकॉन).</string>
+    <!-- меню: проверить. Xiaomi: хинди не найден — общими словами, без названий пунктов MIUI/HyperOS -->
+    <string name="help_vendor_xiaomi">Xiaomi, Redmi, POCO: सेटिंग में Timespan के लिए ऑटोस्टार्ट चालू करें और बैटरी से जुड़ी पाबंदियां हटा दें.</string>
+    <!-- меню: проверить. Huawei, Honor: хинди не найден — общими словами, без названий пунктов EMUI -->
+    <string name="help_vendor_huawei">Huawei, Honor: सेटिंग → बैटरी में ऐप लॉन्च वाली सेटिंग खोलें, Timespan के लिए अपने-आप मैनेज होना बंद करें और तीनों स्विच चालू करें.</string>
+    <!-- меню: проверить. Samsung: путь «सेटिंग्स → ऐप्स → … → बैटरी» — Б (хинди-страницы samsung.com/in); название варианта не найдено — «первый из трёх» словами -->
+    <string name="help_vendor_samsung">Samsung: सेटिंग्स → ऐप्स → Timespan → बैटरी → तीन विकल्पों में से पहला चुनें.</string>
+    <string name="help_vendor_more">दूसरे फ़ोन: %1$s</string>
+    <!-- Статистика (этап 3) -->
+    <string name="stats_title">आंकड़े</string>
+    <string name="stats_today">आज</string>
+    <string name="stats_yesterday">कल</string>
+    <string name="stats_previous_day">पिछला दिन</string>
+    <string name="stats_next_day">अगला दिन</string>
+    <string name="stats_previous_week">पिछला हफ़्ता</string>
+    <string name="stats_next_week">अगला हफ़्ता</string>
+    <string name="stats_previous_month">पिछला महीना</string>
+    <string name="stats_next_month">अगला महीना</string>
+    <string name="stats_open_summary">सारांश खोलें</string>
+    <string name="stats_no_data">अभी कुछ दर्ज नहीं हुआ. मुख्य स्क्रीन पर किसी गतिविधि पर टैप करें — आंकड़े यहां दिखेंगे.</string>
+    <string name="stats_empty_day">इस दिन कुछ दर्ज नहीं हुआ.</string>
+    <string name="stats_total">कुल</string>
+    <string name="stats_wake_up">जागने का समय: %1$s</string>
+    <string name="stats_percent">%1$d%</string>
+    <string name="stats_percent_below_one">&lt;1%</string>
+    <string name="stats_timeline">टाइमलाइन</string>
+    <string name="stats_day_pomodoros">पोमोडोरो: %1$d · फ़ोकस %2$s</string>
+    <string name="stats_interval">%1$s – %2$s</string>
+    <string name="stats_now">अभी</string>
+    <!-- Меню статистики: верхний ряд — о чём, второй — за какое время или в каком виде -->
+    <string name="stats_section_general">सभी</string>
+    <string name="stats_section_activity">गतिविधि</string>
+    <string name="stats_section_sleep">नींद</string>
+    <string name="stats_view_day">दिन</string>
+    <string name="stats_view_week">हफ़्ता</string>
+    <string name="stats_view_month">महीना</string>
+    <string name="stats_view_all_days">सभी दिन</string>
+    <string name="activity_view_summary">सारांश</string>
+    <string name="activity_view_year">साल</string>
+    <string name="stats_load_more">और पुराने दिखाएं</string>
+    <!-- «Активность»: календарь месяца и карта года -->
+    <string name="day_activity">%1$s %2$s</string>
+    <!-- Запятая между делами в списке: в арабском своя — «،» -->
+    <string name="list_separator">,\u0020</string>
+    <string name="calendar_summary">%1$s · कुल %2$s</string>
+    <plurals name="calendar_days">
+        <item quantity="one">%1$d\u00A0दिन</item>
+        <item quantity="other">%1$d\u00A0दिन</item>
+    </plurals>
+    <string name="calendar_none">अभी तक कोई दिन नहीं</string>
+    <string name="calendar_less">कम</string>
+    <string name="calendar_more">ज़्यादा</string>
+    <!-- Сравнение с прошлым периодом («Неделя», «Месяц») -->
+    <string name="compare_week">तीर: पिछले हफ़्ते से तुलना</string>
+    <string name="compare_month">तीर: पिछले महीने से तुलना</string>
+    <string name="compare_week_soon">पिछले हफ़्ते से तुलना %1$s से दिखेगी</string>
+    <string name="compare_month_soon">पिछले महीने से तुलना %1$s से दिखेगी</string>
+    <!-- Период ещё идёт: сравнение с такой же частью предыдущего — «Arrows compare with October 1–24» -->
+    <string name="compare_same_part">तीर: %1$s से तुलना</string>
+    <string name="change_new">नया</string>
+    <string name="change_more_spoken">%1$s ज़्यादा</string>
+    <string name="change_less_spoken">%1$s कम</string>
+    <string name="change_same_spoken">लगभग उतना ही</string>
+    <string name="change_new_spoken">इस बार नया</string>
+    <!-- «Сон» -->
+    <string name="sleep_compare">%1$s की रातों से तुलना</string>
+    <string name="sleep_earlier">%1$s पहले</string>
+    <string name="sleep_later">%1$s देर से</string>
+    <string name="sleep_same_time">पहले जैसा</string>
+    <string name="sleep_none">पिछले एक महीने में नींद दर्ज नहीं हुई. “मेरी गतिविधियां” में किसी गतिविधि पर “नींद” का निशान लगाएं, तो यहां नींद का पैटर्न दिखेगा.</string>
+    <string name="sleep_average">औसत</string>
+    <string name="sleep_bed">सोने का समय</string>
+    <string name="sleep_wake">जागने का समय</string>
+    <string name="sleep_pattern">पैटर्न</string>
+    <plurals name="sleep_nights">
+        <item quantity="one">%1$d\u00A0रात</item>
+        <item quantity="other">%1$d\u00A0रातें</item>
+    </plurals>
+    <string name="sleep_well_rested">भरपूर नींद (%1$s या ज़्यादा): %2$s</string>
+    <plurals name="sleep_well_rested_nights">
+        <item quantity="one">%2$d में से %1$d\u00A0रात</item>
+        <item quantity="other">%2$d में से %1$d\u00A0रातें</item>
+    </plurals>
+    <string name="sleep_usual_marks">लाइनें आपका आम समय दिखाती हैं</string>
+    <string name="sleep_night_spoken">%1$s · %2$s बजे सोना, %3$s बजे जागना, %4$s</string>
+    <!-- «Сводка» активности -->
+    <string name="summary_total">कुल</string>
+    <string name="summary_per_day">प्रति सक्रिय दिन</string>
+    <string name="summary_per_week">प्रति हफ़्ता</string>
+    <string name="summary_active_days">सक्रिय दिन</string>
+    <string name="summary_active_days_value">%2$d में से %1$d</string>
+    <!-- Пояснения к числам «Сводки» по нажатию (решение пользователя 2026-11-25); %1$s — день первой записи: «Oct 8» -->
+    <string name="stats_how_counted">गिनती का तरीका देखें</string>
+    <string name="summary_total_hint">%1$s से इस गतिविधि का दर्ज कुल समय</string>
+    <string name="summary_per_day_hint">कुल समय को सक्रिय दिनों की संख्या से भाग दिया गया है.</string>
+    <string name="summary_per_week_hint">कुल समय को पहली एंट्री वाले दिन से अब तक के दिनों (आज समेत) से भाग देकर 7 से गुणा किया गया है.</string>
+    <string name="summary_active_days_hint">पहली एंट्री से अब तक के सभी दिनों में से वे दिन, जिनमें यह गतिविधि हुई.</string>
+    <string name="summary_weeks">हफ़्तेवार</string>
+    <plurals name="summary_weeks_count">
+        <item quantity="one">%1$d\u00A0हफ़्ता</item>
+        <item quantity="other">%1$d\u00A0हफ़्ते</item>
+    </plurals>
+    <string name="summary_weekdays">वार के हिसाब से</string>
+    <string name="summary_average">औसतन</string>
+    <string name="summary_hours">दिन का समय</string>
+    <string name="summary_peak">ज़्यादातर %1$s से %2$s तक</string>
+    <string name="summary_records">रिकॉर्ड</string>
+    <string name="record_longest_session">सबसे लंबा सेशन</string>
+    <string name="record_busiest_day">सबसे व्यस्त दिन</string>
+    <string name="record_streak">सबसे लंबी स्ट्रीक</string>
+    <string name="record_first">पहली एंट्री</string>
+    <!-- Серии «дней подряд» -->
+    <plurals name="streak_days">
+        <item quantity="one">%1$d\u00A0दिन</item>
+        <item quantity="other">%1$d\u00A0दिन</item>
+    </plurals>
+    <!-- Число дней коротко — в таблицах серий и рекордов, в календаре дела; вслух — streak_days / calendar_days.
+         Сокращения у «दिन» нет (CLDR hi, short: «{0} दिन») — слово целиком, с неразрывным пробелом -->
+    <plurals name="days_short">
+        <item quantity="one">%1$d\u00A0दिन</item>
+        <item quantity="other">%1$d\u00A0दिन</item>
+    </plurals>
+    <plurals name="streak_in_a_row" tools:ignore="ImpliedQuantity">
+        <item quantity="one">दिन लगातार</item>
+        <item quantity="other">दिन लगातार</item>
+    </plurals>
+    <string name="streak_since">%1$s से</string>
+    <string name="streak_record">रिकॉर्ड</string>
+    <string name="streak_record_value">रिकॉर्ड: %1$s</string>
+    <string name="streak_spoken">स्ट्रीक: %1$d %2$s, रिकॉर्ड %3$s</string>
+    <string name="streak_row_spoken">%1$s · %2$s, %3$s</string>
+    <string name="streak_none">कोई स्ट्रीक नहीं</string>
+    <string name="streaks_title">स्ट्रीक</string>
+    <string name="streaks_how_title">गिनती कैसे होती है</string>
+    <string name="streaks_how_text">स्ट्रीक यानी लगातार वे दिन, जिनमें गतिविधि कम से कम %1$s हुई. स्ट्रीक बनाए रखने के लिए सोने तक का समय है. हर बिंदु एक दिन है — नारंगी बिंदु वाले दिन गिने गए हैं. स्ट्रीक किसी भी गतिविधि के लिए सेटिंग में चालू की जा सकती है.</string>
+    <string name="streaks_empty">अभी कोई स्ट्रीक नहीं.</string>
+    <string name="flag_streak">स्ट्रीक</string>
+    <!-- Подпись столбца в шапке таблицы галочек (онбординг, «Мои активности»); короче полной, если язык просит -->
+    <string name="flag_streak_short">स्ट्रीक</string>
+    <string name="flag_streak_hint">लगातार दिनों की गिनती और खास पड़ावों पर बधाई</string>
+    <string name="praise_streak_title">लगातार %1$d\u00A0दिन!</string>
+    <string name="praise_streak_text">“%1$s”: रोज़-रोज़, एक भी दिन नहीं छूटा. %2$s</string>
+    <string name="praise_streak_record">आपका रिकॉर्ड: %1$s.</string>
+    <string name="praise_streak_best">यह अब तक की आपकी सबसे लंबी स्ट्रीक है!</string>
+    <string name="praise_streak_ok">ऐसे ही लगे रहिए!</string>
+    <!-- Сокращения месяцев — как в Android (CLDR hi, abbreviated) -->
+    <string-array name="month_short">
+        <item>जन॰</item>
+        <item>फ़र॰</item>
+        <item>मार्च</item>
+        <item>अप्रैल</item>
+        <item>मई</item>
+        <item>जून</item>
+        <item>जुल॰</item>
+        <item>अग॰</item>
+        <item>सित॰</item>
+        <item>अक्तू॰</item>
+        <item>नव॰</item>
+        <item>दिस॰</item>
+    </string-array>
+    <string name="calendar_open_day">दिन खोलें</string>
+    <string name="calendar_day_description">%1$s · %2$s</string>
+    <string name="calendar_day_empty">कुछ नहीं</string>
+    <!-- Правка ленты дня -->
+    <string name="edit_change_activity">गतिविधि बदलें</string>
+    <string name="edit_move_start">शुरू होने का समय बदलें</string>
+    <string name="edit_move_end">खत्म होने का समय बदलें</string>
+    <string name="edit_insert">बीच में गतिविधि जोड़ें…</string>
+    <string name="edit_choose_activity">कौन-सी गतिविधि?</string>
+    <string name="edit_start_title">“%1$s” कब शुरू हुआ?</string>
+    <string name="edit_end_title">“%1$s” कब खत्म हुआ?</string>
+    <string name="edit_insert_from_title">“%1$s”: कितने बजे से?</string>
+    <string name="edit_insert_to_title">“%1$s”: कितने बजे तक?</string>
+    <string name="edit_insert_bounds">%1$s और %2$s के बीच</string>
+    <string name="edit_confirm_title">ये एंट्री हट जाएंगी</string>
+    <string name="edit_confirm_text">आपका बदलाव इनकी जगह ले लेगा:</string>
+    <string name="edit_removed_row">%1$s %2$s–%3$s</string>
+    <string name="edit_confirm_yes">बदलें</string>
+    <string name="edit_rejected_future">यह समय अभी आया नहीं है</string>
+    <string name="edit_rejected_empty">खत्म होने का समय शुरुआत के बाद का होना चाहिए</string>
+    <string name="edit_rejected_no_previous">इससे पहले कुछ दर्ज नहीं है — शुरुआत सिर्फ़ पहले की ओर खिसक सकती है</string>
+    <string name="edit_rejected_outside">समय %1$s और %2$s के बीच होना चाहिए</string>
+    <string name="edit_rejected_running">यह गतिविधि अभी चल रही है — यह खत्म नहीं हुई है</string>
+    <string name="edit_rejected_gone">यह एंट्री बदल गई है. फिर से कोशिश करें.</string>
+    <!-- Подписи только для TalkBack (SPEC.md, «Подписи для TalkBack…») -->
+    <string name="action_explain">%1$s के बारे में</string>
+    <string name="action_more">ज़्यादा: %1$s</string>
+    <string name="action_less">कम: %1$s</string>
+    <string name="action_more_actions">और विकल्प दिखाएं</string>
+    <string name="edit_session_spoken">बदलें: %1$s, %2$s से %3$s तक</string>
+    <string name="pomodoro_chip_spoken">पोमोडोरो: %1$s बाकी</string>
+    <string name="pomodoro_chip_paused_spoken">पोमोडोरो रुका है: %1$s बाकी</string>
+    <string name="pomodoro_settings_spoken">पोमोडोरो सेटिंग</string>
+    <string name="pomodoro_allow_dnd_spoken">“परेशान न करें” का ऐक्सेस दें</string>
+    <string name="pomodoro_allow_exact_alarms_spoken">सटीक अलार्म की अनुमति दें</string>
+    <string name="pomodoro_noise_file_pick_spoken">नॉइज़ फ़ाइल बदलें</string>
+    <string name="dnd_spoken_until">रिमाइंडर बंद: %1$s तक</string>
+    <string name="dnd_spoken_until_switch">रिमाइंडर बंद: गतिविधि बदलने तक</string>
+    <string name="dnd_spoken_off">रिमाइंडर: चालू</string>
+    <string name="language_spoken">भाषा: %1$s</string>
+    <string name="activities_move_up">ऊपर ले जाएं</string>
+    <string name="activities_move_down">नीचे ले जाएं</string>
+    <string name="pomodoro_settings_title">पोमोडोरो</string>
+    <string name="pomodoro_about_title">यह तरीका कैसे काम करता है</string>
+    <string name="pomodoro_about_text">पोमोडोरो में फ़ोकस और आराम बारी-बारी से आते हैं: फ़ोकस के समय काम करें, फिर छोटा या लंबा ब्रेक लें. इससे थकान कम होती है और काम की लय बनी रहती है.</string>
+    <string name="pomodoro_focus">फ़ोकस</string>
+    <string name="pomodoro_short_break">छोटा ब्रेक</string>
+    <string name="pomodoro_long_break">लंबा ब्रेक</string>
+    <string name="pomodoro_long_break_every">लंबे ब्रेक से पहले</string>
+    <string name="pomodoro_long_break_every_help">इतने साइकल पूरे होने पर लंबा ब्रेक आता है. एक साइकल = एक फ़ोकस सेशन और एक छोटा ब्रेक.</string>
+    <plurals name="pomodoro_cycles">
+        <item quantity="one">%1$d\u00A0साइकल</item>
+        <item quantity="other">%1$d\u00A0साइकल</item>
+    </plurals>
+    <string name="pomodoro_notifications">सूचना</string>
+    <!-- Таймер помодоро -->
+    <string name="error_pomodoro_failed">पोमोडोरो अपडेट नहीं हो सका. फिर से कोशिश करें.</string>
+    <string name="channel_pomodoro">पोमोडोरो</string>
+    <string name="channel_pomodoro_description">फ़ोकस और ब्रेक खत्म होने पर</string>
+    <string name="pomodoro_idle_title">फ़ोकस के लिए तैयार?</string>
+    <string name="pomodoro_running_title">फ़ोकस</string>
+    <string name="pomodoro_paused_title">रुका हुआ</string>
+    <string name="pomodoro_session">सेशन %1$d/%2$d</string>
+    <string name="pomodoro_start">शुरू करें</string>
+    <string name="pomodoro_pause">रोकें</string>
+    <string name="pomodoro_resume">जारी रखें</string>
+    <string name="pomodoro_stop">बंद करें</string>
+    <string name="pomodoro_finish">खत्म करें</string>
+    <string name="pomodoro_rest_title">ब्रेक का समय</string>
+    <string name="pomodoro_break_over_title">ब्रेक खत्म</string>
+    <string name="pomodoro_round_done_title">राउंड पूरा</string>
+    <string name="pomodoro_round_done_text">नया पोमोडोरो शुरू करें या खत्म करें?</string>
+    <string name="pomodoro_next_short_break">छोटा ब्रेक · %1$s</string>
+    <string name="pomodoro_next_long_break">लंबा ब्रेक · %1$s</string>
+    <string name="pomodoro_next_focus">फ़ोकस · %1$s</string>
+    <string name="pomodoro_start_break">ब्रेक शुरू करें</string>
+    <string name="pomodoro_start_focus">फ़ोकस शुरू करें</string>
+    <string name="pomodoro_start_new">नया पोमोडोरो</string>
+    <string name="pomodoro_focus_started">फ़ोकस शुरू हुआ</string>
+    <string name="pomodoro_break_started">छोटा ब्रेक शुरू हुआ</string>
+    <string name="pomodoro_long_break_started">लंबा ब्रेक शुरू हुआ</string>
+    <string name="pomodoro_until">%1$s तक</string>
+    <string name="pomodoro_exact_alarms_text">सूचनाएं कुछ मिनट देर से आ सकती हैं. सटीक अलार्म की अनुमति दें, ताकि टाइमर ठीक समय पर बजे.</string>
+    <string name="pomodoro_exact_alarms_allow">अनुमति दें</string>
+    <string name="pomodoro_summary_title">शाबाश!</string>
+    <string name="pomodoro_summary_text">आपने %1$s फ़ोकस किया.</string>
+    <string name="pomodoro_summary_sessions">सेशन</string>
+    <string name="pomodoro_summary_focus_minutes">फ़ोकस के मिनट</string>
+    <!-- Две строки окна итогов: сколько работали и «серия завершена» -->
+    <string name="pomodoro_series_done">राउंड पूरा. अब लंबा ब्रेक.</string>
+    <!-- Бэкап -->
+    <string name="settings_data">डेटा</string>
+    <!-- «О приложении» (PLAN.md, этап 6а; SPEC.md, «Реклама») -->
+    <string name="settings_about">ऐप के बारे में</string>
+    <string name="about_privacy_policy">निजता नीति</string>
+    <string name="about_privacy_settings">निजता सेटिंग</string>
+    <!-- Страница политики на сайте — на языке приложения -->
+    <string name="about_privacy_policy_url">https://sneznaev.github.io/privacy/</string>
+    <string name="about_crash_reports">क्रैश रिपोर्ट भेजें</string>
+    <string name="about_crash_reports_help">अगर ऐप क्रैश हो जाए, तो हमें एक छोटी तकनीकी रिपोर्ट भेजी जाती है: कोड में गड़बड़ी कहां हुई, फ़ोन का मॉडल और Android वर्शन. इसमें गतिविधियां या समय नहीं होते — आपका डेटा फ़ोन में ही रहता है. इन रिपोर्ट से हमें बग ढूंढने और ठीक करने में मदद मिलती है. इसे बंद करने का असर अगली बार ऐप खोलने पर होगा.</string>
+    <string name="about_developer">हमारे बारे में</string>
+    <string name="about_developer_url">https://sneznaev.github.io/about/</string>
+    <string name="about_licenses">ओपन सोर्स लाइसेंस</string>
+    <string name="about_contact">हमसे संपर्क करें</string>
+    <string name="about_rate">Google Play पर रेटिंग दें</string>
+    <!-- Нет почтовой программы — страница «Написать нам» на сайте, на языке приложения -->
+    <string name="about_contact_url">https://sneznaev.github.io/contact/</string>
+    <string name="feedback_subject">Timespan %1$s — फ़ीडबैक</string>
+    <!-- Внизу письма: модель телефона и версия Android — чтобы понять, где ошибка -->
+    <string name="feedback_body">\n\n—\nफ़ोन: %1$s\nAndroid %2$s</string>
+    <string name="backup_about">एक फ़ाइल, जिसमें आपकी सभी गतिविधियां, इतिहास, पोमोडोरो और सेटिंग हैं. इसे जहां चाहें रखें — फ़ोन में या क्लाउड में. आपका डेटा कहीं नहीं भेजा जाता.</string>
+    <string name="backup_save">फ़ाइल में सेव करें</string>
+    <string name="backup_restore">फ़ाइल से रीस्टोर करें</string>
+    <string name="backup_saved">बैकअप सेव हो गया</string>
+    <string name="backup_restored">डेटा रीस्टोर हो गया</string>
+    <string name="backup_restore_title">फ़ाइल से रीस्टोर करें?</string>
+    <string name="backup_restore_text">अभी का सारा डेटा फ़ाइल के डेटा से बदल जाएगा. इसे पहले जैसा नहीं किया जा सकता, इसलिए ज़रूरत हो, तो पहले बैकअप सेव कर लें.</string>
+    <string name="backup_restore_confirm">रीस्टोर करें</string>
+    <string name="backup_not_backup">यह Timespan की बैकअप फ़ाइल नहीं है.</string>
+    <string name="backup_newer">यह फ़ाइल ऐप के नए वर्शन में सेव की गई है. Timespan अपडेट करें और फिर से कोशिश करें.</string>
+    <string name="backup_broken">बैकअप फ़ाइल खराब है, इसे इस्तेमाल नहीं किया जा सकता. कुछ नहीं बदला गया.</string>
+    <string name="error_backup_save_failed">फ़ाइल सेव नहीं हो सकी. कोई दूसरी जगह चुनकर देखें.</string>
+    <string name="error_backup_restore_failed">डेटा रीस्टोर नहीं हो सका. कुछ नहीं बदला गया.</string>
+    <string name="backup_too_big">Timespan के बैकअप के लिए यह फ़ाइल बहुत बड़ी है — लगता है, गलत फ़ाइल चुनी गई है.</string>
+    <string name="backup_restored_notes">डेटा रीस्टोर हो गया. %1$s</string>
+    <string name="backup_note_settings">कुछ सेटिंग इस वर्शन में काम नहीं करतीं, इसलिए उन्हें डिफ़ॉल्ट पर कर दिया गया है.</string>
+    <string name="backup_note_sounds">दूसरे फ़ोन से पोमोडोरो की आवाज़ें शायद न आ पाएं. कृपया उन्हें फिर से चुनें.</string>
+    <string name="backup_note_sounds_and_noise">दूसरे फ़ोन से पोमोडोरो की आवाज़ें और बैकग्राउंड नॉइज़ वाली फ़ाइल शायद न आ पाएं. कृपया उन्हें फिर से चुनें.</string>
+    <string name="backup_note_noise">दूसरे फ़ोन से बैकग्राउंड नॉइज़ वाली फ़ाइल शायद न आ पाए. कृपया उसे फिर से चुनें.</string>
+    <plurals name="backup_note_zones">
+        <item quantity="one">%1$d एंट्री का टाइम ज़ोन यह फ़ोन नहीं पहचानता — उसके लिए फ़ोन का ज़ोन लिया गया है.</item>
+        <item quantity="other">%1$d एंट्री के टाइम ज़ोन यह फ़ोन नहीं पहचानता — उनके लिए फ़ोन का ज़ोन लिया गया है.</item>
+    </plurals>
+    <string name="backup_restored_partial">इतिहास रीस्टोर हो गया, पर यह नहीं हो सका: %1$s. फिर से रीस्टोर करके देखें.</string>
+    <string name="backup_part_icons">तस्वीरें</string>
+    <string name="backup_part_marks">अंदरूनी डेटा</string>
+    <string name="backup_part_settings">सेटिंग</string>
+    <string name="backup_part_days">दिनों की दोबारा गिनती</string>
+    <string name="backup_part_language">भाषा</string>
+    <string name="backup_saved_missing_picture">डेटा सेव हो गया. पोमोडोरो की तस्वीर नहीं मिली — रीस्टोर करने के बाद डिफ़ॉल्ट टमाटर दिखेगा.</string>
+    <string name="backup_saved_missing_icons">डेटा सेव हो गया. ये तस्वीरें नहीं मिलीं: %1$s — इन गतिविधियों पर डिफ़ॉल्ट दिल वाला आइकॉन दिखेगा.</string>
+    <string name="error_backup_export_failed">बैकअप के लिए डेटा तैयार नहीं हो सका. फ़ाइल सेव नहीं हुई.</string>
+    <string name="error_backup_unreadable">फ़ाइल नहीं खुल सकी. कृपया उसे फिर से चुनें.</string>
+    <string name="error_backup_no_picker">इस फ़ोन में फ़ाइल चुनने की सुविधा नहीं है.</string>
+    <!-- Похвала -->
+    <string name="error_evening_summary_failed">दिन का सारांश नहीं दिख सका.</string>
+    <string name="evening_summary_title">आपका दिन</string>
+    <string name="evening_summary_line">%1$s — %2$s · %3$s</string>
+    <string name="evening_summary_total">कुल %1$s</string>
+    <string name="channel_day_summary">दिन का सारांश</string>
+    <string name="channel_day_summary_description">“नींद” पर स्विच करते ही पूरे दिन की झलक</string>
+    <string name="praise_morning_title">सुप्रभात!</string>
+    <string name="praise_yesterday">कल</string>
+    <string name="praise_quote_title">आज का सुविचार</string>
+    <string name="praise_good_night_title">शुभ रात्रि!</string>
+    <string name="praise_good_night_ok">सोने चलें</string>
+    <string name="praise_slept_title">अच्छी नींद हुई!</string>
+    <string name="praise_slept_text">%1$s की नींद. आपका दिन शुभ हो!</string>
+    <string-array name="praise_support">
+        <item>यह आपसे हो जाएगा!</item>
+        <item>होगा, ज़रूर होगा!</item>
+        <item>हर कदम मंज़िल के करीब ले जाता है!</item>
+        <item>शुरुआत हो गई, तो आधा काम हो गया!</item>
+        <item>सब बढ़िया हो!</item>
+        <item>ऑल द बेस्ट!</item>
+        <item>लगे रहिए!</item>
+        <item>बहुत बढ़िया चल रहा है!</item>
+        <item>आप सही रास्ते पर हैं!</item>
+        <item>आपमें दम है!</item>
+        <item>बस आगे बढ़ते रहिए!</item>
+        <item>छोटे कदम, बड़े बदलाव!</item>
+        <item>सब आपके हाथ में है!</item>
+        <item>ध्यान लगाए रखिए, सब हो जाएगा!</item>
+        <item>इस समय का पूरा फ़ायदा उठाइए!</item>
+        <item>अपनी रफ़्तार से चलिए!</item>
+        <item>आज इसके लिए बढ़िया दिन है!</item>
+    </string-array>
+    <string name="praise_go">चलिए!</string>
+    <!-- Цитаты «Поддержки» — так, как их знают на хинди; пословицы и дохи — с «।» и «॥», как их пишут.
+         Выбор пользователя 2026-12-05 — 26 из 49 кандидатов design/review/hindi-quotes.html (не в git) -->
+    <string-array name="praise_quotes">
+        <item>“जहाँ चाह, वहाँ राह।”\n— कहावत</item>
+        <item>“बूँद-बूँद से घड़ा भरता है।”\n— कहावत</item>
+        <item>“सहज पके सो मीठा होय।”\n— कहावत</item>
+        <item>“मेहनत का फल मीठा होता है।”\n— कहावत</item>
+        <item>“करत-करत अभ्यास के, जड़मति होत सुजान। रसरी आवत-जात ते, सिल पर परत निसान॥”\n— वृंद</item>
+        <item>“काल करे सो आज कर, आज करे सो अब। पल में परलय होएगी, बहुरि करेगा कब॥”\n— कबीर</item>
+        <item>“धीरे-धीरे रे मना, धीरे सब कुछ होय। माली सींचे सौ घड़ा, ऋतु आए फल होय॥”\n— कबीर</item>
+        <item>“लहरों से डर कर नौका पार नहीं होती, कोशिश करने वालों की हार नहीं होती।”\n— सोहनलाल द्विवेदी</item>
+        <item>“मानव जब ज़ोर लगाता है, पत्थर पानी बन जाता है।”\n— रामधारी सिंह दिनकर</item>
+        <item>“कैसे आकाश में सूराख़ नहीं हो सकता, एक पत्थर तो तबीअत से उछालो यारो।”\n— दुष्यंत कुमार</item>
+        <item>“तू न थकेगा कभी, तू न रुकेगा कभी, तू न मुड़ेगा कभी।”\n— हरिवंश राय बच्चन</item>
+        <item>“सपने वो नहीं जो आप नींद में देखें, सपने वो हैं जो आपको नींद नहीं आने दें।”\n— ए. पी. जे. अब्दुल कलाम</item>
+        <item>“आप समुद्र के किनारे खड़े होकर और उसके जल को घूरकर पार नहीं कर सकते हैं।”\n— रवींद्रनाथ टैगोर</item>
+        <item>“हज़ार मील की यात्रा भी एक क़दम से शुरू होती है।”\n— लाओ त्सू</item>
+        <item>“सात बार गिरो, आठ बार उठो।”\n— जापानी कहावत</item>
+        <item>“प्रतिभा एक प्रतिशत प्रेरणा और निन्यानवे प्रतिशत पसीना है।”\n— थॉमस एडिसन</item>
+        <item>“उठो, जागो और तब तक मत रुको, जब तक लक्ष्य प्राप्त न हो जाए।”\n— स्वामी विवेकानंद</item>
+        <item>“मन के हारे हार है, मन के जीते जीत।”\n— कबीर</item>
+        <item>“कर्म करो, फल की चिंता मत करो।”\n— भगवद्गीता</item>
+        <item>“उद्यमेन हि सिध्यन्ति कार्याणि न मनोरथैः।”\n— संस्कृत सुभाषित</item>
+        <item>“शक्ति शारीरिक क्षमता से नहीं आती, यह अदम्य इच्छाशक्ति से आती है।”\n— महात्मा गांधी</item>
+        <item>“सकल पदारथ है जग माहीं, करमहीन नर पावत नाहीं।”\n— तुलसीदास</item>
+        <item>“रहिमन देखि बड़ेन को, लघु न दीजिए डारि। जहाँ काम आवे सुई, कहा करे तरवारि॥”\n— रहीम</item>
+        <item>“मंज़िलें उन्हीं को मिलती हैं, जिनके सपनों में जान होती है; पंखों से कुछ नहीं होता, हौसलों से उड़ान होती है।”\n— अज्ञात</item>
+        <item>“अपने सपनों का पीछा करो, क्योंकि सपने सच होते हैं।”\n— सचिन तेंदुलकर</item>
+        <item>“हमारी सबसे बड़ी शान कभी न गिरने में नहीं, बल्कि हर बार गिरकर उठने में है।”\n— ओलिवर गोल्डस्मिथ</item>
+    </string-array>
+    <string name="pomodoro_done">हो गया</string>
+    <string name="pomodoro_switch_title">पोमोडोरो चल रहा है</string>
+    <string name="pomodoro_switch_sleep_text">सोने का समय हो गया. पोमोडोरो बंद करें?</string>
+    <string name="pomodoro_switch_text">फ़ोकस रोकें या जारी रखें?</string>
+    <string name="pomodoro_switch_continue">जारी रखें</string>
+    <string name="pomodoro_switch_interrupt">रोकें</string>
+    <string name="pomodoro_skip">ब्रेक छोड़ें</string>
+    <string name="pomodoro_notifications_off_text">सूचनाएं बंद हैं: ऐप बंद हो, तो पता नहीं चलेगा कि कब कौन-सा चरण खत्म हुआ.</string>
+    <string name="stats_focus_with_pomodoros">%1$s · फ़ोकस %2$s</string>
+    <string name="stats_focus_only">फ़ोकस %1$s</string>
+    <!-- TalkBack: ряд помидорок в статистике -->
+    <plurals name="stats_pomodoro_count">
+        <item quantity="one">%1$d पोमोडोरो</item>
+        <item quantity="other">%1$d पोमोडोरो</item>
+    </plurals>
+    <string name="pomodoro_phase_paused">%1$s (रुका हुआ)</string>
+    <string name="settings_general">सामान्य</string>
+    <string name="settings_week_start">हफ़्ता शुरू होता है</string>
+    <string name="action_expand">बड़ा करें</string>
+    <string name="action_collapse">छोटा करें</string>
+    <string name="pomodoro_section_time">समय</string>
+    <string name="pomodoro_section_auto_start">अपने-आप शुरू</string>
+    <string name="pomodoro_section_signals">अलर्ट</string>
+    <string name="pomodoro_picture">तस्वीर</string>
+    <string name="pomodoro_picture_hint">टाइमर के नीचे (रेत घड़ी को छोड़कर)</string>
+    <string name="pomodoro_picture_pick">फ़ोटो चुनें</string>
+    <string name="pomodoro_picture_reset">वापस टमाटर</string>
+    <string name="pomodoro_section_screen">स्क्रीन · टाइमर का रूप</string>
+    <string name="pomodoro_auto_start_breaks">ब्रेक</string>
+    <string name="pomodoro_auto_start_breaks_help">हर फ़ोकस सेशन के बाद ब्रेक अपने-आप शुरू हो जाता है — टैप करने की ज़रूरत नहीं.</string>
+    <string name="pomodoro_auto_start_focus">अगला पोमोडोरो</string>
+    <string name="pomodoro_auto_start_focus_help">छोटे ब्रेक के बाद राउंड का अगला पोमोडोरो अपने-आप शुरू हो जाता है. लंबे ब्रेक के बाद ऐप हमेशा पूछता है कि नया राउंड शुरू करें या नहीं.</string>
+    <string name="pomodoro_signal_sound">आवाज़</string>
+    <string name="pomodoro_signal_vibration">वाइब्रेशन</string>
+    <string name="pomodoro_sound_focus">फ़ोकस शुरू होने की आवाज़</string>
+    <string name="pomodoro_sound_break">ब्रेक शुरू होने की आवाज़</string>
+    <string name="pomodoro_sound_default">सूचना की डिफ़ॉल्ट आवाज़</string>
+    <string name="pomodoro_sound_picker_title">आवाज़</string>
+    <string name="pomodoro_keep_screen_on">स्क्रीन चालू रखें</string>
+    <string name="pomodoro_keep_screen_on_help">पोमोडोरो चलते समय, जब तक ऐप खुला है, स्क्रीन बंद नहीं होती.</string>
+    <string name="pomodoro_signal_sound_help">चरण बदलने पर छोटी-सी आवाज़. ऐप खुला हो या बंद, आवाज़ आती है.</string>
+    <string name="pomodoro_signal_vibration_help">चरण बदलने पर फ़ोन हल्का-सा वाइब्रेट करता है.</string>
+    <string name="pomodoro_notifications_help">चरण बदलने पर बिना आवाज़ वाली सूचना. ऐप बंद हो, तो यह सूचनाओं में “ब्रेक शुरू करें” और “खत्म करें” बटन के साथ दिखती है; ऐप खुला हो, तो स्क्रीन के नीचे एक लाइन में. आवाज़ और वाइब्रेशन अलग से सेट होते हैं.</string>
+    <string name="pomodoro_face_arc">चाप</string>
+    <string name="pomodoro_face_grid">ग्रिड</string>
+    <string name="pomodoro_face_hourglass">रेत घड़ी</string>
+    <string name="error_noise_failed">बैकग्राउंड नॉइज़ नहीं चल सका.</string>
+    <string name="pomodoro_section_noise">बैकग्राउंड नॉइज़</string>
+    <string name="pomodoro_noise_file">अपनी फ़ाइल</string>
+    <string name="pomodoro_noise_file_name">फ़ाइल: %1$s</string>
+    <string name="pomodoro_noise_file_pick">बदलें</string>
+    <string name="error_noise_file_keep">नॉइज़ के लिए फ़ाइल नहीं खुल सकी. कृपया उसे फिर से चुनें.</string>
+    <string name="error_noise_file_gone">नॉइज़ वाली फ़ाइल नहीं खुल सकी. हो सकता है, वह मिटा दी गई हो या कहीं और चली गई हो. पोमोडोरो सेटिंग में उसे फिर से चुनें.</string>
+    <string name="error_sleep_trim_failed">नींद की जो एंट्री बंद होने से रह गई थी (एक दिन से ज़्यादा लंबी), वह ठीक नहीं हो सकी: बाकी समय “%1$s” में जाना चाहिए. अगली बार ऐप खुलने पर फिर कोशिश की जाएगी.</string>
+    <string name="error_days_recompute_failed">नए नियम से दिनों की दोबारा गिनती नहीं हो सकी. पुराने दिनों के आंकड़े गलत हो सकते हैं; अगली बार ऐप खुलने पर फिर कोशिश की जाएगी.</string>
+    <string name="pomodoro_noise_in_breaks">ब्रेक में भी</string>
+    <string name="pomodoro_noise_yielded">किसी दूसरे ऐप में आवाज़ चलने लगी, इसलिए नॉइज़ बंद हो गया.</string>
+    <string name="pomodoro_noise_resume">नॉइज़ फिर से चालू करें</string>
+    <string name="pomodoro_noise">फ़ोकस के समय नॉइज़</string>
+    <string name="pomodoro_noise_help">नॉइज़ फ़ोकस सेशन के दौरान चलता है (बॉक्स पर सही का निशान लगाएं, तो ब्रेक में भी) और पॉज़ करने पर रुक जाता है, ऐप बंद होने पर भी. अगर किसी दूसरे ऐप में आवाज़ चलने लगे, तो नॉइज़ बंद हो जाता है; उसे पोमोडोरो स्क्रीन से फिर चालू करें. आवाज़ फ़ोन के वॉल्यूम बटन से कम-ज़्यादा करें. व्हाइट सरसराता है, पिंक उससे नरम है, ब्राउन गहरी गूंज जैसा है; ब्लू व्हाइट से तीखा है, वायलेट लगभग सीटी जैसा; ग्रे एक-सा सुनाई देता है; ग्रीन बीच का है, जंगल जैसा; बारिश में बूंदें रुक-रुककर गिरती हैं; हवा झोंकों में आती है.</string>
+    <string name="pomodoro_noise_off">बंद</string>
+    <string name="pomodoro_noise_white">व्हाइट</string>
+    <string name="pomodoro_noise_pink">पिंक</string>
+    <string name="pomodoro_noise_brown">ब्राउन</string>
+    <string name="pomodoro_noise_blue">ब्लू</string>
+    <string name="pomodoro_noise_violet">वायलेट</string>
+    <string name="pomodoro_noise_grey">ग्रे</string>
+    <string name="pomodoro_noise_green">ग्रीन</string>
+    <string name="pomodoro_noise_rain">बारिश</string>
+    <string name="pomodoro_noise_wind">हवा</string>
+    <string name="pomodoro_section_focus_mode">फ़ोकस मोड</string>
+    <string name="pomodoro_strict_mode">सख्त मोड</string>
+    <string name="pomodoro_strict_mode_help">पूरा ध्यान: फ़ोकस के दौरान पॉज़ नहीं कर सकते. किसी दूसरे ऐप पर जाने पर लौटने के लिए 10 सेकंड मिलते हैं, नहीं तो सेशन रद्द हो जाता है. स्क्रीन बंद या लॉक करने में कोई दिक्कत नहीं — फ़ोन रख सकते हैं.</string>
+    <string name="pomodoro_strict_warning_title">फ़ोकस पर लौट आइए</string>
+    <string name="pomodoro_strict_warning_text">सख्त मोड: %1$d\u00A0सेकंड में सेशन रद्द हो जाएगा</string>
+    <string name="pomodoro_strict_cancelled_title">सेशन रद्द हुआ</string>
+    <string name="pomodoro_strict_cancelled_text">सख्त मोड में फ़ोकस सेशन के दौरान ऐप छोड़ दिया गया</string>
+    <string name="error_focus_dnd_failed">फ़ोन का “परेशान न करें” मोड नहीं बदला जा सका.</string>
+    <string name="pomodoro_dnd">परेशान न करें</string>
+    <!-- меню: проверить. «सिर्फ़ ज़रूरी» — AOSP zen_interruption_level_priority (10, 13, main); в шторке SystemUI — «सिर्फ़ प्राथमिकता» -->
+    <string name="pomodoro_dnd_help">फ़ोकस के दौरान दूसरे ऐप की आवाज़ बंद रहती है: फ़ोन “सिर्फ़ ज़रूरी” पर चला जाता है (फ़ोन की सेटिंग में जिन कॉल और अलार्म की अनुमति है, वे फिर भी आते हैं) और फ़ोकस सेशन खत्म होने पर पहले जैसा हो जाता है. पॉज़ और ब्रेक के दौरान फ़ोन की आवाज़ बंद नहीं होती.</string>
+    <string name="pomodoro_dnd_access_needed">“परेशान न करें” का ऐक्सेस चाहिए</string>
+    <string name="pomodoro_dnd_access_hint">फ़ोन की सेटिंग में Timespan को अनुमति दें, नहीं तो यह मोड चालू नहीं होगा.</string>
+    <string name="error_focus_dnd_left_on">Timespan ने फ़ोकस सेशन के लिए “परेशान न करें” चालू किया था, लेकिन उसका ऐक्सेस वापस ले लिया गया. कृपया क्विक सेटिंग में “परेशान न करें” बंद करें.</string>
+    <string name="pomodoro_strict_needs_notifications">सूचनाएं बंद हैं: 10 सेकंड पहले वाली चेतावनी नहीं दिखेगी.</string>
+
+    <!-- Иконки пака: названия для TalkBack (IconPack.kt) -->
+    <string name="pack_smile">मुस्कान</string>
+    <string name="pack_heart">दिल</string>
+    <string name="pack_team">टीम</string>
+    <string name="pack_kids">बच्चे</string>
+    <string name="pack_baby">नन्हा बच्चा</string>
+    <string name="pack_stroller">बच्चा गाड़ी</string>
+    <string name="pack_girl">लड़की</string>
+    <string name="pack_boy">लड़का</string>
+    <string name="pack_girlface">लड़की का चेहरा</string>
+    <string name="pack_boyface">लड़के का चेहरा</string>
+    <string name="pack_doll">गुड़िया</string>
+    <string name="pack_duck">रबड़ की बत्तख</string>
+    <string name="pack_toys">खिलौने</string>
+    <string name="pack_cat">बिल्ली</string>
+    <string name="pack_dog">कुत्ता</string>
+    <string name="pack_run">दौड़</string>
+    <string name="pack_walk">पैदल चलना</string>
+    <string name="pack_hiking">ट्रेकिंग</string>
+    <string name="pack_bicycle">साइकिल</string>
+    <string name="pack_bike">रेसिंग साइकिल</string>
+    <string name="pack_swim">तैराकी</string>
+    <string name="pack_dumb">डंबल</string>
+    <string name="pack_gymbag">जिम बैग</string>
+    <string name="pack_sneaker">स्नीकर</string>
+    <string name="pack_yoga">योग</string>
+    <string name="pack_asana">योगासन</string>
+    <string name="pack_stretch">स्ट्रेचिंग</string>
+    <string name="pack_dance">डांस</string>
+    <string name="pack_house">घर</string>
+    <string name="pack_sofa">सोफ़ा</string>
+    <string name="pack_bath">बाथटब</string>
+    <string name="pack_shower">शावर</string>
+    <string name="pack_handwash">हाथ धोना</string>
+    <string name="pack_toothbrush">टूथब्रश</string>
+    <string name="pack_touch">मैनीक्योर</string>
+    <string name="pack_broom">झाड़ू</string>
+    <string name="pack_washer">वॉशिंग मशीन</string>
+    <string name="pack_iron">इस्त्री</string>
+    <string name="pack_hanger">हैंगर</string>
+    <string name="pack_pot">पतीला</string>
+    <string name="pack_cutlery">कांटा और चम्मच</string>
+    <string name="pack_mug">मग</string>
+    <string name="pack_bottle">पानी की बोतल</string>
+    <string name="pack_tomato">टमाटर</string>
+    <string name="pack_plant">पौधा</string>
+    <string name="pack_tools">औज़ार</string>
+    <string name="pack_hammer">हथौड़ा</string>
+    <string name="pack_case">ब्रीफ़केस</string>
+    <string name="pack_vest">सूट</string>
+    <string name="pack_laptop">लैपटॉप</string>
+    <string name="pack_phone">फ़ोन</string>
+    <string name="pack_call">फ़ोन कॉल</string>
+    <string name="pack_video">वीडियो कॉल</string>
+    <string name="pack_chat">चैट</string>
+    <string name="pack_envelope">लिफ़ाफ़ा</string>
+    <string name="pack_mailpen">चिट्ठी लिखना</string>
+    <string name="pack_notes">नोट्स</string>
+    <string name="pack_paper">दस्तावेज़</string>
+    <string name="pack_bills">बिल</string>
+    <string name="pack_trading">शेयर चार्ट</string>
+    <string name="pack_news">खबरें</string>
+    <string name="pack_learn">पढ़ाई</string>
+    <string name="pack_gradcap">ग्रेजुएशन टोपी</string>
+    <string name="pack_book">किताब</string>
+    <string name="pack_reading">पढ़ना</string>
+    <string name="pack_language">भाषाएं</string>
+    <string name="pack_melody">संगीत</string>
+    <string name="pack_guitar">गिटार</string>
+    <string name="pack_piano">पियानो</string>
+    <string name="pack_sing">गाना</string>
+    <string name="pack_mic">माइक</string>
+    <string name="pack_tv">टीवी</string>
+    <string name="pack_clapper">क्लैपरबोर्ड</string>
+    <string name="pack_theater">थिएटर</string>
+    <string name="pack_camera">कैमरा</string>
+    <string name="pack_gamepad">गेमपैड</string>
+    <string name="pack_brush">ब्रश</string>
+    <string name="pack_brush2">पेंटिंग ब्रश</string>
+    <string name="pack_scissors">कैंची</string>
+    <string name="pack_yarn">बुनाई</string>
+    <string name="pack_wine">वाइन</string>
+    <string name="pack_beer">बीयर</string>
+    <string name="pack_shop">दुकान</string>
+    <string name="pack_eshop">ऑनलाइन शॉपिंग</string>
+    <string name="pack_basket">शॉपिंग बास्केट</string>
+    <string name="pack_kraftbag">शॉपिंग बैग</string>
+    <string name="pack_backpack">बैकपैक</string>
+    <string name="pack_car">कार</string>
+    <string name="pack_car2">स्पोर्ट्स कार</string>
+    <string name="pack_taxi">टैक्सी</string>
+    <string name="pack_bus">बस</string>
+    <string name="pack_train">ट्रेन</string>
+    <string name="pack_motorcycle">मोटरसाइकिल</string>
+    <string name="pack_scooter">स्कूटर</string>
+    <string name="pack_plane">हवाई जहाज़</string>
+    <string name="pack_compass">कंपास</string>
+    <string name="pack_palm">ताड़ का पेड़</string>
+    <string name="pack_doctor">डॉक्टर</string>
+    <string name="pack_pills">दवाइयां</string>
+    <string name="pack_drop">पानी की बूंद</string>
+    <string name="pack_fire">आग</string>
+    <string name="pack_flower">फूल</string>
+    <string name="pack_tree">पेड़</string>
+    <string name="pack_moon">चांद</string>
+</resources>

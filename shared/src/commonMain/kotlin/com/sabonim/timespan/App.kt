@@ -1,59 +1,106 @@
 package com.sabonim.timespan
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.Button
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sabonim.timespan.core.ui.LanguageController
+import com.sabonim.timespan.core.ui.LocalAppContainer
+import com.sabonim.timespan.core.ui.LocalAppLocale
+import com.sabonim.timespan.core.ui.LocalClock
+import com.sabonim.timespan.core.ui.LocalDarkTheme
+import com.sabonim.timespan.core.ui.ObserveEvents
+import com.sabonim.timespan.core.ui.components.ConsoleMessage
+import com.sabonim.timespan.core.ui.components.LocalIconsDir
+import com.sabonim.timespan.core.ui.components.appLayoutDirection
+import com.sabonim.timespan.core.ui.theme.TimespanTheme
+import com.sabonim.timespan.core.ui.theme.isAppInDarkTheme
+import com.sabonim.timespan.core.ui.catchReporting
+import com.sabonim.timespan.data.settings.ThemeMode
+import com.sabonim.timespan.feature.navigation.TimespanNavHost
 import com.sabonim.timespan.resources.Res
-import com.sabonim.timespan.resources.play_bold
-import com.sabonim.timespan.resources.play_regular
-import org.jetbrains.compose.resources.Font
+import com.sabonim.timespan.resources.error_load_failed
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getString
 
-/** Экран проб блока 0: надпись нашим шрифтом и четыре кнопки. */
+private data class RootState(val themeMode: ThemeMode, val onboardingDone: Boolean)
+
+/**
+ * Корень приложения (на Android — MainActivity и TimespanRoot): части приложения, язык, тема,
+ * сообщения снизу экрана и переходы между экранами.
+ */
 @Composable
-fun App(probes: ProbeActions) {
-    // Шрифт — kotlinlang.org/docs/multiplatform/compose-multiplatform-resources-usage.html
-    val play = FontFamily(
-        Font(Res.font.play_regular, FontWeight.Normal),
-        Font(Res.font.play_bold, FontWeight.Bold),
-    )
-    MaterialTheme {
-        Surface(Modifier.fillMaxSize()) {
-            Column(
-                Modifier.safeDrawingPadding().padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+fun App(container: AppContainer) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(container, lifecycle) {
+        container.foreground.start(lifecycle)
+        container.start()
+        onDispose { }
+    }
+    val language by LanguageController.language.collectAsStateWithLifecycle()
+    // Язык меняется — весь экран перерисовывается на новом (Language.kt)
+    LocalAppLocale.Provider(language.tag.ifEmpty { null }) {
+        key(language) {
+            CompositionLocalProvider(
+                LocalAppContainer provides container,
+                LocalClock provides container.clock,
+                LocalIconsDir provides container.iconStore.dir,
+                LocalLayoutDirection provides appLayoutDirection(),
             ) {
-                Text("Timespan", fontFamily = play, fontWeight = FontWeight.Bold, fontSize = 40.sp)
-                Text("Проба конвейера · ${formatClock(3725)}", fontFamily = play, fontSize = 18.sp)
-                Spacer(Modifier.height(12.dp))
-                ProbeButton("1. Уведомление через 10 с", play) { probes.scheduleNotification() }
-                ProbeButton("2. Таймер на экране блокировки", play) { probes.startLiveActivity() }
-                ProbeButton("3. Будильник через 1 мин", play) { probes.scheduleAlarm() }
-                ProbeButton("4. Шум вкл / выкл", play) { probes.toggleNoise() }
-                Spacer(Modifier.height(12.dp))
-                Text(probeStatus.value, fontFamily = play, fontSize = 18.sp)
+                Root(container)
             }
         }
     }
 }
 
 @Composable
-private fun ProbeButton(label: String, font: FontFamily, onClick: () -> Unit) {
-    Button(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
-        Text(label, fontFamily = font, fontSize = 18.sp)
+private fun Root(container: AppContainer) {
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    // Слушаем сообщения с самого начала, ещё до загрузки настроек
+    ObserveEvents(container.messages.messages) { message ->
+        scope.launch { snackbar.showSnackbar(getString(message.text, *message.args.toTypedArray())) }
+    }
+    val stateFlow = remember(container) {
+        combine(container.settings.settings, container.activities.observeHasAny()) { s, hasAny -> RootState(s.themeMode, hasAny) }
+            // Не смогли прочитать БД — всё равно показываем приложение; сбой уже на экране
+            .catchReporting(container.messages, Res.string.error_load_failed, RootState(ThemeMode.SYSTEM, onboardingDone = true))
+    }
+    val loaded by stateFlow.collectAsStateWithLifecycle(null)
+    val state = loaded ?: return
+    val dark = isAppInDarkTheme(state.themeMode)
+    CompositionLocalProvider(LocalDarkTheme provides dark) {
+        TimespanTheme(darkTheme = dark) {
+            // Surface задаёт цвет текста по теме для всех экранов, включая онбординг
+            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                Box(Modifier.fillMaxSize()) {
+                    // Стартовый экран выбирается один раз: дальше переходы делает NavHost
+                    val onboardingDone = remember { state.onboardingDone }
+                    TimespanNavHost(onboardingDone = onboardingDone)
+                    SnackbarHost(
+                        snackbar,
+                        Modifier
+                            .align(Alignment.BottomCenter)
+                            .navigationBarsPadding(),
+                    ) { data -> ConsoleMessage(data.visuals.message) }
+                }
+            }
+        }
     }
 }

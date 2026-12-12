@@ -36,3 +36,10 @@ fun createDatabase(): TimespanDatabase =
 /** Настройки (DataStore). Открывать один раз на всё приложение. */
 fun createSettingsDataStore(): DataStore<Preferences> =
     createSettingsDataStore { (documentsDir() + "/settings.preferences_pb").toPath() }
+
+/** Части приложения на файлах iPhone: БД, настройки и картинки дел — в «Документах» приложения. */
+fun createAppContainer(): com.sabonim.timespan.AppContainer = com.sabonim.timespan.AppContainer(
+    db = createDatabase(),
+    dataStore = createSettingsDataStore(),
+    filesDir = (documentsDir() + "/files").toPath(),
+)
