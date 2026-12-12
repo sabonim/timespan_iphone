@@ -56,7 +56,7 @@ class DateFormatterTest {
     }
 
     @Test
-    fun `russian short months are three letters, in the case the day asks for`() {
+    fun `russian short months are three letters - in the case the day asks for`() {
         // Язык даёт «нояб.», «сент.», «февр.» — в карте года месяцы по три буквы, в датах так же
         assertEquals("16\u00A0ноя – 22\u00A0ноя", DateFormatter.weekRange(LocalDate.parse("2026-11-16"), LocalDate.parse("2026-11-22"), ru))
         assertEquals("28\u00A0сен – 4\u00A0окт", DateFormatter.weekRange(LocalDate.parse("2026-09-28"), LocalDate.parse("2026-10-04"), ru))
@@ -75,7 +75,7 @@ class DateFormatterTest {
     }
 
     @Test
-    fun `a run of days names the month once, wherever the language puts the day`() {
+    fun `a run of days names the month once - wherever the language puts the day`() {
         val first = LocalDate.parse("2026-10-01")
         assertEquals("1–24 октября", DateFormatter.dayRange(first, LocalDate.parse("2026-10-24"), ru))
         assertEquals("October 1–24", DateFormatter.dayRange(first, LocalDate.parse("2026-10-24"), AppLocale.US))
@@ -94,7 +94,7 @@ class DateFormatterTest {
     }
 
     @Test
-    fun `japanese dates read as in Japan, ranges with a wave dash`() {
+    fun `japanese dates read as in Japan - ranges with a wave dash`() {
         val ja = AppLocale.forLanguageTag("ja")
         val first = LocalDate.parse("2026-10-01")
         assertEquals("11月23日(月)", DateFormatter.dayHeaderShort(LocalDate.parse("2026-11-23"), ja))
@@ -110,7 +110,7 @@ class DateFormatterTest {
     }
 
     @Test
-    fun `korean dates read as in Korea, ranges with a tilde`() {
+    fun `korean dates read as in Korea - ranges with a tilde`() {
         val ko = AppLocale.forLanguageTag("ko")
         val first = LocalDate.parse("2026-10-01")
         assertEquals("2026년 11월", DateFormatter.month(YearMonth(2026, 11), ko))

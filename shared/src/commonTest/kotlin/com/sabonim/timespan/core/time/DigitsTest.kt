@@ -11,7 +11,7 @@ class DigitsTest {
     private val arabic = AppLocale.forLanguageTag("ar")
 
     @Test
-    fun `arabic writes eastern arabic digits, other languages keep 0-9`() {
+    fun `arabic writes eastern arabic digits - other languages keep 0-9`() {
         assertEquals("٢٠٢٦", Digits.of(2026, arabic))
         assertEquals("2026", Digits.of(2026, AppLocale.ENGLISH))
         assertEquals("2026", Digits.of(2026, AppLocale.forLanguageTag("ru")))

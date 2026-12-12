@@ -61,7 +61,7 @@ class WeekRulesTest {
     }
 
     @Test
-    fun `chosen day is stored, nothing stored means the language`() = runTest {
+    fun `chosen day is stored - nothing stored means the language`() = runTest {
         TestEnvironment().use { env ->
             assertNull(env.settings.current().weekStart)
             env.settings.setWeekStart(DayOfWeek.WEDNESDAY)
@@ -70,7 +70,7 @@ class WeekRulesTest {
     }
 
     @Test
-    fun `an unknown stored day falls back to the language, no crash`() = runTest {
+    fun `an unknown stored day falls back to the language - no crash`() = runTest {
         TestEnvironment().use { env ->
             env.dataStore.edit { it[stringPreferencesKey("week_start")] = "FUNDAY" }
             assertNull(env.settings.current().weekStart)

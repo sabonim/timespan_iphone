@@ -42,7 +42,7 @@ class DurationFormatterTest {
     }
 
     @Test
-    fun `two lines for the day ring - hours big, minutes below`() {
+    fun `two lines for the day ring - hours big - minutes below`() {
         assertEquals("18ч" to "1мин", DurationFormatter.wordsTwoLines(ru, (18 * 60 + 1).minutes))
         // Без часов или без минут — одна строка
         assertEquals("2ч" to null, DurationFormatter.wordsTwoLines(ru, 2.hours))
@@ -50,7 +50,7 @@ class DurationFormatterTest {
     }
 
     @Test
-    fun `thai monospace figures drop the dot of hours, words keep it`() {
+    fun `thai monospace figures drop the dot of hours - words keep it`() {
         val words = DurationFormatter.words(th, (7 * 60 + 45).minutes)
         assertEquals("7⁠ชม. 45⁠นาที", words)
         assertEquals("7⁠ชม 45⁠นาที", DurationFormatter.mono(words, AppLocale.forLanguageTag("th")))
@@ -65,7 +65,7 @@ class DurationFormatterTest {
     }
 
     @Test
-    fun `countdown rounds seconds up - starts at full length, shows zero only at the end`() {
+    fun `countdown rounds seconds up - starts at full length - shows zero only at the end`() {
         assertEquals("25:00", DurationFormatter.countdown(25.minutes, AppLocale.ENGLISH))
         assertEquals("25:00", DurationFormatter.countdown(24.minutes + 59.seconds + 1.milliseconds, AppLocale.ENGLISH))
         assertEquals("00:01", DurationFormatter.countdown(1.milliseconds, AppLocale.ENGLISH))
