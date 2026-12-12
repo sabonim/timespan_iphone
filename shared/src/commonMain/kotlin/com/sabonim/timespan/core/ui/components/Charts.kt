@@ -119,8 +119,8 @@ private fun DrawScope.piece(arc: DonutArc, u: Float): Path {
     }
     val from = arc.from
     val to = arc.to
-    val degFrom = Math.toDegrees(from.toDouble()).toFloat() - QUARTER_DEG
-    val sweep = Math.toDegrees((to - from).toDouble()).toFloat()
+    val degFrom = toDegrees(from.toDouble()).toFloat() - QUARTER_DEG
+    val sweep = toDegrees((to - from).toDouble()).toFloat()
     return Path().apply {
         arcTo(Rect(center, outer), degFrom, sweep, forceMoveTo = true)
         arcTo(Rect(center, inner), degFrom + sweep, -sweep, forceMoveTo = false)
@@ -144,7 +144,7 @@ private const val DONUT_CORNER = 6f
 private const val DONUT_HOLE_TEXT = 128f
 private const val SHADE_DROP = 3f
 private const val MIN_PIECE = 0.004f
-private const val FULL_RAD = (2 * Math.PI).toFloat()
+private const val FULL_RAD = (2 * kotlin.math.PI).toFloat()
 private const val WHOLE_EPS = 1e-4f
 private const val QUARTER_DEG = 90f
 

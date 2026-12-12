@@ -41,3 +41,8 @@ inline fun DrawScope.mirroredInRtl(block: DrawScope.() -> Unit) {
 
 /** Знак горизонтального сдвига пальца «к концу строки»: вправо при слева-направо, влево при справа-налево. */
 fun LayoutDirection.towardEnd(dx: Float): Float = if (this == LayoutDirection.Rtl) -dx else dx
+
+/** Градусы из радиан и обратно (в общем коде Kotlin нет `Math.toDegrees` Java). */
+internal fun toDegrees(radians: Double): Double = radians * 180.0 / kotlin.math.PI
+
+internal fun toRadians(degrees: Double): Double = degrees * kotlin.math.PI / 180.0

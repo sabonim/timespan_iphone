@@ -309,7 +309,7 @@ private fun Drum(digit: Int, base: Int, countingDown: Boolean, accent: Boolean) 
         val v = roll.value
         val first = floor(v).toInt() - 2
         for (n in first..first + 4) {
-            val layout = layouts[Math.floorMod(n, base)]
+            val layout = layouts[(n).mod(base)]
             val y = size.height / 2 + (v - n) * line - layout.size.height / 2
             drawText(layout, topLeft = Offset((size.width - layout.size.width) / 2, y))
         }
@@ -596,7 +596,7 @@ private fun DrawScope.worm(head: Float, r1: Float, r2: Float, length: Float, sol
 
 /** Точка на окружности радиуса [r] под углом [degrees] от «12». */
 private fun DrawScope.at(degrees: Float, r: Float): Offset {
-    val a = Math.toRadians(degrees.toDouble())
+    val a = toRadians(degrees.toDouble())
     return Offset(center.x + r * kotlin.math.sin(a).toFloat(), center.y - r * kotlin.math.cos(a).toFloat())
 }
 
@@ -749,7 +749,7 @@ fun ClockBody(
 }
 
 private fun DrawScope.clockHand(degrees: Float, tail: Float, length: Float, width: Float, color: Color) {
-    val a = Math.toRadians(degrees.toDouble())
+    val a = toRadians(degrees.toDouble())
     val dir = Offset(cos(a).toFloat(), sin(a).toFloat())
     drawLine(color, center - dir * tail, center + dir * length, strokeWidth = width, cap = StrokeCap.Round)
 }
@@ -797,7 +797,7 @@ fun GlowRing(fraction: Float, modifier: Modifier = Modifier, spinning: Boolean =
             ) {
                 val k = size.minDimension / RING_WELL * RING_ART / RING_DESIGN
                 for (i in 0 until 60) {
-                    val a = Math.toRadians(i * 6.0 - 90)
+                    val a = toRadians(i * 6.0 - 90)
                     val dir = Offset(cos(a).toFloat(), sin(a).toFloat())
                     drawLine(c.ringTick, center + dir * (125 * k), center + dir * (155 * k), strokeWidth = 2 * k, cap = StrokeCap.Round)
                 }
@@ -827,7 +827,7 @@ fun GlowRing(fraction: Float, modifier: Modifier = Modifier, spinning: Boolean =
                         )
                     }
                 }
-                val end = Math.toRadians((sweep - QUARTER).toDouble())
+                val end = toRadians((sweep - QUARTER).toDouble())
                 val dot = center + Offset(cos(end).toFloat(), sin(end).toFloat()) * arcR
                 GLOW.forEach { (wide, alpha) -> drawCircle(c.amber600, 6 * k * wide, dot, alpha = alpha) }
             }

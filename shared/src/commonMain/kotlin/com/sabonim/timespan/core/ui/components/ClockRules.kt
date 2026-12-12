@@ -123,9 +123,9 @@ internal object DrumRoll {
      * чем на одну (смена фазы помодоро, первое появление) — null: встать сразу.
      */
     fun next(position: Int, digit: Int, base: Int, countingDown: Boolean): Int? {
-        val current = Math.floorMod(position, base)
+        val current = (position).mod(base)
         if (current == digit) return position
-        val step = if (countingDown) -Math.floorMod(current - digit, base) else Math.floorMod(digit - current, base)
+        val step = if (countingDown) -(current - digit).mod(base) else (digit - current).mod(base)
         return if (step == 1 || step == -1) position + step else null
     }
 
