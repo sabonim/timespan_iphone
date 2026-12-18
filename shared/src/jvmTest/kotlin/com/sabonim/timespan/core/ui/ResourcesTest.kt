@@ -8,6 +8,7 @@ import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.minutes
@@ -107,6 +108,53 @@ class ResourcesTest {
         }
         assertNotNull(IconPack.find(ActivityIcon.DEFAULT.key))
         assertNotNull(IconPack.find("tomato"))
+    }
+
+    // Skia (им Compose рисует SVG на iPhone) красит чёрным градиент «по размеру фигуры»
+    // на <ellipse> и на прямой линии без высоты или ширины (найдено на телефоне 18.12.2026,
+    // проверено отрисовкой всех иконок тем же Skia). Такие овалы рисуем через <path>,
+    // ручки — <rect>. Овал одного цвета или с градиентом в координатах картинки
+    // (gradientUnits="userSpaceOnUse") Skia рисует правильно.
+    @Test
+    fun `pack icons avoid shapes Skia paints black`() {
+        val ellipseInGroup = Regex("""(<g[^>]*>)(?:(?!</g>).)*<ellipse""", RegexOption.DOT_MATCHES_ALL)
+        IconPack.entries.forEach { icon ->
+            val svg = File(resources, "files/${IconPack.DIR}/${icon.key}.svg").readText()
+            // градиент «по размеру фигуры»: url(#…), у которого нет userSpaceOnUse
+            fun boxGradient(tag: String): String? =
+                Regex("""url\(#([^)]+)\)""").findAll(tag).map { it.groupValues[1] }.firstOrNull { id ->
+                    !Regex("""<linearGradient id="$id"[^>]*>""").find(svg)?.value.orEmpty().contains("userSpaceOnUse")
+                }
+            Regex("<ellipse[^>]*>").findAll(svg).forEach {
+                assertEquals(null, boxGradient(it.value), "${icon.key}: <ellipse> with gradient")
+            }
+            ellipseInGroup.findAll(svg).forEach {
+                assertEquals(null, boxGradient(it.groupValues[1]), "${icon.key}: <ellipse> in a gradient group")
+            }
+            Regex("<path[^>]*>").findAll(svg).map { it.value }
+                .filter { it.contains("stroke=\"url(#") && isFlatLine(it) }
+                .forEach { assertEquals(null, boxGradient(it), "${icon.key}: straight line with gradient") }
+        }
+    }
+
+    // Путь только из отрезков (M, L, H, V), у которого нет высоты или нет ширины.
+    private fun isFlatLine(path: String): Boolean {
+        val d = Regex("""\sd="([^"]*)"""").find(path)?.groupValues?.get(1) ?: return false
+        if (!Regex("""[MmLlHhVv\d.,\s-]+""").matches(d)) return false
+        var x = 0.0; var y = 0.0
+        val xs = mutableListOf<Double>(); val ys = mutableListOf<Double>()
+        Regex("""([MmLlHhVv])([^MmLlHhVv]*)""").findAll(d).forEach { m ->
+            val n = Regex("""-?[\d.]+""").findAll(m.groupValues[2]).map { it.value.toDouble() }.toList()
+            when (m.groupValues[1]) {
+                "M", "L" -> n.chunked(2).forEach { (a, b) -> x = a; y = b; xs += x; ys += y }
+                "m", "l" -> n.chunked(2).forEach { (a, b) -> x += a; y += b; xs += x; ys += y }
+                "H" -> n.forEach { x = it; xs += x; ys += y }
+                "h" -> n.forEach { x += it; xs += x; ys += y }
+                "V" -> n.forEach { y = it; xs += x; ys += y }
+                "v" -> n.forEach { y += it; xs += x; ys += y }
+            }
+        }
+        return xs.isNotEmpty() && (xs.max() == xs.min() || ys.max() == ys.min())
     }
 
     @Test
