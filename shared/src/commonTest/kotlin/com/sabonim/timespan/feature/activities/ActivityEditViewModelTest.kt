@@ -16,6 +16,9 @@ import com.sabonim.timespan.testing.MainDispatcher
 import com.sabonim.timespan.testing.TestEnvironment
 import com.sabonim.timespan.testing.awaitReal
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -58,15 +61,24 @@ class ActivityEditViewModelTest {
     private fun photo(): PickedPhoto = PickedPhoto { Base64.decode(PHOTO_PNG) }
 
     @Test
+    fun `photo that cannot be read is reported - the window does not hang`() = runTest {
+        val vm = vm(route(ActivityEditViewModel.NEW))
+        vm.pickPhoto(PickedPhoto { throw IOException("gallery failed") })
+        awaitReal { while (vm.state.value.photo != null) delay(20) }
+        assertNull(vm.state.value.photo)
+    }
+
+    @Test
     fun `photo - crop and the square goes into the draft as a picture file`() = runTest {
         val vm = vm(route(ActivityEditViewModel.NEW))
         vm.pickPhoto(photo())
-        val opened = awaitReal { vm.state.first { it.photo?.photo != null } }
+        // Первая картинка в симуляторе на GitHub загружает UIKit — дольше обычных 5 секунд
+        val opened = withContext(Dispatchers.Default) { withTimeout(30_000) { vm.state.first { it.photo?.photo != null } } }
         assertEquals(300, opened.photo!!.photo!!.width)
         assertEquals(200, opened.photo.photo.height)
         assertFalse(vm.state.value.canSave) // пока окно обрезки открыто, сохранить нельзя — выбор потерялся бы
         vm.confirmPhoto(CropSquare(50f, 0f, 200f))
-        val state = awaitReal { vm.state.first { it.photo == null && !it.iconBusy } }
+        val state = withContext(Dispatchers.Default) { withTimeout(30_000) { vm.state.first { it.photo == null && !it.iconBusy } } }
         val icon = state.draft.icon as ActivityIcon.Photo
         assertTrue(systemFileSystem.exists(env.iconStore.dir / icon.fileName))
     }
