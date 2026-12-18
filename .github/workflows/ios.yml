@@ -89,6 +89,14 @@ jobs:
           xcrun simctl launch "$UDID" com.sabonim.timespan
           sleep 10
           xcrun simctl io "$UDID" screenshot screenshot.png
+          # Экраны блока 3 — приложение открывается сразу на них (параметр -timespanDemo, SystemUi.kt);
+          # параметры после id приложения simctl передаёт ему (xcrun simctl help launch)
+          for screen in settings activities; do
+            xcrun simctl terminate "$UDID" com.sabonim.timespan || true
+            xcrun simctl launch "$UDID" com.sabonim.timespan -timespanDemo "$screen"
+            sleep 8
+            xcrun simctl io "$UDID" screenshot "screenshot-$screen.png"
+          done
 
       - name: Выгрузить снимок
         id: png
@@ -97,6 +105,14 @@ jobs:
         with:
           path: screenshot.png
           archive: false
+          retention-days: 30
+
+      - name: Выгрузить снимки экранов блока 3
+        if: steps.shot.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: screens
+          path: screenshot-*.png
           retention-days: 30
 
       - name: Ссылки

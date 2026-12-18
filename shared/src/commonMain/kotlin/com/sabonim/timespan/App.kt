@@ -10,6 +10,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
@@ -33,6 +34,7 @@ import com.sabonim.timespan.core.ui.theme.isAppInDarkTheme
 import com.sabonim.timespan.core.ui.catchReporting
 import com.sabonim.timespan.data.settings.ThemeMode
 import com.sabonim.timespan.feature.navigation.TimespanNavHost
+import com.sabonim.timespan.platform.system.applyWindowTheme
 import com.sabonim.timespan.resources.Res
 import com.sabonim.timespan.resources.error_load_failed
 import kotlinx.coroutines.flow.combine
@@ -84,6 +86,8 @@ private fun Root(container: AppContainer) {
     }
     val loaded by stateFlow.collectAsStateWithLifecycle(null)
     val state = loaded ?: return
+    // Значки строки состояния и системные окна — в теме приложения, а не телефона
+    LaunchedEffect(state.themeMode) { applyWindowTheme(state.themeMode) }
     val dark = isAppInDarkTheme(state.themeMode)
     CompositionLocalProvider(LocalDarkTheme provides dark) {
         TimespanTheme(darkTheme = dark) {

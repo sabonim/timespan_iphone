@@ -1,11 +1,17 @@
 package com.sabonim.timespan.feature.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.sabonim.timespan.feature.activities.ActivitiesRoute
+import com.sabonim.timespan.feature.activities.ActivityEditRoute
+import com.sabonim.timespan.feature.activities.ActivityEditViewModel
 import com.sabonim.timespan.feature.onboarding.OnboardingRoute
+import com.sabonim.timespan.feature.settings.SettingsRoute
 import com.sabonim.timespan.feature.tracker.TrackerRoute
+import com.sabonim.timespan.platform.system.demoScreen
 import kotlinx.serialization.Serializable
 
 /**
@@ -17,18 +23,40 @@ object Destinations {
     @Serializable data object Onboarding
 
     @Serializable data object Tracker
+
+    @Serializable data object Settings
+
+    @Serializable data object Activities
+
+    /**
+     * [activityId] = [NEW] — новая активность. Имя поля — ключ, под которым карточка
+     * читает аргумент (ActivityEditViewModel.ARG_ID).
+     */
+    @Serializable data class ActivityEdit(val activityId: Long) {
+        companion object {
+            const val NEW = ActivityEditViewModel.NEW
+        }
+    }
 }
 
 /**
- * Блок 2: онбординг и главный экран. Настройки, статистика, помодоро и карточка дела
- * переносятся в блоках 3, 4 и 6 — до тех пор их клавиши на главном экране ничего не открывают.
+ * Блоки 2–3: онбординг, главный экран, настройки и дела. Статистика и помодоро переносятся
+ * в блоках 4 и 6 — до тех пор их клавиши на главном экране ничего не открывают.
  */
 @Composable
 fun TimespanNavHost(onboardingDone: Boolean) {
     val nav = rememberNavController()
+    // Снимки экранов в симуляторе на GitHub открывают нужный экран сразу (demoScreen)
+    val start: Any = remember {
+        when (demoScreen()) {
+            "settings" -> Destinations.Settings
+            "activities" -> Destinations.Activities
+            else -> if (onboardingDone) Destinations.Tracker else Destinations.Onboarding
+        }
+    }
     NavHost(
         navController = nav,
-        startDestination = if (onboardingDone) Destinations.Tracker else Destinations.Onboarding,
+        startDestination = start,
     ) {
         composable<Destinations.Onboarding> {
             OnboardingRoute(
@@ -41,11 +69,27 @@ fun TimespanNavHost(onboardingDone: Boolean) {
         }
         composable<Destinations.Tracker> {
             TrackerRoute(
-                onOpenSettings = {},
+                onOpenSettings = { nav.navigate(Destinations.Settings) },
                 onOpenStats = {},
                 onOpenPomodoro = {},
-                onEditActivity = {},
+                onEditActivity = { nav.navigate(Destinations.ActivityEdit(it)) },
             )
+        }
+        composable<Destinations.Settings> {
+            SettingsRoute(
+                onBack = { nav.popBackStack() },
+                onOpenActivities = { nav.navigate(Destinations.Activities) },
+            )
+        }
+        composable<Destinations.Activities> {
+            ActivitiesRoute(
+                onBack = { nav.popBackStack() },
+                onEdit = { nav.navigate(Destinations.ActivityEdit(it)) },
+                onCreate = { nav.navigate(Destinations.ActivityEdit(Destinations.ActivityEdit.NEW)) },
+            )
+        }
+        composable<Destinations.ActivityEdit> {
+            ActivityEditRoute(onDone = { nav.popBackStack() })
         }
     }
 }
