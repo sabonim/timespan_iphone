@@ -1,6 +1,7 @@
 package com.sabonim.timespan.feature.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -9,7 +10,10 @@ import com.sabonim.timespan.feature.activities.ActivitiesRoute
 import com.sabonim.timespan.feature.activities.ActivityEditRoute
 import com.sabonim.timespan.feature.activities.ActivityEditViewModel
 import com.sabonim.timespan.feature.onboarding.OnboardingRoute
+import com.sabonim.timespan.core.ui.LocalAppContainer
 import com.sabonim.timespan.feature.settings.SettingsRoute
+import com.sabonim.timespan.feature.stats.DemoStats
+import com.sabonim.timespan.feature.stats.StatsRoute
 import com.sabonim.timespan.feature.tracker.TrackerRoute
 import com.sabonim.timespan.platform.system.demoScreen
 import kotlinx.serialization.Serializable
@@ -28,6 +32,8 @@ object Destinations {
 
     @Serializable data object Activities
 
+    @Serializable data object Stats
+
     /**
      * [activityId] = [NEW] — новая активность. Имя поля — ключ, под которым карточка
      * читает аргумент (ActivityEditViewModel.ARG_ID).
@@ -40,20 +46,25 @@ object Destinations {
 }
 
 /**
- * Блоки 2–3: онбординг, главный экран, настройки и дела. Статистика и помодоро переносятся
- * в блоках 4 и 6 — до тех пор их клавиши на главном экране ничего не открывают.
+ * Блоки 2–4: онбординг, главный экран, настройки, дела и статистика. Помодоро переносится
+ * в блоке 6 — до тех пор его клавиша на главном экране ничего не открывает.
  */
 @Composable
 fun TimespanNavHost(onboardingDone: Boolean) {
     val nav = rememberNavController()
     // Снимки экранов в симуляторе на GitHub открывают нужный экран сразу (demoScreen)
+    val demo = remember { demoScreen() }
     val start: Any = remember {
-        when (demoScreen()) {
+        when (demo) {
             "settings" -> Destinations.Settings
             "activities" -> Destinations.Activities
+            "stats" -> Destinations.Stats
             else -> if (onboardingDone) Destinations.Tracker else Destinations.Onboarding
         }
     }
+    // Статистике на снимке нужна история — выдуманная, и только если своей нет (DemoStats)
+    val container = LocalAppContainer.current
+    if (demo == "stats") LaunchedEffect(Unit) { DemoStats.seed(container) }
     NavHost(
         navController = nav,
         startDestination = start,
@@ -70,7 +81,7 @@ fun TimespanNavHost(onboardingDone: Boolean) {
         composable<Destinations.Tracker> {
             TrackerRoute(
                 onOpenSettings = { nav.navigate(Destinations.Settings) },
-                onOpenStats = {},
+                onOpenStats = { nav.navigate(Destinations.Stats) },
                 onOpenPomodoro = {},
                 onEditActivity = { nav.navigate(Destinations.ActivityEdit(it)) },
             )
@@ -87,6 +98,9 @@ fun TimespanNavHost(onboardingDone: Boolean) {
                 onEdit = { nav.navigate(Destinations.ActivityEdit(it)) },
                 onCreate = { nav.navigate(Destinations.ActivityEdit(Destinations.ActivityEdit.NEW)) },
             )
+        }
+        composable<Destinations.Stats> {
+            StatsRoute(onBack = { nav.popBackStack() })
         }
         composable<Destinations.ActivityEdit> {
             ActivityEditRoute(onDone = { nav.popBackStack() })

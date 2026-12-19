@@ -108,6 +108,9 @@ val Duration.isZero: Boolean get() = this == Duration.ZERO
 
 fun instantOfEpochMilli(ms: Long): Instant = Instant.fromEpochMilliseconds(ms)
 
+/** Начало минуты (как `instant.truncatedTo(ChronoUnit.MINUTES)`); до 1970 — тоже вниз. */
+fun Instant.truncatedToMinutes(): Instant = Instant.fromEpochSeconds(epochSeconds.floorDiv(60L) * 60L)
+
 /**
  * Все моменты с временем на циферблате [this] в поясе [zone], по порядку (как пара
  * `withEarlierOffsetAtOverlap` / `withLaterOffsetAtOverlap` у `ZonedDateTime`): при переводе
