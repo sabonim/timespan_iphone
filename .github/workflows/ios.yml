@@ -48,7 +48,9 @@ jobs:
 
       - name: Тесты
         id: tests
-        run: ./gradlew :shared:jvmTest :shared:iosSimulatorArm64Test --console=plain --continue
+        run: |
+          set -o pipefail
+          ./gradlew :shared:jvmTest :shared:iosSimulatorArm64Test --console=plain --continue 2>&1 | tee gradle-tests.log
 
       # failure() — шаг идёт, когда предыдущий упал (docs.github.com/en/actions/reference/workflows-and-actions/expressions)
       - name: Упавшие тесты — заметками сборки

@@ -20,5 +20,14 @@ for path in sorted(glob.glob("shared/build/test-results/*/*.xml")):
             message = clean(bad.get("message") or bad.text or "", 600)
             print(f"::error title={title}::{message}")
             shown += 1
+# Код не собрался — строки компилятора «e: файл:строка:столбец текст» из журнала шага
+try:
+    with open("gradle-tests.log", encoding="utf-8", errors="replace") as log:
+        for line in log:
+            if line.startswith("e: ") and shown < 20:
+                print(f"::error title=Компилятор::{clean(line[3:].split('timespan/')[-1], 600)}")
+                shown += 1
+except FileNotFoundError:
+    pass
 if shown == 0:
     print("::error title=Тесты::упали, но отчётов о тестах нет (сбой сборки тестов?)")

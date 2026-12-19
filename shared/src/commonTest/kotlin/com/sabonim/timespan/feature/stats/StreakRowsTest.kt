@@ -14,7 +14,7 @@ class StreakRowsTest {
     private val now = at("2026-11-21T18:00")
 
     @Test
-    fun `a row per activity in the main screen order, each with its own streak and lamps`() {
+    fun `a row per activity in the main screen order - each with its own streak and lamps`() {
         val later = activity(1, streak = true).copy(sortOrder = 2)
         val earlier = activity(2, streak = true).copy(sortOrder = 1)
         val sessions = listOf(

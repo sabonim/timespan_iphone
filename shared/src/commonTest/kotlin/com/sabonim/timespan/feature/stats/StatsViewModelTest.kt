@@ -121,7 +121,7 @@ class StatsViewModelTest {
     }
 
     @Test
-    fun `feed groups sessions by logical day, newest first`() = runTest {
+    fun `feed groups sessions by logical day - newest first`() = runTest {
         threeDays()
         val vm = vm()
         backgroundScope.launch { vm.feed.collect {} }
@@ -134,7 +134,7 @@ class StatsViewModelTest {
     }
 
     @Test
-    fun `timeline finds a session by time, even one that started days before its logical day`() = runTest {
+    fun `timeline finds a session by time - even one that started days before its logical day`() = runTest {
         work = env.activities.createAll(listOf(env.draft("💼"))).single()
         env.clock.set(env.at("2026-10-06T08:00"))
         env.tracking.switchTo(work)
@@ -146,7 +146,7 @@ class StatsViewModelTest {
     }
 
     @Test
-    fun `timeline - a session recorded far west is still found, old ones are not`() = runTest {
+    fun `timeline - a session recorded far west is still found - old ones are not`() = runTest {
         val ids = env.activities.createAll(listOf(env.draft("💼"), env.draft("🚶"), env.draft("🛋")))
         work = ids[0]
         val walk = ids[1]
@@ -203,7 +203,7 @@ class StatsViewModelTest {
     }
 
     @Test
-    fun `back returns step by step to where the day and the activity were opened from, even after process death`() = runTest {
+    fun `back returns step by step to where the day and the activity were opened from - even after process death`() = runTest {
         threeDays()
         val saved = SavedStateHandle()
         val first = vm(saved)
@@ -277,7 +277,7 @@ class StatsViewModelTest {
     }
 
     @Test
-    fun `streaks - only activities with the switch, archived ones leave, a switch turned on joins`() = runTest {
+    fun `streaks - only activities with the switch - archived ones leave - a switch turned on joins`() = runTest {
         val ids = env.activities.createAll(
             listOf(env.draft("🏃").copy(tracksStreak = true), env.draft("💼"), env.draft("🎸").copy(tracksStreak = true), env.draft("📚").copy(tracksStreak = true)),
         )
@@ -301,7 +301,7 @@ class StatsViewModelTest {
     }
 
     @Test
-    fun `the history of one activity - all its sessions with the running one, and the first day of all history`() = runTest {
+    fun `the history of one activity - all its sessions with the running one - and the first day of all history`() = runTest {
         threeDays()
         val vm = vm()
         val mine = awaitReal { vm.observeActivitySessions(work).first() }!!
@@ -400,7 +400,7 @@ class StatsViewModelTest {
     }
 
     @Test
-    fun `insert into a piece of a days-long activity lands in that day, not near its start or end`() = runTest {
+    fun `insert into a piece of a days-long activity lands in that day - not near its start or end`() = runTest {
         val ids = env.activities.createAll(listOf(env.draft("💼"), env.draft("🍽️")))
         work = ids[0]
         val eat = ids[1]

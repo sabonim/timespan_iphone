@@ -25,7 +25,7 @@ class SleepAxisTest {
         axisLabels(checkNotNull(SleepStats.summary(nights.toList(), 7.hours)), AppLocale("ru"))
 
     @Test
-    fun `after midnight - 00, 08, 16`() {
+    fun `after midnight - 00 - 08 - 16`() {
         assertEquals(listOf("00:00", "08:00", "16:00"), labels(night("2026-11-20", "2026-11-20T00:30", "2026-11-20T15:00")))
     }
 
