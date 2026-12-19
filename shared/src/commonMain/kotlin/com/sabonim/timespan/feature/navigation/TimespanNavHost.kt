@@ -64,7 +64,9 @@ fun TimespanNavHost(onboardingDone: Boolean) {
     }
     // Статистике на снимке нужна история — выдуманная, и только если своей нет (DemoStats)
     val container = LocalAppContainer.current
-    if (demo == "stats") LaunchedEffect(Unit) { DemoStats.seed(container) }
+    if (demo == "stats") LaunchedEffect(Unit) {
+        DemoStats.seed(container.activities, container.stats, container.db.sessionDao(), container.tracking, container.clock)
+    }
     NavHost(
         navController = nav,
         startDestination = start,

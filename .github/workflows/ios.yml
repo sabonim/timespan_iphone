@@ -47,7 +47,13 @@ jobs:
         run: brew install xcodegen
 
       - name: Тесты
-        run: ./gradlew :shared:jvmTest :shared:iosSimulatorArm64Test --console=plain
+        id: tests
+        run: ./gradlew :shared:jvmTest :shared:iosSimulatorArm64Test --console=plain --continue
+
+      # failure() — шаг идёт, когда предыдущий упал (docs.github.com/en/actions/reference/workflows-and-actions/expressions)
+      - name: Упавшие тесты — заметками сборки
+        if: failure() && steps.tests.conclusion == 'failure'
+        run: python3 .github/scripts/failed_tests.py
 
       - name: Создать проект Xcode
         run: xcodegen generate --spec iosApp/project.yml

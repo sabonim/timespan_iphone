@@ -1,11 +1,15 @@
 package com.sabonim.timespan.feature.stats
 
-import com.sabonim.timespan.AppContainer
+import com.sabonim.timespan.core.time.AppClock
 import com.sabonim.timespan.core.time.minusDays
 import com.sabonim.timespan.core.time.toDate
 import com.sabonim.timespan.core.time.today
 import com.sabonim.timespan.core.time.toEpochDay
+import com.sabonim.timespan.data.db.dao.SessionDao
 import com.sabonim.timespan.data.db.entity.SessionEntity
+import com.sabonim.timespan.data.repo.ActivityRepository
+import com.sabonim.timespan.data.repo.StatsRepository
+import com.sabonim.timespan.domain.tracking.TrackingService
 import com.sabonim.timespan.domain.model.ActivityDraft
 import com.sabonim.timespan.domain.model.ActivityIcon
 import com.sabonim.timespan.resources.*
@@ -43,15 +47,15 @@ internal object DemoStats {
 
     private const val DAYS = 14
 
-    suspend fun seed(c: AppContainer) {
-        if (c.stats.observeFirstDay().first() != null) return
+    suspend fun seed(activities: ActivityRepository, stats: StatsRepository, sessionDao: SessionDao, tracking: TrackingService, clock: AppClock) {
+        if (stats.observeFirstDay().first() != null) return
         val drafts = ACTIVITIES.map {
             ActivityDraft(getString(it.name), ActivityIcon.Pack(it.pack), it.color, isSleep = it.sleep, needsSupport = false, tracksStreak = it.streak)
         }
-        val ids = ACTIVITIES.map { it.key }.zip(c.activities.createAll(drafts)).toMap()
-        val zone = c.clock.zone
-        val now = c.clock.instant()
-        val today = c.clock.today()
+        val ids = ACTIVITIES.map { it.key }.zip(activities.createAll(drafts)).toMap()
+        val zone = clock.zone
+        val now = clock.instant()
+        val today = clock.today()
         // Начала дел подряд: каждое кончается, где начинается следующее
         val starts = ArrayList<Pair<String, LocalDateTime>>()
         starts += "sleep" to today.minusDays(DAYS).atTime(LocalTime(23, 30))
@@ -67,7 +71,7 @@ internal object DemoStats {
         val moments = starts.map { (key, at) -> key to at.toInstant(zone) }.filter { it.second < now }
         moments.forEachIndexed { i, (key, start) ->
             val end = moments.getOrNull(i + 1)?.second
-            c.db.sessionDao().insert(
+            sessionDao.insert(
                 SessionEntity(
                     activityId = ids.getValue(key),
                     startMs = start.toEpochMilliseconds(),
@@ -78,6 +82,6 @@ internal object DemoStats {
             )
         }
         // Логические дни (сон накануне — в следующем дне) считает сам DayAssigner
-        c.tracking.recomputeAllDays()
+        tracking.recomputeAllDays()
     }
 }

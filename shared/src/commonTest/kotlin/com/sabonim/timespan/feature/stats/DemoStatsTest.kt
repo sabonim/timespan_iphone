@@ -1,6 +1,5 @@
 package com.sabonim.timespan.feature.stats
 
-import com.sabonim.timespan.AppContainer
 import com.sabonim.timespan.testing.TestEnvironment
 import com.sabonim.timespan.testing.awaitReal
 import kotlinx.coroutines.test.runTest
@@ -12,14 +11,13 @@ import kotlin.test.assertTrue
 /** Выдуманная история для снимка статистики: две недели подряд, без дыр, и только в пустом приложении. */
 class DemoStatsTest {
     private val env = TestEnvironment()
-    private val container = AppContainer(env.db, env.dataStore, env.dir, env.clock)
 
     @AfterTest
     fun tearDown() = env.close()
 
     @Test
     fun `an empty app gets two weeks of history without gaps - one session still running`() = runTest {
-        awaitReal { DemoStats.seed(container) }
+        awaitReal { DemoStats.seed(env.activities, env.stats, env.db.sessionDao(), env.tracking, env.clock) }
         val rows = awaitReal { env.sessions() }.sortedBy { it.startMs }
         assertTrue(rows.size > 100)
         assertEquals(1, rows.count { it.endMs == null })
@@ -31,7 +29,7 @@ class DemoStatsTest {
     fun `an app with its own history is left alone`() = runTest {
         val (work) = awaitReal { env.activities.createAll(listOf(env.draft("💼"))) }
         awaitReal { env.tracking.switchTo(work) }
-        awaitReal { DemoStats.seed(container) }
+        awaitReal { DemoStats.seed(env.activities, env.stats, env.db.sessionDao(), env.tracking, env.clock) }
         assertEquals(1, awaitReal { env.sessions() }.size)
     }
 }
