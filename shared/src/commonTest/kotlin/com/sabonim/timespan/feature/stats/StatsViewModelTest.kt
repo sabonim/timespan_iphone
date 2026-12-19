@@ -295,7 +295,8 @@ class StatsViewModelTest {
         assertEquals(listOf(ids[0]), first.sessions.map { it.activity.id })
 
         env.activities.edit(ids[1], { it.copy(tracksStreak = true) })
-        val joined = awaitReal { vm.streaks.first { h -> h?.activities?.any { it.id == ids[1] } == true } }!!
+        // Список дел и их история обновляются по отдельности: ждём обоих (на симуляторе iPhone история приходит позже)
+        val joined = awaitReal { vm.streaks.first { h -> h?.activities?.any { it.id == ids[1] } == true && h.sessions.any { it.activity.id == ids[1] } } }!!
         assertEquals(listOf(ids[0], ids[1], ids[3]), joined.activities.map { it.id })
         assertEquals(listOf(ids[0], ids[1], ids[1]), joined.sessions.map { it.activity.id })
     }
