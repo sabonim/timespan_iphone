@@ -308,9 +308,10 @@ class StatsViewModelTest {
         val mine = awaitReal { vm.observeActivitySessions(work).first() }!!
         assertEquals(listOf(work, work, work), mine.map { it.activity.id })
         assertNull(mine.last().session.end, "the last one is still running")
-        backgroundScope.launch { vm.firstDay.collect {} }
-        // Сон в 00:30 шестого — ещё логический день пятого
-        assertEquals(env.sessions().minOf { it.logicalDay }, awaitReal { vm.firstDay.first { it != null } }!!.toEpochDay())
+        // Сон в 00:30 шестого — ещё логический день пятого. Без фоновой подписки: first сам её держит
+        // (с ней на маке раз упала уборка после теста — CompletionHandlerException, 19.12.2026)
+        val first = awaitReal { vm.firstDay.first { it != null } }!!
+        assertEquals(awaitReal { env.sessions() }.minOf { it.logicalDay }, first.toEpochDay())
     }
 
     @Test
