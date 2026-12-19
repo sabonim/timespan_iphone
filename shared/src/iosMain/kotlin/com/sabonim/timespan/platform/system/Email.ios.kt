@@ -1,8 +1,15 @@
 package com.sabonim.timespan.platform.system
 
+import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.alloc
+import kotlinx.cinterop.memScoped
+import kotlinx.cinterop.ptr
+import kotlinx.cinterop.toKString
 import platform.Foundation.NSURL
 import platform.UIKit.UIApplication
 import platform.UIKit.UIDevice
+import platform.posix.uname
+import platform.posix.utsname
 
 /**
  * UIApplication.open(_:options:completionHandler:): «если ни одно приложение не умеет такую
@@ -23,8 +30,19 @@ private fun openUrl(url: String, done: (Boolean) -> Unit) {
     UIApplication.sharedApplication.openURL(nsUrl, options = emptyMap<Any?, Any>(), completionHandler = { ok -> done(ok) })
 }
 
-/** UIDevice.model («iPhone») и systemVersion (developer.apple.com/documentation/uikit/uidevice, прочитано 19.12.2026). */
+/**
+ * Модель — код вида «iPhone15,2», как Build.MODEL в Android-версии (AboutSection.kt там):
+ * поле machine из uname(3), «Machine hardware platform» (developer.apple.com/library/archive/
+ * documentation/System/Conceptual/ManPages_iPhoneOS/man3/uname.3.html, прочитано 19.12.2026).
+ * Не вышло — UIDevice.model («iPhone»). Версия — UIDevice.systemVersion
+ * (developer.apple.com/documentation/uikit/uidevice, прочитано 19.12.2026).
+ */
+@OptIn(ExperimentalForeignApi::class)
 actual fun deviceInfo(): Pair<String, String> {
     val device = UIDevice.currentDevice
-    return device.model to device.systemVersion
+    val machine = memScoped {
+        val info = alloc<utsname>()
+        if (uname(info.ptr) == 0) info.machine.toKString() else ""
+    }
+    return machine.ifBlank { device.model } to device.systemVersion
 }
