@@ -509,7 +509,7 @@
     <string name="about_contact_url">https://sneznaev.github.io/contact/</string>
     <string name="feedback_subject">Timespan %1$s — ความคิดเห็น</string>
     <!-- Внизу письма: модель телефона и версия Android — чтобы понять, где ошибка -->
-    <string name="feedback_body">\n\n—\nโทรศัพท์: %1$s\nAndroid %2$s</string>
+    <string name="feedback_body">\n\n—\nโทรศัพท์: %1$s\niOS %2$s</string>
     <string name="backup_about">ไฟล์ที่มีกิจกรรม ประวัติ โพโมโดโร และการตั้งค่าทั้งหมดของคุณ เก็บไว้ที่ไหนก็ได้ — ในโทรศัพท์หรือบนคลาวด์ ข้อมูลของคุณจะไม่ถูกส่งไปที่ใดเลย</string>
     <string name="backup_save">บันทึกลงไฟล์</string>
     <string name="backup_restore">กู้คืนจากไฟล์</string>

@@ -494,7 +494,7 @@
     <string name="about_contact_url">https://sneznaev.github.io/contact/</string>
     <string name="feedback_subject">Timespan %1$s — masukan</string>
     <!-- Внизу письма: модель телефона и версия Android — чтобы понять, где ошибка -->
-    <string name="feedback_body">\n\n—\nPonsel: %1$s\nAndroid %2$s</string>
+    <string name="feedback_body">\n\n—\nPonsel: %1$s\niOS %2$s</string>
     <string name="backup_about">File berisi semua aktivitas, riwayat, pomodoro, dan setelan Anda. Simpan di mana saja — di ponsel atau di cloud. Data Anda tidak pernah dikirim ke mana pun.</string>
     <string name="backup_save">Simpan ke file</string>
     <string name="backup_restore">Pulihkan dari file</string>

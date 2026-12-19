@@ -496,7 +496,7 @@
     <string name="about_contact_url">https://sneznaev.github.io/contact/</string>
     <string name="feedback_subject">Timespan %1$s — 의견</string>
     <!-- Внизу письма: модель телефона и версия Android — чтобы понять, где ошибка -->
-    <string name="feedback_body">\n\n—\n휴대전화: %1$s\nAndroid %2$s</string>
+    <string name="feedback_body">\n\n—\n휴대전화: %1$s\niOS %2$s</string>
     <string name="backup_about">모든 활동, 기록, 뽀모도로, 설정이 담긴 파일이에요. 휴대전화나 클라우드 등 원하는 곳에 보관하세요. 데이터는 어디에도 전송되지 않아요.</string>
     <string name="backup_save">파일로 저장</string>
     <string name="backup_restore">파일에서 복원</string>

@@ -539,7 +539,7 @@
     <string name="about_contact_url">https://sneznaev.github.io/contact/</string>
     <string name="feedback_subject">Timespan %1$s — ملاحظات</string>
     <!-- Внизу письма: модель телефона и версия Android — чтобы понять, где ошибка -->
-    <string name="feedback_body">\n\n—\nالهاتف: %1$s\nAndroid %2$s</string>
+    <string name="feedback_body">\n\n—\nالهاتف: %1$s\niOS %2$s</string>
     <string name="backup_about">ملف يضمّ كل الأنشطة والسجلّ وجلسات البومودورو والإعدادات. يمكن حفظه في أي مكان: على الهاتف أو في السحابة. لا تُرسَل بياناتك إلى أي جهة.</string>
     <string name="backup_save">حفظ في ملف</string>
     <string name="backup_restore">استعادة من ملف</string>

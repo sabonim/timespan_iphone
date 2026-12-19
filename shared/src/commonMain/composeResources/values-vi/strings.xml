@@ -515,7 +515,7 @@
     <string name="about_contact_url">https://sneznaev.github.io/contact/</string>
     <string name="feedback_subject">Timespan %1$s — góp ý</string>
     <!-- Внизу письма: модель телефона и версия Android — чтобы понять, где ошибка -->
-    <string name="feedback_body">\n\n—\nĐiện thoại: %1$s\nAndroid %2$s</string>
+    <string name="feedback_body">\n\n—\nĐiện thoại: %1$s\niOS %2$s</string>
     <string name="backup_about">Một tệp chứa toàn bộ hoạt động, lịch sử, Pomodoro và cài đặt của bạn. Lưu ở đâu tùy bạn — trên điện thoại hay trên đám mây. Dữ liệu của bạn không bao giờ bị gửi đi đâu cả.</string>
     <string name="backup_save">Lưu vào tệp</string>
     <string name="backup_restore">Khôi phục từ tệp</string>

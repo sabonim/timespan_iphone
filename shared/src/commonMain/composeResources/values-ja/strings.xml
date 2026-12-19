@@ -496,7 +496,7 @@
     <string name="about_contact_url">https://sneznaev.github.io/contact/</string>
     <string name="feedback_subject">Timespan %1$s：ご意見・ご要望</string>
     <!-- Внизу письма: модель телефона и версия Android — чтобы понять, где ошибка -->
-    <string name="feedback_body">\n\n—\n機種：%1$s\nAndroid %2$s</string>
+    <string name="feedback_body">\n\n—\n機種：%1$s\niOS %2$s</string>
     <string name="backup_about">すべてのアクティビティ、履歴、ポモドーロ、設定を含むファイルです。スマートフォンやクラウドなど、好きな場所に保管できます。データが外部に送信されることはありません。</string>
     <string name="backup_save">ファイルに保存</string>
     <string name="backup_restore">ファイルから復元</string>

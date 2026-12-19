@@ -512,7 +512,7 @@
     <string name="about_rate">Оценить в Google Play</string>
     <string name="about_contact_url">https://sneznaev.github.io/ru/contact/</string>
     <string name="feedback_subject">Timespan %1$s — отзыв</string>
-    <string name="feedback_body">\n\n—\nТелефон: %1$s\nAndroid %2$s</string>
+    <string name="feedback_body">\n\n—\nТелефон: %1$s\niOS %2$s</string>
     <string name="backup_about">Файл со всеми делами, историей, помодоро и настройками. Храните его где удобно — на телефоне или в облаке. Больше данные никуда не уходят.</string>
     <string name="backup_save">Сохранить в файл</string>
     <string name="backup_restore">Восстановить из файла</string>

@@ -26,6 +26,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import com.sabonim.timespan.platform.system.FeedbackEmail
+import com.sabonim.timespan.platform.system.openEmail
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -103,6 +105,7 @@ fun SettingsRoute(
                 container.messages.inform(Res.string.error_open_page_failed)
             }
         },
+        onContact = { email -> openEmail(email) { container.messages.inform(Res.string.error_open_page_failed) } },
     )
 }
 
@@ -131,6 +134,7 @@ fun SettingsScreen(
     onWeekStart: (DayOfWeek) -> Unit,
     notifications: NotificationSettingsActions,
     onOpenPage: (String) -> Unit,
+    onContact: (FeedbackEmail) -> Unit = {},
 ) {
     Scaffold(
         topBar = { ConsoleTopBar(stringResource(Res.string.settings_title), onBack) },
@@ -210,7 +214,7 @@ fun SettingsScreen(
                 }
             }
             val data = backupSection()
-            val aboutApp = aboutSection(onOpenPage)
+            val aboutApp = aboutSection(onOpenPage, onContact)
             ExpandableSettingsGroup(listOf(general, timer, notificationsSection, data, aboutApp))
             // Версия — серой строкой под всеми карточками
             val (versionName, versionCode) = remember { appVersion() }

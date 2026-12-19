@@ -513,7 +513,7 @@
     <string name="about_contact_url">https://sneznaev.github.io/contact/</string>
     <string name="feedback_subject">Timespan %1$s: feedback</string>
     <!-- Внизу письма: модель телефона и версия Android — чтобы понять, где ошибка -->
-    <string name="feedback_body">\n\n—\nTelefono: %1$s\nAndroid %2$s</string>
+    <string name="feedback_body">\n\n—\nTelefono: %1$s\niOS %2$s</string>
     <string name="backup_about">Un file con tutte le tue attività, lo storico, i pomodori e le impostazioni. Salvalo dove vuoi: sul telefono o nel cloud. I tuoi dati non vengono mai inviati da nessuna parte.</string>
     <string name="backup_save">Salva su file</string>
     <string name="backup_restore">Ripristina da file</string>

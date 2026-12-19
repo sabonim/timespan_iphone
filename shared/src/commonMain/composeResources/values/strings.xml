@@ -528,12 +528,12 @@
     <string name="about_licenses">Open source licenses</string>
     <string name="about_contact">Contact us</string>
     <string name="about_rate">Rate us on Google Play</string>
-    <!-- Почта для писем из приложения — та же, что в карточке Play (SPEC.md, «Стек») -->
+    <!-- Адрес для писем — в коде (FEEDBACK_ADDRESS, Email.kt) -->
     <!-- Нет почтовой программы — страница «Написать нам» на сайте, на языке приложения -->
     <string name="about_contact_url">https://sneznaev.github.io/contact/</string>
     <string name="feedback_subject">Timespan %1$s — feedback</string>
-    <!-- Внизу письма: модель телефона и версия Android — чтобы понять, где ошибка -->
-    <string name="feedback_body">\n\n—\nPhone: %1$s\nAndroid %2$s</string>
+    <!-- Внизу письма: модель телефона и версия iOS — чтобы понять, где ошибка -->
+    <string name="feedback_body">\n\n—\nPhone: %1$s\niOS %2$s</string>
     <string name="backup_about">A file with all your activities, history, pomodoros and settings. Keep it wherever you like — on your phone or in the cloud. Your data is never sent anywhere.</string>
     <string name="backup_save">Save to file</string>
     <string name="backup_restore">Restore from file</string>
