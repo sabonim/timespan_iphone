@@ -137,7 +137,7 @@ class TrackerViewModelTest {
 
         vm.onKeepQuietAnswer(keep = false)?.join()
         assertNull(env.notificationState.currentReminderState().doNotDisturb)
-        assertNull(vm.state.value.keepQuietQuestion)
+        assertNull(vm.keepQuietAsked)
     }
 
     @Test
@@ -147,7 +147,7 @@ class TrackerViewModelTest {
         env.notificationState.setDoNotDisturb(DoNotDisturb.UntilSwitch(sessionId))
 
         switchFromScreen(eat)
-        assertNull(vm.state.value.keepQuietQuestion)
+        assertNull(vm.keepQuietAsked)
     }
 
     @Test
@@ -157,7 +157,7 @@ class TrackerViewModelTest {
         env.notificationState.setDoNotDisturb(DoNotDisturb.Until(env.clock.instant().plus(1.hours)))
 
         switchFromScreen(eat)
-        assertNull(vm.state.value.keepQuietQuestion)
+        assertNull(vm.keepQuietAsked)
     }
 
     @Test
@@ -166,7 +166,7 @@ class TrackerViewModelTest {
         env.notificationState.setDoNotDisturb(DoNotDisturb.Until(env.clock.instant().minus(1.minutes)))
 
         switchFromScreen(eat)
-        assertNull(vm.state.value.keepQuietQuestion)
+        assertNull(vm.keepQuietAsked)
     }
 
     @Test
@@ -175,7 +175,7 @@ class TrackerViewModelTest {
         env.notificationState.setDoNotDisturb(DoNotDisturb.Until(env.clock.instant().plus(1.hours)))
 
         switchFromScreen(sleep)
-        assertNull(vm.state.value.keepQuietQuestion)
+        assertNull(vm.keepQuietAsked)
     }
 
     @Test
@@ -188,7 +188,7 @@ class TrackerViewModelTest {
 
         vm.onPomodoroAnswer(interrupt = true)?.join()
         assertEquals(PomodoroState.Idle, env.pomodoro.current())
-        assertNull(vm.state.value.pomodoroQuestion)
+        assertNull(vm.pomodoroAsked)
     }
 
     @Test
@@ -201,7 +201,7 @@ class TrackerViewModelTest {
 
         assertNull(vm.onPomodoroAnswer(interrupt = false))
         assertEquals(focus, (env.pomodoro.current() as PomodoroState.Active).segment.id)
-        assertNull(vm.state.value.pomodoroQuestion)
+        assertNull(vm.pomodoroAsked)
     }
 
     @Test
@@ -211,7 +211,7 @@ class TrackerViewModelTest {
         // Будильник опоздал: фокус по времени кончился, но ещё не закрыт
         env.clock.advance(26.minutes)
         switchFromScreen(eat)
-        assertNull(vm.state.value.pomodoroQuestion)
+        assertNull(vm.pomodoroAsked)
     }
 
     @Test
@@ -226,14 +226,14 @@ class TrackerViewModelTest {
     fun `switching during a break or without a pomodoro asks nothing`() = test {
         backgroundScope.launch { vm.state.collect {} }
         switchFromScreen(eat)
-        assertNull(vm.state.value.pomodoroQuestion)
+        assertNull(vm.pomodoroAsked)
 
         env.pomodoro.start()
         env.clock.advance(25.minutes)
         env.pomodoro.current()
         env.pomodoro.start() // перерыв
         switchFromScreen(work)
-        assertNull(vm.state.value.pomodoroQuestion)
+        assertNull(vm.pomodoroAsked)
     }
 
     @Test

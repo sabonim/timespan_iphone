@@ -645,6 +645,7 @@
     <string name="error_noise_file_gone">소음 파일을 열 수 없어요. 삭제되었거나 옮겨졌을 수 있어요. 뽀모도로 설정에서 다시 선택해 주세요.</string>
     <string name="error_sleep_trim_failed">깜빡하고 하루 넘게 켜 둔 수면 기록을 바로잡지 못했어요. 넘친 시간은 “%1$s”에 들어가야 해요. 다음에 앱을 열 때 다시 시도할게요.</string>
     <string name="error_days_recompute_failed">새 기준으로 날짜를 다시 계산하지 못했어요. 지난 날짜의 통계가 정확하지 않을 수 있어요. 다음에 앱을 열 때 다시 시도할게요.</string>
+    <string name="settings_reset_notice">설정 파일이 손상되어 설정이 기본값으로 초기화되었습니다. 기록은 안전합니다. 설정에서 알림과 뽀모도로를 확인해 주세요.</string>
     <string name="pomodoro_noise_in_breaks">휴식 중에도</string>
     <string name="pomodoro_noise_yielded">다른 앱에서 소리가 재생되어 소음을 멈췄어요.</string>
     <string name="pomodoro_noise_resume">소음 다시 켜기</string>

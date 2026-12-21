@@ -673,6 +673,7 @@
     <string name="error_noise_file_gone">Impossibile aprire il file del rumore. Potrebbe essere stato eliminato o spostato. Sceglilo di nuovo nelle impostazioni del pomodoro.</string>
     <string name="error_sleep_trim_failed">Impossibile correggere un sonno dimenticato (più lungo di un giorno): il tempo in eccesso dovrebbe passare a “%1$s”. Riproveremo la prossima volta che apri l’app.</string>
     <string name="error_days_recompute_failed">Impossibile ricalcolare i giorni con la nuova regola. Le statistiche dei giorni passati potrebbero non essere esatte; riproveremo la prossima volta che apri l’app.</string>
+    <string name="settings_reset_notice">Il file delle impostazioni era danneggiato, quindi le impostazioni sono state ripristinate. La cronologia è al sicuro. Controlla promemoria e pomodoro nelle Impostazioni.</string>
     <string name="pomodoro_noise_in_breaks">Anche durante le pause</string>
     <string name="pomodoro_noise_yielded">Il rumore si è fermato perché un’altra app ha iniziato a riprodurre audio.</string>
     <string name="pomodoro_noise_resume">Riattiva il rumore</string>

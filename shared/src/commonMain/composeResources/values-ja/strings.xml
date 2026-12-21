@@ -649,6 +649,7 @@
     <string name="error_noise_file_gone">ノイズのファイルを開けませんでした。削除または移動された可能性があります。ポモドーロの設定でもう一度選択してください。</string>
     <string name="error_sleep_trim_failed">止め忘れた睡眠（1日以上）を修正できませんでした。超過した時間は「%1$s」になるはずです。次にアプリを開いたときに再試行します。</string>
     <string name="error_days_recompute_failed">新しいルールで日を再計算できませんでした。過去の日の統計が正しくない可能性があります。次にアプリを開いたときに再試行します。</string>
+    <string name="settings_reset_notice">設定ファイルが破損していたため、設定を初期状態に戻しました。履歴は無事です。設定でリマインダーとポモドーロを確認してください。</string>
     <string name="pomodoro_noise_in_breaks">休憩中も再生</string>
     <string name="pomodoro_noise_yielded">別のアプリが音声の再生を始めたため、ノイズを停止しました。</string>
     <string name="pomodoro_noise_resume">ノイズを再開</string>

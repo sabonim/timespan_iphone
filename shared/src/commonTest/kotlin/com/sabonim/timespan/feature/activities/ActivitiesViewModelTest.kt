@@ -5,7 +5,6 @@ import com.sabonim.timespan.domain.model.ActivityDraft
 import com.sabonim.timespan.testing.MainDispatcher
 import com.sabonim.timespan.testing.TestEnvironment
 import com.sabonim.timespan.testing.awaitReal
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import kotlin.test.AfterTest
@@ -73,9 +72,10 @@ class ActivitiesViewModelTest {
         // Пока тащили, добавилось дело — порядок без него не пишем
         awaitReal { env.activities.create(env.draft("4")) }
         awaitReal { vm.state.first { it.active.size == 4 } }
-        vm.reorder(listOf(ids[0], ids[1], ids[2]))
-        awaitReal { delay(300) }
-        assertEquals(listOf(ids[2], ids[0], ids[1]), vm.state.value.active.take(3).map { it.id })
+        // Дождаться самого действия и читать порядок из БД, а не с экрана: пауза не ловила запоздавшую запись
+        awaitReal { vm.reorder(listOf(ids[0], ids[1], ids[2])).join() }
+        val saved = awaitReal { env.activities.observeVisible().first() }.filter { !it.isFreedom }.map { it.id }
+        assertEquals(listOf(ids[2], ids[0], ids[1]), saved.take(3))
     }
 
     @Test

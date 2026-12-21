@@ -88,6 +88,13 @@ class TrackerViewModel constructor(
     /** О каком отрезке спрашиваем «прервать?»; null — не спрашиваем. */
     private val pomodoroQuestion = MutableStateFlow<PomodoroQuestion?>(null)
 
+    /**
+     * Для тестов: заданы ли вопросы, сразу после действия. [state] собирается из нескольких
+     * потоков и может догнать позже — проверка «вопроса нет» по нему видела бы старое значение.
+     */
+    internal val keepQuietAsked: Instant? get() = keepQuietQuestion.value
+    internal val pomodoroAsked: PomodoroQuestion? get() = pomodoroQuestion.value
+
     private val notificationsUi = combine(
         notificationState.reminderState,
         access.enabled,

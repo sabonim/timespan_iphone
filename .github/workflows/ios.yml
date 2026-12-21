@@ -16,6 +16,11 @@ on:
       - "docs/**"
   workflow_dispatch:
 
+# Сборке нужно только читать репозиторий (docs.github.com/en/actions/writing-workflows/
+# choosing-what-your-workflow-does/controlling-permissions-for-github_token, прочитано 21.12.2026)
+permissions:
+  contents: read
+
 concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
@@ -34,8 +39,11 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
+      # Кэш Kotlin/Native сохраняется и когда сборка упала — иначе ~1 ГБ качается заново
+      # («Always save cache» — github.com/actions/cache, save/README.md и caching-strategies.md, прочитано 21.12.2026)
       - name: Кэш Kotlin/Native
-        uses: actions/cache@v6
+        id: konan
+        uses: actions/cache/restore@v6
         with:
           path: ~/.konan
           key: konan-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
@@ -56,6 +64,13 @@ jobs:
       - name: Упавшие тесты — заметками сборки
         if: failure() && steps.tests.conclusion == 'failure'
         run: python3 .github/scripts/failed_tests.py
+
+      - name: Сохранить кэш Kotlin/Native
+        if: always() && steps.konan.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.konan
+          key: ${{ steps.konan.outputs.cache-primary-key }}
 
       - name: Создать проект Xcode
         run: xcodegen generate --spec iosApp/project.yml

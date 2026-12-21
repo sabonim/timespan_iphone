@@ -53,8 +53,12 @@ class ResourcesTest {
         // переводе; строки без слов («(%1$s)», «%1$s, %2$s») — язык может дать свою, а может и нет
         val translations = languages.associateWith { values("values-$it") }
         val noWords = en.filter { (_, texts) -> texts.none { text -> text.replace(placeholder, "").any(Char::isLetter) } }.keys
-        val untranslated = en.keys.filter { key -> key in noWords || translations.values.none { key in it } }.toSet()
-        assertTrue(untranslated.size < 40, "too many untranslated: $untranslated")
+        // Без переводов — только этот список: новая строка без переводов роняет тест, а не проходит молча
+        val notTranslatable = setOf("app_name", "help_vendor_site", "help_vendor_site_url", "pomodoro_summary_series", "about_version") +
+            en.keys.filter { it.startsWith("language_name_") }
+        val untranslated = noWords + notTranslatable
+        val forgotten = en.keys.filter { key -> key !in untranslated && translations.values.none { key in it } }
+        assertTrue(forgotten.isEmpty(), "no translation in any language: $forgotten")
         languages.forEach { lang ->
             val tr = translations.getValue(lang)
             (en.keys - untranslated).forEach { key ->

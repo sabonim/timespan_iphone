@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -45,20 +46,28 @@ import com.sabonim.timespan.core.ui.theme.Dimens
 /**
  * Эмодзи — с клавиатуры iPhone (PLAN.md, раздел 4: окна выбора эмодзи от Google здесь нет).
  * Поле получает фокус само, клавиатура открывается; первый набранный эмодзи и становится иконкой
- * (клавиатура вставляет эмодзи целиком, со всеми частями).
+ * (клавиатура вставляет эмодзи целиком, со всеми частями). Буквы, цифры и знаки иконкой
+ * не становятся — поле очищается: клавиатура может открыться буквенной. Пока идёт набор
+ * с подбором (японский, корейский) — ждём, чем он кончится.
  */
 @Composable
 fun EmojiGrid(onPicked: (String) -> Unit, modifier: Modifier = Modifier) {
     val c = ConsoleTheme.colors
     val focus = remember { FocusRequester() }
-    var text by remember { mutableStateOf("") }
+    var field by remember { mutableStateOf(TextFieldValue("")) }
+    val text = field.text
     LaunchedEffect(Unit) { focus.requestFocus() }
     Box(modifier.padding(Dimens.screenPadding), contentAlignment = Alignment.TopCenter) {
         BasicTextField(
-            value = text,
+            value = field,
             onValueChange = { value ->
-                text = value
-                value.trim().takeIf { it.isNotEmpty() }?.let(onPicked)
+                if (value.composition != null) {
+                    field = value
+                } else {
+                    val emoji = pickedEmoji(value.text)
+                    field = if (emoji != null) value else TextFieldValue("")
+                    emoji?.let(onPicked)
+                }
             },
             singleLine = true,
             textStyle = MaterialTheme.typography.displayMedium.copy(textAlign = TextAlign.Center, color = c.text900),
@@ -73,6 +82,48 @@ fun EmojiGrid(onPicked: (String) -> Unit, modifier: Modifier = Modifier) {
         )
     }
 }
+
+/**
+ * Набранный текст — эмодзи? Тогда он сам (без пробелов по краям), иначе null.
+ * Эмодзи — хотя бы один знак из блоков эмодзи Unicode и ни одной буквы; цифра — только
+ * в «клавише» (1️⃣ = «1», FE0F, 20E3). Блоки — unicode.org/Public/emoji/latest/emoji-sequences.txt.
+ */
+internal fun pickedEmoji(text: String): String? {
+    val value = text.trim()
+    if (value.isEmpty()) return null
+    val keycap = '\u20E3' in value
+    var hasEmoji = false
+    var i = 0
+    while (i < value.length) {
+        val ch = value[i]
+        val code: Int
+        if (ch.isHighSurrogate() && i + 1 < value.length && value[i + 1].isLowSurrogate()) {
+            code = 0x10000 + ((ch.code - 0xD800) shl 10) + (value[i + 1].code - 0xDC00)
+            i += 2
+        } else {
+            code = ch.code
+            i += 1
+            if (ch.isLetter() || ch.isWhitespace()) return null
+            if (ch.isDigit() || ch == '#' || ch == '*') {
+                if (!keycap) return null
+                continue
+            }
+        }
+        if (isEmojiCode(code)) hasEmoji = true
+    }
+    return if (hasEmoji) value else null
+}
+
+private fun isEmojiCode(code: Int): Boolean =
+    code >= 0x1F000 && code <= 0x1FAFF || // смайлы, люди, животные, еда, транспорт, флаги, символы
+        code in 0x2600..0x27BF || // ☀ ☕ ✈ ✏ ❤ и другие
+        code in 0x2300..0x23FF || // ⌚ ⏰ ⏳
+        code in 0x2B00..0x2BFF || // ⬆ ⭐ ⭕
+        code in 0x2190..0x21FF || code in 0x2934..0x2935 || // стрелки
+        code in 0x25A0..0x25FF || // ▶ ◀ ◻
+        code == 0x20E3 || code == 0x00A9 || code == 0x00AE || code == 0x203C || code == 0x2049 ||
+        code == 0x2122 || code == 0x2139 || code == 0x24C2 || code == 0x3030 || code == 0x303D ||
+        code == 0x3297 || code == 0x3299
 
 /**
  * Палитра цвета дела из [ActivityPalette] (макет: «ЦВЕТ ОБВОДКИ», по 7 в ряд):

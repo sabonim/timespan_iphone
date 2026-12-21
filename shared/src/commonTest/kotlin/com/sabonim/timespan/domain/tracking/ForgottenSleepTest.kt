@@ -1,6 +1,12 @@
 package com.sabonim.timespan.domain.tracking
 
+import com.sabonim.timespan.core.ui.AppForeground
+import com.sabonim.timespan.core.ui.FreedomName
+import com.sabonim.timespan.core.ui.UserMessages
+import com.sabonim.timespan.feature.tracker.AppOpenController
 import com.sabonim.timespan.testing.TestEnvironment
+import com.sabonim.timespan.testing.awaitReal
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.TimeZone
@@ -8,6 +14,7 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.time.Duration.Companion.hours
 
 /**
@@ -194,5 +201,16 @@ class ForgottenSleepTest {
         assertEquals(before, rows())
     }
 
-    // `opening the app trims the running sleep` — не перенесён: AppOpenController, экран и сообщения (блоки 5–6).
+    @Test
+    fun `opening the app trims the running sleep`() = test {
+        fellAsleep()
+        env.clock.set(env.at("2026-10-26T06:00"))
+        val foreground = AppForeground()
+        AppOpenController(env.tracking, UserMessages(), foreground, FreedomName(env.activities), env.scope).start()
+        foreground.setVisible(true)
+
+        awaitReal { env.sessions.observeCurrent().first { it?.activity?.isFreedom == true } }
+        assertEquals(freedom, env.sessions().last().activityId)
+        assertNull(env.sessions().last().endMs)
+    }
 }

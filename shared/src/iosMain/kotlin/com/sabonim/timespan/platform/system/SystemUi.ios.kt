@@ -15,13 +15,14 @@ import platform.UIKit.UIWindowScene
  * 18.12.2026). Значки строки состояния iOS красит по нему же. «Как в системе» —
  * Unspecified: окно снова следует за телефоном.
  */
-actual fun applyWindowTheme(mode: ThemeMode) {
-    val window = appWindow() ?: return
+actual fun applyWindowTheme(mode: ThemeMode): Boolean {
+    val window = appWindow() ?: return false
     window.overrideUserInterfaceStyle = when (mode) {
         ThemeMode.SYSTEM -> UIUserInterfaceStyle.UIUserInterfaceStyleUnspecified
         ThemeMode.LIGHT -> UIUserInterfaceStyle.UIUserInterfaceStyleLight
         ThemeMode.DARK -> UIUserInterfaceStyle.UIUserInterfaceStyleDark
     }
+    return true
 }
 
 /** CFBundleShortVersionString и CFBundleVersion из Info.plist (в project.yml — MARKETING_VERSION и CURRENT_PROJECT_VERSION). */

@@ -641,6 +641,7 @@
     <string name="error_noise_file_gone">File derau tidak dapat dibuka. Mungkin sudah dihapus atau dipindahkan. Pilih lagi di setelan pomodoro.</string>
     <string name="error_sleep_trim_failed">Tidak dapat memperbaiki tidur yang lupa dihentikan (lebih dari sehari): kelebihan waktunya seharusnya menjadi “%1$s”. Kami akan mencoba lagi saat aplikasi dibuka lagi.</string>
     <string name="error_days_recompute_failed">Tidak dapat menghitung ulang hari dengan aturan baru. Statistik hari-hari sebelumnya mungkin tidak tepat; kami akan mencoba lagi saat aplikasi dibuka lagi.</string>
+    <string name="settings_reset_notice">File pengaturan rusak, jadi pengaturan dikembalikan ke bawaan. Riwayat Anda aman. Periksa pengingat dan pomodoro di Pengaturan.</string>
     <string name="pomodoro_noise_in_breaks">Juga saat istirahat</string>
     <string name="pomodoro_noise_yielded">Derau berhenti karena aplikasi lain mulai memutar suara.</string>
     <string name="pomodoro_noise_resume">Nyalakan lagi derau</string>

@@ -34,17 +34,20 @@ class AppForeground constructor() {
     private val _ownScreen = MutableStateFlow(false)
     val ownScreen: StateFlow<Boolean> = _ownScreen.asStateFlow()
 
-    /** Вызывается из корня приложения (главный поток) с жизнью его экрана. */
-    fun start(lifecycle: Lifecycle) {
-        lifecycle.addObserver(
-            LifecycleEventObserver { _, event ->
-                when (event) {
-                    Lifecycle.Event.ON_START -> setVisible(true)
-                    Lifecycle.Event.ON_STOP -> setVisible(false)
-                    else -> Unit
-                }
-            },
-        )
+    /**
+     * Вызывается из корня приложения (главный поток) с жизнью его экрана. Возвращает, как
+     * перестать слушать: экран Compose могут создать заново, и старый не должен влиять на видимость.
+     */
+    fun start(lifecycle: Lifecycle): () -> Unit {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_START -> setVisible(true)
+                Lifecycle.Event.ON_STOP -> setVisible(false)
+                else -> Unit
+            }
+        }
+        lifecycle.addObserver(observer)
+        return { lifecycle.removeObserver(observer) }
     }
 
     /** Перед тем как открыть чужой экран из приложения. */

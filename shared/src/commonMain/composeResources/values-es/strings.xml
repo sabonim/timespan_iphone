@@ -667,6 +667,7 @@
     <string name="error_noise_file_gone">No se pudo abrir el archivo de ruido. Puede que se haya eliminado o movido. Vuelve a elegirlo en los ajustes del pomodoro.</string>
     <string name="error_sleep_trim_failed">No se pudo corregir un sueño olvidado (de más de un día): el tiempo sobrante debería pasar a “%1$s”. Lo intentaremos de nuevo la próxima vez que abras la app.</string>
     <string name="error_days_recompute_failed">No se pudieron recalcular los días con la nueva regla. Puede que las estadísticas de días anteriores no sean exactas; lo intentaremos de nuevo la próxima vez que abras la app.</string>
+    <string name="settings_reset_notice">El archivo de ajustes estaba dañado y los ajustes se restablecieron. Tu historial está a salvo. Revisa los recordatorios y el pomodoro en Ajustes.</string>
     <string name="pomodoro_noise_in_breaks">También en las pausas</string>
     <string name="pomodoro_noise_yielded">El ruido se detuvo porque otra app empezó a reproducir sonido.</string>
     <string name="pomodoro_noise_resume">Volver a activar el ruido</string>

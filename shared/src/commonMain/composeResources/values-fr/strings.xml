@@ -656,6 +656,7 @@
     <string name="error_noise_file_gone">Impossible d’ouvrir le fichier de bruit. Il a peut-être été supprimé ou déplacé. Choisissez-le à nouveau dans les réglages du pomodoro.</string>
     <string name="error_sleep_trim_failed">Impossible de corriger un sommeil oublié (de plus d’une journée)\u00A0: le temps en trop devrait passer en «\u00A0%1$s\u00A0». Nous réessaierons à la prochaine ouverture de l’application.</string>
     <string name="error_days_recompute_failed">Impossible de recalculer les jours avec la nouvelle règle. Les statistiques des jours précédents peuvent être faussées\u00A0; nous réessaierons à la prochaine ouverture de l’application.</string>
+    <string name="settings_reset_notice">Le fichier des réglages était endommagé : les réglages ont été réinitialisés. Votre historique est intact. Vérifiez les rappels et le pomodoro dans les Réglages.</string>
     <string name="pomodoro_noise_in_breaks">Pendant les pauses aussi</string>
     <string name="pomodoro_noise_yielded">Le bruit s’est arrêté, car une autre application diffuse du son.</string>
     <string name="pomodoro_noise_resume">Relancer le bruit</string>

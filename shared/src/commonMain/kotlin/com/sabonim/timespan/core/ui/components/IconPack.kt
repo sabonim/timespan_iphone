@@ -108,15 +108,15 @@ object IconPack {
 @Composable
 fun PackIconImage(key: String, size: Dp, modifier: Modifier = Modifier) {
     val density = LocalDensity.current
-    val ready = PackSvgs.cached(key)
-    val painter: Painter? = if (ready != null) {
-        remember(key, density, ready) { ready.painter(density) }
-    } else {
-        val loaded by produceState<Painter?>(null, key, density) { value = PackSvgs.load(key).painter(density) }
-        loaded
+    val cached = PackSvgs.cached(key)
+    val ready: PackSvgs.Loaded? = cached ?: produceState<PackSvgs.Loaded?>(null, key) { value = PackSvgs.load(key) }.value
+    val painter: Painter? = ready?.let { remember(key, density, it) { it.painter(density) } }
+    when {
+        painter != null -> Image(painter, contentDescription = null, modifier = modifier.size(size))
+        // Файл прочитан, но Compose не смог его разобрать — тоже сердце
+        ready != null && key != ActivityIcon.DEFAULT_PACK_KEY -> PackIconImage(ActivityIcon.DEFAULT_PACK_KEY, size, modifier)
+        else -> androidx.compose.foundation.layout.Box(modifier.size(size))
     }
-    if (painter != null) Image(painter, contentDescription = null, modifier = modifier.size(size))
-    else androidx.compose.foundation.layout.Box(modifier.size(size))
 }
 /**
  * Помидорка помодоро в приложении — помидор из пака (решение пользователя 2026-11-17;

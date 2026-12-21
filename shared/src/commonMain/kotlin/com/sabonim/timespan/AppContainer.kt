@@ -27,6 +27,7 @@ import com.sabonim.timespan.feature.tracker.AppOpenController
 import com.sabonim.timespan.platform.notifications.NotificationAccess
 import com.sabonim.timespan.resources.Res
 import com.sabonim.timespan.resources.error_days_recompute_failed
+import com.sabonim.timespan.resources.settings_reset_notice
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -89,6 +90,12 @@ class AppContainer(
         }
         scope.launch {
             try {
+                // Настройки сброшены из-за испорченного файла — сказать; картинки в этот раз не убирать:
+                // ссылка на картинку помодоро пропала вместе с настройками, файл ещё может пригодиться
+                if (settings.takeResetNotice()) {
+                    messages.inform(Res.string.settings_reset_notice)
+                    return@launch
+                }
                 iconUsage.sweep()
             } catch (e: CancellationException) {
                 throw e

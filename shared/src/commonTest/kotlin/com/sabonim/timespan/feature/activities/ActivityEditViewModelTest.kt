@@ -11,10 +11,12 @@ import com.sabonim.timespan.domain.model.ActivityIcon
 import com.sabonim.timespan.platform.icons.IconImages
 import com.sabonim.timespan.platform.icons.PickedPhoto
 import com.sabonim.timespan.resources.Res
+import com.sabonim.timespan.resources.error_photo_unreadable
 import com.sabonim.timespan.resources.freedom
 import com.sabonim.timespan.testing.MainDispatcher
 import com.sabonim.timespan.testing.TestEnvironment
 import com.sabonim.timespan.testing.awaitReal
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -64,6 +66,7 @@ class ActivityEditViewModelTest {
     fun `photo that cannot be read is reported - the window does not hang`() = runTest {
         val vm = vm(route(ActivityEditViewModel.NEW))
         vm.pickPhoto(PickedPhoto { throw IOException("gallery failed") })
+        assertEquals(Res.string.error_photo_unreadable, awaitReal { messages.messages.first() }.text)
         awaitReal { while (vm.state.value.photo != null) delay(20) }
         assertNull(vm.state.value.photo)
     }
@@ -87,10 +90,21 @@ class ActivityEditViewModelTest {
     fun `cancel while the photo is still read - the crop window does not come back`() = runTest {
         val vm = vm(route(ActivityEditViewModel.NEW))
         val gallery = CompletableDeferred<ByteArray>()
-        vm.pickPhoto(PickedPhoto { gallery.await() })
+        val readStopped = CompletableDeferred<Unit>()
+        vm.pickPhoto(
+            PickedPhoto {
+                try {
+                    gallery.await()
+                } catch (e: CancellationException) {
+                    readStopped.complete(Unit)
+                    throw e
+                }
+            },
+        )
         vm.cancelPhoto()
         gallery.complete(Base64.decode(PHOTO_PNG))
-        awaitReal { delay(500) }
+        // Чтение действительно остановлено, а не просто ещё не успело: паузой этого не проверить
+        awaitReal { readStopped.await() }
         assertNull(vm.state.value.photo)
     }
 

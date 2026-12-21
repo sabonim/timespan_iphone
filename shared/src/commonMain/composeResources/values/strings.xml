@@ -682,6 +682,7 @@
     <string name="error_noise_file_gone">The noise file couldn't be opened. It may have been deleted or moved. Choose it again in the pomodoro settings.</string>
     <string name="error_sleep_trim_failed">Couldn't fix the forgotten sleep (over a day long): the extra time should become “%1$s”. We'll try again next time you open the app.</string>
     <string name="error_days_recompute_failed">Couldn't recalculate the days with the new rule. Stats for older days may be off; we'll try again next time you open the app.</string>
+    <string name="settings_reset_notice">The settings file was damaged, so settings were reset to defaults. Your history is safe. Please check reminders and pomodoro in Settings.</string>
     <string name="pomodoro_noise_in_breaks">During breaks too</string>
     <string name="pomodoro_noise_yielded">The noise stopped because another app started playing sound.</string>
     <string name="pomodoro_noise_resume">Turn noise back on</string>

@@ -668,6 +668,7 @@
     <string name="error_noise_file_gone">Không mở được tệp tiếng ồn. Có thể tệp đã bị xóa hoặc di chuyển. Hãy chọn lại trong cài đặt Pomodoro.</string>
     <string name="error_sleep_trim_failed">Không sửa được giấc ngủ quên tắt (dài hơn một ngày): phần thời gian thừa lẽ ra phải thành “%1$s”. Ứng dụng sẽ thử lại vào lần mở tiếp theo.</string>
     <string name="error_days_recompute_failed">Không tính lại được các ngày theo quy tắc mới. Thống kê những ngày cũ có thể bị lệch; ứng dụng sẽ thử lại vào lần mở tiếp theo.</string>
+    <string name="settings_reset_notice">Tệp cài đặt bị hỏng nên cài đặt đã được đặt lại về mặc định. Lịch sử của bạn vẫn an toàn. Hãy kiểm tra lời nhắc và pomodoro trong Cài đặt.</string>
     <string name="pomodoro_noise_in_breaks">Cả trong giờ nghỉ</string>
     <string name="pomodoro_noise_yielded">Tiếng ồn đã dừng vì một ứng dụng khác bắt đầu phát âm thanh.</string>
     <string name="pomodoro_noise_resume">Bật lại tiếng ồn</string>

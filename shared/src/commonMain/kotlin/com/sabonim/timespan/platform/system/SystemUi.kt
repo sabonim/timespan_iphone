@@ -7,7 +7,8 @@ import com.sabonim.timespan.data.settings.ThemeMode
  * батарея), окно выбора фото, клавиатура. Без этого при светлой теме приложения и тёмной
  * телефона значки строки состояния белые на светлом фоне. «Как в системе» — снять своё.
  */
-expect fun applyWindowTheme(mode: ThemeMode)
+/** false — окна ещё нет (приложение только запускается): повторить чуть позже. */
+expect fun applyWindowTheme(mode: ThemeMode): Boolean
 
 /** Версия приложения для «О приложении»: «0.0.1» и номер сборки. */
 expect fun appVersion(): Pair<String, String>

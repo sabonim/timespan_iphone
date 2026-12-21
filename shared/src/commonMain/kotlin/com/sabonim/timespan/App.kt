@@ -38,8 +38,13 @@ import com.sabonim.timespan.platform.system.applyWindowTheme
 import com.sabonim.timespan.resources.Res
 import com.sabonim.timespan.resources.error_load_failed
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 import org.jetbrains.compose.resources.getString
+
+private const val THEME_ATTEMPTS = 50
+private val THEME_RETRY = 100.milliseconds
 
 private data class RootState(val themeMode: ThemeMode, val onboardingDone: Boolean)
 
@@ -51,9 +56,9 @@ private data class RootState(val themeMode: ThemeMode, val onboardingDone: Boole
 fun App(container: AppContainer) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(container, lifecycle) {
-        container.foreground.start(lifecycle)
+        val stopListening = container.foreground.start(lifecycle)
         container.start()
-        onDispose { }
+        onDispose { stopListening() }
     }
     val language by LanguageController.language.collectAsStateWithLifecycle()
     // Язык меняется — весь экран перерисовывается на новом (Language.kt)
@@ -87,7 +92,13 @@ private fun Root(container: AppContainer) {
     val loaded by stateFlow.collectAsStateWithLifecycle(null)
     val state = loaded ?: return
     // Значки строки состояния и системные окна — в теме приложения, а не телефона
-    LaunchedEffect(state.themeMode) { applyWindowTheme(state.themeMode) }
+    // При запуске окна может ещё не быть — пробуем снова, пока оно не появится (до 5 секунд)
+    LaunchedEffect(state.themeMode) {
+        repeat(THEME_ATTEMPTS) {
+            if (applyWindowTheme(state.themeMode)) return@LaunchedEffect
+            delay(THEME_RETRY)
+        }
+    }
     val dark = isAppInDarkTheme(state.themeMode)
     CompositionLocalProvider(LocalDarkTheme provides dark) {
         TimespanTheme(darkTheme = dark) {

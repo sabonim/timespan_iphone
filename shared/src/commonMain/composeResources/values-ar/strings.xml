@@ -685,6 +685,7 @@
     <string name="error_noise_file_gone">تعذّر فتح ملف الضوضاء، فربما حُذف أو نُقل. يمكن اختياره مرة أخرى من إعدادات البومودورو.</string>
     <string name="error_sleep_trim_failed">تعذّر تصحيح النوم المنسي (أطول من يوم كامل): كان يجب أن يصبح الوقت الزائد «%1$s». ستُعاد المحاولة عند فتح التطبيق في المرة القادمة.</string>
     <string name="error_days_recompute_failed">تعذّرت إعادة حساب الأيام وفق القاعدة الجديدة. قد تكون إحصاءات الأيام السابقة غير دقيقة، وستُعاد المحاولة عند فتح التطبيق في المرة القادمة.</string>
+    <string name="settings_reset_notice">تلف ملف الإعدادات، فأُعيدت الإعدادات إلى الوضع الافتراضي. سجلّك سليم. يُرجى مراجعة التذكيرات والبومودورو في الإعدادات.</string>
     <string name="pomodoro_noise_in_breaks">أثناء الاستراحات أيضًا</string>
     <string name="pomodoro_noise_yielded">توقفت الضوضاء لأن تطبيقًا آخر بدأ تشغيل الصوت.</string>
     <string name="pomodoro_noise_resume">إعادة تشغيل الضوضاء</string>

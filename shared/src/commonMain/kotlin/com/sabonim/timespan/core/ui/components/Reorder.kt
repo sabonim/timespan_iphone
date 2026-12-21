@@ -136,13 +136,19 @@ fun Modifier.reorderable(state: ReorderState, key: Any): Modifier =
 
 /** Ручка строки: за неё тянут (долгое нажатие не нужно — ручка для этого и есть). */
 fun Modifier.dragHandle(state: ReorderState, key: Any): Modifier = pointerInput(state, key) {
-    detectDragGestures(
-        onDragStart = { state.start(key) },
-        onDragEnd = { state.end() },
-        onDragCancel = { state.end() },
-        onDrag = { change, amount ->
-            change.consume()
-            state.drag(amount.y)
-        },
-    )
+    try {
+        detectDragGestures(
+            onDragStart = { state.start(key) },
+            onDragEnd = { state.end() },
+            onDragCancel = { state.end() },
+            onDrag = { change, amount ->
+                change.consume()
+                state.drag(amount.y)
+            },
+        )
+    } finally {
+        // Строка ушла с экрана посреди жеста — ни onDragEnd, ни onDragCancel не придут:
+        // закончить самим, иначе автопрокрутка не остановится, а новый порядок не сохранится
+        if (state.dragging == key) state.end()
+    }
 }

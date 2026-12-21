@@ -661,6 +661,7 @@
     <string name="error_noise_file_gone">Файл для шума не открылся — его удалили или переместили. Выберите его снова в настройках помодоро.</string>
     <string name="error_sleep_trim_failed">Не удалось поправить забытый сон (дольше суток): лишнее время должно стать «%1$s». Попробуем при следующем открытии приложения.</string>
     <string name="error_days_recompute_failed">Не удалось пересчитать дни по новому правилу. Статистика старых дней может быть неточной; попробуем при следующем запуске.</string>
+    <string name="settings_reset_notice">Файл настроек был повреждён, настройки вернулись к исходным. История цела. Проверьте напоминания и помодоро в настройках.</string>
     <string name="pomodoro_noise_in_breaks">И в перерывах тоже</string>
     <string name="pomodoro_noise_yielded">Шум замолчал: заиграл звук другого приложения.</string>
     <string name="pomodoro_noise_resume">Включить шум</string>

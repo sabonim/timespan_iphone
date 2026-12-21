@@ -172,6 +172,21 @@ class SettingsRepository(
 
     suspend fun setDayRulesVersion(version: Int) = store.edit { it[DAY_RULES_VERSION] = version }
 
+    /**
+     * Файл настроек был испорчен и заменён пустым (createSettingsDataStore)? Отметка снимается:
+     * сказать человеку об этом нужно один раз.
+     */
+    suspend fun takeResetNotice(): Boolean {
+        // Обычный запуск — без записи файла
+        if (store.data.first()[SETTINGS_RESET] != true) return false
+        var reset = false
+        store.edit { p ->
+            reset = p[SETTINGS_RESET] == true
+            p.remove(SETTINGS_RESET)
+        }
+        return reset
+    }
+
     suspend fun setThemeMode(mode: ThemeMode) = store.edit { it[THEME_MODE] = mode.name }
 
     suspend fun setTimerStyle(style: TimerStyle) = store.edit { it[TIMER_STYLE] = style.name }

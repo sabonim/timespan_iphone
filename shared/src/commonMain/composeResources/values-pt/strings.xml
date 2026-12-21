@@ -663,6 +663,7 @@
     <string name="error_noise_file_gone">Não foi possível abrir o arquivo de ruído. Ele pode ter sido excluído ou movido. Escolha de novo nos ajustes do pomodoro.</string>
     <string name="error_sleep_trim_failed">Não foi possível corrigir um sono esquecido (de mais de um dia): o tempo extra deveria virar “%1$s”. Vamos tentar de novo na próxima vez que você abrir o app.</string>
     <string name="error_days_recompute_failed">Não foi possível recalcular os dias com a nova regra. As estatísticas de dias antigos podem estar erradas; vamos tentar de novo na próxima vez que você abrir o app.</string>
+    <string name="settings_reset_notice">O arquivo de configurações estava danificado, então as configurações voltaram ao padrão. Seu histórico está seguro. Confira os lembretes e o pomodoro em Configurações.</string>
     <string name="pomodoro_noise_in_breaks">Também nas pausas</string>
     <string name="pomodoro_noise_yielded">O ruído parou porque outro app começou a tocar som.</string>
     <string name="pomodoro_noise_resume">Ligar o ruído de novo</string>
