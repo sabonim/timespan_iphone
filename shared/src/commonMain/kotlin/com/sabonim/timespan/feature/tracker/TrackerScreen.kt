@@ -396,13 +396,7 @@ private fun CurrentCard(current: CurrentSession?, timerStyle: TimerStyle) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         if (current == null) {
-            // Украшение: вслух было бы «указательный палец вверх»
-            Text(
-                stringResource(Res.string.emoji_pick_hint),
-                style = MaterialTheme.typography.displayMedium,
-                modifier = Modifier.clearAndSetSemantics {},
-            )
-            Spacer(Modifier.height(Dimens.gap))
+            // Без пальца 👆 над заголовком (решение пользователя, 21.12.2026)
             Text(stringResource(Res.string.tracker_empty_title), style = MaterialTheme.typography.titleLarge)
             Text(
                 stringResource(Res.string.tracker_empty_text),

@@ -13,7 +13,6 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.padding
 import com.sabonim.timespan.core.ui.theme.ConsoleTheme
 
@@ -55,7 +54,6 @@ fun EmojiGrid(onPicked: (String) -> Unit, modifier: Modifier = Modifier) {
     val c = ConsoleTheme.colors
     val focus = remember { FocusRequester() }
     var field by remember { mutableStateOf(TextFieldValue("")) }
-    val text = field.text
     LaunchedEffect(Unit) { focus.requestFocus() }
     Box(modifier.padding(Dimens.screenPadding), contentAlignment = Alignment.TopCenter) {
         BasicTextField(
@@ -73,12 +71,8 @@ fun EmojiGrid(onPicked: (String) -> Unit, modifier: Modifier = Modifier) {
             textStyle = MaterialTheme.typography.displayMedium.copy(textAlign = TextAlign.Center, color = c.text900),
             cursorBrush = SolidColor(c.amber500),
             modifier = Modifier.fillMaxWidth().focusRequester(focus),
-            decorationBox = { inner ->
-                Box(contentAlignment = Alignment.Center) {
-                    if (text.isEmpty()) Text(stringResource(Res.string.emoji_pick_hint), style = MaterialTheme.typography.displayMedium)
-                    inner()
-                }
-            },
+            // Пустое поле — без подсказки-пальца, только курсор (решение пользователя, 21.12.2026)
+            decorationBox = { inner -> Box(contentAlignment = Alignment.Center) { inner() } },
         )
     }
 }

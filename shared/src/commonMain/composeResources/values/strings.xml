@@ -3,7 +3,6 @@
     <string name="app_name">Timespan</string>
 
     <!-- Не переводятся: эмодзи-украшения и названия языков на самих языках -->
-    <string name="emoji_pick_hint">👆</string>
     <string name="language_name_ru">Русский</string>
     <string name="language_name_en">English</string>
     <string name="language_name_es">Español</string>
