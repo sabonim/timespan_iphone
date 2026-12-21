@@ -47,6 +47,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.sabonim.timespan
+        # Общий файл живого таймера зовёт Kotlin только в приложении (у виджета Kotlin нет)
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) TIMESPAN_APP"
         FRAMEWORK_SEARCH_PATHS:
           - "$(inherited)"
           - "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"

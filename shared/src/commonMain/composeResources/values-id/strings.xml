@@ -209,12 +209,12 @@
     <string name="dnd_keep_no">Ingatkan saya</string>
 
     <!-- Просьба включить уведомления -->
-    <string name="notifications_banner_text">Notifikasi nonaktif — timer di panel notifikasi dan pengingat tidak akan muncul.</string>
+    <string name="notifications_banner_text">Notifikasi mati — tidak ada pengingat “Masih…?” dan sapaan pagi.</string>
     <string name="notifications_banner_enable">Aktifkan</string>
     <string name="action_close">Tutup</string>
     <string name="action_ok">OK</string>
-    <string name="onboarding_notify_title">Timer di panel notifikasi</string>
-    <string name="onboarding_notify_text">Izinkan notifikasi: timer dan tombol ganti cepat akan selalu ada di panel, dan sesekali saya akan bertanya “Masih lanjut?”.</string>
+    <string name="onboarding_notify_title">Pengingat</string>
+    <string name="onboarding_notify_text">Izinkan notifikasi: sesekali aku akan bertanya “Masih…?”, dan di pagi hari mengajakmu mencatat aktivitas pertama. Timer dan tombol ganti ada di Layar Terkunci.</string>
     <string name="onboarding_notify_allow">Izinkan notifikasi</string>
     <string name="onboarding_notify_granted">Notifikasi aktif ✓</string>
 

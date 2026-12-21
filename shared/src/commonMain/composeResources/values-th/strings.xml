@@ -216,12 +216,12 @@
     <string name="dnd_keep_no">เปิดการเตือน</string>
 
     <!-- Просьба включить уведомления -->
-    <string name="notifications_banner_text">การแจ้งเตือนปิดอยู่ — จะไม่มีตัวจับเวลาในแผงการแจ้งเตือนและไม่มีการเตือน</string>
+    <string name="notifications_banner_text">การแจ้งเตือนปิดอยู่ — จะไม่มีการเตือน “ยังทำ…อยู่ไหม?” และคำทักทายตอนเช้า</string>
     <string name="notifications_banner_enable">เปิด</string>
     <string name="action_close">ปิด</string>
     <string name="action_ok">ตกลง</string>
-    <string name="onboarding_notify_title">ตัวจับเวลาในแผงการแจ้งเตือน</string>
-    <string name="onboarding_notify_text">อนุญาตการแจ้งเตือน แล้วตัวจับเวลาและปุ่มสลับด่วนจะอยู่ในแผงการแจ้งเตือน และเราจะถามเป็นระยะว่า “ยังทำอยู่ไหม?”</string>
+    <string name="onboarding_notify_title">การเตือน</string>
+    <string name="onboarding_notify_text">อนุญาตการแจ้งเตือน: บางครั้งฉันจะถามว่า “ยังทำ…อยู่ไหม?” และตอนเช้าจะชวนให้บันทึกกิจกรรมแรก ตัวจับเวลาและปุ่มสลับอยู่บนหน้าจอล็อก</string>
     <string name="onboarding_notify_allow">อนุญาตการแจ้งเตือน</string>
     <string name="onboarding_notify_granted">เปิดการแจ้งเตือนแล้ว ✓</string>
 

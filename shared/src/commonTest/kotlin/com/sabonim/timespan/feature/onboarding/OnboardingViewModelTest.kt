@@ -30,7 +30,7 @@ class OnboardingViewModelTest {
         activities = env.activities,
         settings = env.settings,
         messages = messages,
-        access = NotificationAccess(),
+        access = NotificationAccess(com.sabonim.timespan.platform.notifications.NoNotifications, com.sabonim.timespan.core.ui.AppForeground()),
     ))
 
     @BeforeTest

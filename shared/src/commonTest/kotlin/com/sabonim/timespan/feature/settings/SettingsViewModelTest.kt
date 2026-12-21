@@ -33,7 +33,7 @@ class SettingsViewModelTest {
     fun setUp() {
         main.start()
         env = main.closing(TestEnvironment())
-        vm = main.keep(SettingsViewModel(env.settings, env.tracking, messages, NotificationAccess()))
+        vm = main.keep(SettingsViewModel(env.settings, env.tracking, messages, NotificationAccess(com.sabonim.timespan.platform.notifications.NoNotifications, com.sabonim.timespan.core.ui.AppForeground())))
     }
 
     @AfterTest

@@ -211,12 +211,12 @@
     <string name="dnd_keep_no">Reativar</string>
 
     <!-- Просьба включить уведомления -->
-    <string name="notifications_banner_text">As notificações estão desativadas — sem cronômetro na aba de notificações e sem lembretes.</string>
+    <string name="notifications_banner_text">As notificações estão desativadas — sem lembretes “Ainda está…?” e sem saudação matinal.</string>
     <string name="notifications_banner_enable">Ativar</string>
     <string name="action_close">Fechar</string>
     <string name="action_ok">OK</string>
-    <string name="onboarding_notify_title">Cronômetro na aba de notificações</string>
-    <string name="onboarding_notify_text">Permita as notificações: o cronômetro e os botões de troca rápida ficam na aba, e de vez em quando vou perguntar “Ainda nessa?”.</string>
+    <string name="onboarding_notify_title">Lembretes</string>
+    <string name="onboarding_notify_text">Permita as notificações: de vez em quando vou perguntar “Ainda está…?”, e de manhã vou convidar você a registrar a primeira atividade. O cronômetro e os botões de troca ficam na tela bloqueada.</string>
     <string name="onboarding_notify_allow">Permitir notificações</string>
     <string name="onboarding_notify_granted">Notificações ativadas ✓</string>
 

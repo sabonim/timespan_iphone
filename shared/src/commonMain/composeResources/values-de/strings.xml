@@ -210,12 +210,12 @@
     <string name="dnd_keep_no">Einschalten</string>
 
     <!-- Просьба включить уведомления -->
-    <string name="notifications_banner_text">Benachrichtigungen sind aus – kein Timer in der Benachrichtigungsleiste und keine Erinnerungen.</string>
+    <string name="notifications_banner_text">Mitteilungen sind aus — keine Erinnerungen „Noch dabei…?“ und kein Morgengruß.</string>
     <string name="notifications_banner_enable">Einschalten</string>
     <string name="action_close">Schließen</string>
     <string name="action_ok">OK</string>
-    <string name="onboarding_notify_title">Timer immer im Blick</string>
-    <string name="onboarding_notify_text">Erlauben Sie Benachrichtigungen: Dann bleiben der Timer und die Tasten zum schnellen Wechseln in der Leiste, und ab und zu frage ich nach: „Noch dabei…?“</string>
+    <string name="onboarding_notify_title">Erinnerungen</string>
+    <string name="onboarding_notify_text">Erlaube Mitteilungen: Ab und zu frage ich „Noch dabei…?“, und morgens lade ich dich ein, die erste Aktivität zu starten. Timer und Wechseltasten sind auf dem Sperrbildschirm.</string>
     <string name="onboarding_notify_allow">Benachrichtigungen erlauben</string>
     <string name="onboarding_notify_granted">Benachrichtigungen sind an ✓</string>
 

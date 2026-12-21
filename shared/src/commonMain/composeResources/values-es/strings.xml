@@ -211,12 +211,12 @@
     <string name="dnd_keep_no">Recordarme</string>
 
     <!-- Просьба включить уведомления -->
-    <string name="notifications_banner_text">Las notificaciones están desactivadas: no hay temporizador en el panel de notificaciones ni recordatorios.</string>
+    <string name="notifications_banner_text">Las notificaciones están desactivadas: no habrá recordatorios «¿Sigues con…?» ni saludo matutino.</string>
     <string name="notifications_banner_enable">Activar</string>
     <string name="action_close">Cerrar</string>
     <string name="action_ok">Aceptar</string>
-    <string name="onboarding_notify_title">Temporizador en el panel</string>
-    <string name="onboarding_notify_text">Permite las notificaciones: el temporizador y los botones para cambiar rápido estarán en el panel, y de vez en cuando te preguntaré “¿Sigues en ello?”.</string>
+    <string name="onboarding_notify_title">Recordatorios</string>
+    <string name="onboarding_notify_text">Permite las notificaciones: de vez en cuando te preguntaré «¿Sigues con…?» y por la mañana te invitaré a registrar tu primera actividad. El temporizador y los botones de cambio están en la pantalla bloqueada.</string>
     <string name="onboarding_notify_allow">Permitir notificaciones</string>
     <string name="onboarding_notify_granted">Notificaciones activadas ✓</string>
 

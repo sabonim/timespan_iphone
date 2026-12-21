@@ -38,8 +38,13 @@ fun createSettingsDataStore(): DataStore<Preferences> =
     createSettingsDataStore { (documentsDir() + "/settings.preferences_pb").toPath() }
 
 /** Части приложения на файлах iPhone: БД, настройки и картинки дел — в «Документах» приложения. */
-fun createAppContainer(): com.sabonim.timespan.AppContainer = com.sabonim.timespan.AppContainer(
+fun createAppContainer(
+    notifications: com.sabonim.timespan.platform.notifications.NotificationSystem,
+    live: com.sabonim.timespan.platform.notifications.LiveActivityPort,
+): com.sabonim.timespan.AppContainer = com.sabonim.timespan.AppContainer(
     db = createDatabase(),
     dataStore = createSettingsDataStore(),
     filesDir = (documentsDir() + "/files").toPath(),
+    notificationSystem = notifications,
+    liveActivity = live,
 )

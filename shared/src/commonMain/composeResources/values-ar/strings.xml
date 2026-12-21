@@ -214,12 +214,12 @@
     <string name="dnd_keep_no">تشغيل التذكيرات</string>
 
     <!-- Просьба включить уведомления -->
-    <string name="notifications_banner_text">الإشعارات متوقفة، لذا لن يظهر المؤقّت في لوحة الإشعارات ولن تصل التذكيرات.</string>
+    <string name="notifications_banner_text">الإشعارات متوقفة — لن تصلك تذكيرات «هل ما زلت…؟» ولا تحية الصباح.</string>
     <string name="notifications_banner_enable">تفعيل</string>
     <string name="action_close">إغلاق</string>
     <string name="action_ok">حسنًا</string>
-    <string name="onboarding_notify_title">المؤقّت في لوحة الإشعارات</string>
-    <string name="onboarding_notify_text">عند السماح بالإشعارات، يبقى المؤقّت وأزرار التبديل السريع في لوحة الإشعارات، وأسأل من حين لآخر: «ما زلت…؟».</string>
+    <string name="onboarding_notify_title">التذكيرات</string>
+    <string name="onboarding_notify_text">اسمح بالإشعارات: سأسألك أحيانًا «هل ما زلت…؟»، وفي الصباح سأدعوك لتسجيل أول نشاط. المؤقت وأزرار التبديل على شاشة القفل.</string>
     <string name="onboarding_notify_allow">السماح بالإشعارات</string>
     <string name="onboarding_notify_granted">الإشعارات مفعّلة ✓</string>
 

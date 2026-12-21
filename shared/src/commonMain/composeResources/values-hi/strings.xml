@@ -216,12 +216,12 @@
     <string name="dnd_keep_no">चालू करें</string>
 
     <!-- Просьба включить уведомления -->
-    <string name="notifications_banner_text">सूचनाएं बंद हैं — सूचना पैनल में न टाइमर दिखेगा, न रिमाइंडर आएंगे.</string>
+    <string name="notifications_banner_text">सूचनाएँ बंद हैं — “अभी भी…?” रिमाइंडर और सुबह का अभिवादन नहीं आएगा।</string>
     <string name="notifications_banner_enable">चालू करें</string>
     <string name="action_close">बंद करें</string>
     <string name="action_ok">ठीक है</string>
-    <string name="onboarding_notify_title">सूचना पैनल में टाइमर</string>
-    <string name="onboarding_notify_text">सूचनाएं भेजने की अनुमति दें: टाइमर और गतिविधि बदलने के बटन सूचना पैनल में रहेंगे, और बीच-बीच में पूछा जाएगा: “अब भी यही चल रहा है?”</string>
+    <string name="onboarding_notify_title">रिमाइंडर</string>
+    <string name="onboarding_notify_text">सूचनाओं की अनुमति दें: कभी-कभी मैं पूछूँगा “अभी भी…?”, और सुबह पहली गतिविधि दर्ज करने के लिए बुलाऊँगा। टाइमर और बदलने के बटन लॉक स्क्रीन पर हैं।</string>
     <string name="onboarding_notify_allow">सूचनाओं की अनुमति दें</string>
     <string name="onboarding_notify_granted">सूचनाएं चालू हैं ✓</string>
 

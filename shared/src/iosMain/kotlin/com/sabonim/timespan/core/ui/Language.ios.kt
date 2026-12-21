@@ -46,3 +46,5 @@ actual object LocalAppLocale {
         }
     }
 }
+
+actual fun resourceLanguageTag(): String = NSLocale.preferredLanguages.first() as String

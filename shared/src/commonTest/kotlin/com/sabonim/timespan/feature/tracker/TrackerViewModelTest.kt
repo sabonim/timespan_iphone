@@ -66,7 +66,7 @@ class TrackerViewModelTest {
             stats = env.stats,
             settings = env.settings,
             notificationState = env.notificationState,
-            access = NotificationAccess(),
+            access = NotificationAccess(com.sabonim.timespan.platform.notifications.NoNotifications, com.sabonim.timespan.core.ui.AppForeground()),
             tracking = env.tracking,
             pomodoro = env.pomodoro,
             praise = praiseOverlay,

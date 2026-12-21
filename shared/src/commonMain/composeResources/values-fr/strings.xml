@@ -211,12 +211,12 @@
     <string name="dnd_keep_no">Réactiver</string>
 
     <!-- Просьба включить уведомления -->
-    <string name="notifications_banner_text">Notifications désactivées\u00A0: ni chrono dans le volet des notifications, ni rappels.</string>
+    <string name="notifications_banner_text">Les notifications sont désactivées : pas de rappels « Toujours en train de… ? » ni de message du matin.</string>
     <string name="notifications_banner_enable">Activer</string>
     <string name="action_close">Fermer</string>
     <string name="action_ok">OK</string>
-    <string name="onboarding_notify_title">Le chrono dans le volet</string>
-    <string name="onboarding_notify_text">Autorisez les notifications\u00A0: le chrono et les boutons de changement rapide resteront dans le volet des notifications, et de temps en temps je vous demanderai «\u00A0Toujours en cours\u00A0?\u00A0».</string>
+    <string name="onboarding_notify_title">Rappels</string>
+    <string name="onboarding_notify_text">Autorisez les notifications : de temps en temps, je demanderai « Toujours en train de… ? », et le matin je vous inviterai à noter votre première activité. Le minuteur et les boutons de changement sont sur l'écran verrouillé.</string>
     <string name="onboarding_notify_allow">Autoriser les notifications</string>
     <string name="onboarding_notify_granted">Notifications activées ✓</string>
 

@@ -210,12 +210,12 @@
     <string name="dnd_keep_no">Напоминать</string>
 
     <!-- Просьба включить уведомления -->
-    <string name="notifications_banner_text">Уведомления выключены — не будет таймера в шторке и напоминаний.</string>
+    <string name="notifications_banner_text">Уведомления выключены — не будет напоминаний «Вы всё ещё…?» и утреннего приглашения.</string>
     <string name="notifications_banner_enable">Включить</string>
     <string name="action_close">Закрыть</string>
     <string name="action_ok">ОК</string>
-    <string name="onboarding_notify_title">Таймер в шторке</string>
-    <string name="onboarding_notify_text">Разрешите уведомления: в шторке будут таймер и кнопки быстрой смены, а я иногда спрошу «Вы всё ещё…?».</string>
+    <string name="onboarding_notify_title">Напоминания</string>
+    <string name="onboarding_notify_text">Разрешите уведомления: я иногда спрошу «Вы всё ещё…?», а утром приглашу отметить первое дело. Таймер и кнопки смены — на экране блокировки.</string>
     <string name="onboarding_notify_allow">Разрешить уведомления</string>
     <string name="onboarding_notify_granted">Уведомления включены ✓</string>
 

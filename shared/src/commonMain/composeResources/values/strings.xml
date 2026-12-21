@@ -229,12 +229,12 @@
     <string name="dnd_keep_no">Remind me</string>
 
     <!-- Просьба включить уведомления -->
-    <string name="notifications_banner_text">Notifications are off — no timer in the notification shade and no reminders.</string>
+    <string name="notifications_banner_text">Notifications are off — no “Still doing…?” reminders and no morning greeting.</string>
     <string name="notifications_banner_enable">Turn on</string>
     <string name="action_close">Close</string>
     <string name="action_ok">OK</string>
-    <string name="onboarding_notify_title">Timer in the notification shade</string>
-    <string name="onboarding_notify_text">Allow notifications: the timer and quick switch buttons will stay in the shade, and now and then I'll ask “Still doing…?”.</string>
+    <string name="onboarding_notify_title">Reminders</string>
+    <string name="onboarding_notify_text">Allow notifications: now and then I'll ask “Still doing…?”, and in the morning I'll invite you to log your first activity. The timer and switch buttons are on the Lock Screen.</string>
     <string name="onboarding_notify_allow">Allow notifications</string>
     <string name="onboarding_notify_granted">Notifications are on ✓</string>
 

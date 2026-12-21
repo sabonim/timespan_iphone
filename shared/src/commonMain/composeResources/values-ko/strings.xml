@@ -209,12 +209,12 @@
     <string name="dnd_keep_no">다시 켜기</string>
 
     <!-- Просьба включить уведомления -->
-    <string name="notifications_banner_text">알림이 꺼져 있어요. 알림창에 타이머가 보이지 않고 리마인더도 오지 않아요.</string>
+    <string name="notifications_banner_text">알림이 꺼져 있어요. “아직 … 중인가요?” 알림과 아침 인사가 오지 않아요.</string>
     <string name="notifications_banner_enable">켜기</string>
     <string name="action_close">닫기</string>
     <string name="action_ok">확인</string>
-    <string name="onboarding_notify_title">알림창에 타이머 표시</string>
-    <string name="onboarding_notify_text">알림을 허용해 주세요. 타이머와 빠른 전환 버튼이 알림창에 계속 표시되고, 가끔 “아직 하고 계세요?” 하고 물어볼게요.</string>
+    <string name="onboarding_notify_title">리마인더</string>
+    <string name="onboarding_notify_text">알림을 허용해 주세요. 가끔 “아직 … 중인가요?”라고 묻고, 아침에는 첫 활동을 기록하도록 알려 드릴게요. 타이머와 전환 버튼은 잠금 화면에 있어요.</string>
     <string name="onboarding_notify_allow">알림 허용</string>
     <string name="onboarding_notify_granted">알림이 켜져 있어요 ✓</string>
 

@@ -211,12 +211,12 @@
     <string name="dnd_keep_no">Avvisami</string>
 
     <!-- Просьба включить уведомления -->
-    <string name="notifications_banner_text">Le notifiche sono disattivate: niente timer nell’area notifiche e niente promemoria.</string>
+    <string name="notifications_banner_text">Le notifiche sono disattivate: niente promemoria «Stai ancora…?» né saluto del mattino.</string>
     <string name="notifications_banner_enable">Attiva</string>
     <string name="action_close">Chiudi</string>
     <string name="action_ok">OK</string>
-    <string name="onboarding_notify_title">Timer nell’area notifiche</string>
-    <string name="onboarding_notify_text">Consenti le notifiche: il timer e i pulsanti per cambiare al volo resteranno nell’area notifiche e ogni tanto ti chiederò “Ancora in corso?”.</string>
+    <string name="onboarding_notify_title">Promemoria</string>
+    <string name="onboarding_notify_text">Consenti le notifiche: ogni tanto ti chiederò «Stai ancora…?» e al mattino ti inviterò a segnare la prima attività. Timer e pulsanti di cambio sono nella schermata di blocco.</string>
     <string name="onboarding_notify_allow">Consenti notifiche</string>
     <string name="onboarding_notify_granted">Notifiche attive ✓</string>
 

@@ -1,18 +1,14 @@
-// Четыре пробы блока 0. Источники (прочитаны 12.12.2026):
-// 1. developer.apple.com/documentation/usernotifications/declaring-your-actionable-notification-types
-// 2. developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities
-//    (pushType: nil — обновления только из приложения, push не нужен)
+// Пробы блока 0, что ещё не стали частью приложения (будильник и шум — блок 6; уведомление и живой
+// таймер стали ей в блоке 5). Источники (прочитаны 12.12.2026):
 // 3. developer.apple.com/documentation/alarmkit/scheduling-an-alarm-with-alarmkit,
 //    developer.apple.com/documentation/alarmkit/alarmpresentation/alert-swift.struct
 //    (с iOS 26.1 кнопку «Стоп» даёт система, старый init — только для 26.0)
 // 4. developer.apple.com/documentation/avfoundation/configuring-your-app-for-media-playback,
 //    developer.apple.com/documentation/avfaudio/avaudiosourcenode
-import ActivityKit
 import AVFAudio
 import Foundation
 import Shared
 import SwiftUI
-import UserNotifications
 
 #if canImport(AlarmKit)
 import AlarmKit
@@ -21,29 +17,6 @@ import AlarmKit
 final class SwiftProbes: NSObject, ProbeActions {
     static let shared = SwiftProbes()
     private let noise = NoisePlayer()
-
-    func scheduleNotification() {
-        NotificationProbe.shared.scheduleIn10Seconds()
-    }
-
-    func startLiveActivity() {
-        guard ActivityAuthorizationInfo().areActivitiesEnabled else {
-            report("Проба 2: живые активности выключены в Настройках")
-            return
-        }
-        let attributes = ProbeActivityAttributes(name: "Проба")
-        let state = ProbeActivityAttributes.ContentState(title: "Работа", startedAt: Date())
-        do {
-            _ = try Activity.request(
-                attributes: attributes,
-                content: ActivityContent(state: state, staleDate: nil),
-                pushType: nil
-            )
-            report("Проба 2: таймер запущен — заблокируйте экран и нажмите «Сменить»")
-        } catch {
-            report("Проба 2: ошибка — \(error.localizedDescription)")
-        }
-    }
 
     func scheduleAlarm() {
         if #available(iOS 26.0, *) {
@@ -55,89 +28,6 @@ final class SwiftProbes: NSObject, ProbeActions {
 
     func toggleNoise() {
         noise.toggle()
-    }
-}
-
-// MARK: - 1. Уведомление с кнопками
-
-final class NotificationProbe: NSObject, UNUserNotificationCenterDelegate {
-    static let shared = NotificationProbe()
-    static let categoryID = "PROBE_CATEGORY"
-    static let yesActionID = "PROBE_YES"
-    static let changeActionID = "PROBE_CHANGE"
-
-    func register() {
-        let center = UNUserNotificationCenter.current()
-        center.delegate = self
-        let yes = UNNotificationAction(identifier: Self.yesActionID, title: "Да", options: [])
-        let change = UNNotificationAction(identifier: Self.changeActionID, title: "Сменить", options: [.foreground])
-        let category = UNNotificationCategory(
-            identifier: Self.categoryID,
-            actions: [yes, change],
-            intentIdentifiers: [],
-            options: []
-        )
-        center.setNotificationCategories([category])
-    }
-
-    func scheduleIn10Seconds() {
-        let center = UNUserNotificationCenter.current()
-        center.requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
-            guard granted else {
-                report("Проба 1: уведомления не разрешены")
-                return
-            }
-            let content = UNMutableNotificationContent()
-            content.title = "Timespan"
-            content.body = "Вы всё ещё заняты пробой?"
-            content.sound = .default
-            content.categoryIdentifier = Self.categoryID
-            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 10, repeats: false)
-            let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
-            center.add(request) { error in
-                if let error {
-                    report("Проба 1: ошибка — \(error.localizedDescription)")
-                } else {
-                    report("Проба 1: уведомление придёт через 10 с — заблокируйте экран")
-                }
-            }
-        }
-    }
-
-    /// Сразу показать короткое уведомление — так видно, что кнопка сработала без открытия приложения.
-    private func confirm(_ text: String) {
-        let content = UNMutableNotificationContent()
-        content.title = "Timespan"
-        content.body = text
-        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
-        UNUserNotificationCenter.current().add(request)
-    }
-
-    func userNotificationCenter(
-        _ center: UNUserNotificationCenter,
-        willPresent notification: UNNotification,
-        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
-    ) {
-        completionHandler([.banner, .list, .sound])
-    }
-
-    func userNotificationCenter(
-        _ center: UNUserNotificationCenter,
-        didReceive response: UNNotificationResponse,
-        withCompletionHandler completionHandler: @escaping () -> Void
-    ) {
-        switch response.actionIdentifier {
-        case Self.yesActionID:
-            report("Проба 1: нажато «Да»")
-            confirm("Проба 1: кнопка «Да» сработала")
-        case Self.changeActionID:
-            report("Проба 1: нажато «Сменить» — приложение открылось")
-        case UNNotificationDefaultActionIdentifier:
-            report("Проба 1: нажато само уведомление")
-        default:
-            break
-        }
-        completionHandler()
     }
 }
 

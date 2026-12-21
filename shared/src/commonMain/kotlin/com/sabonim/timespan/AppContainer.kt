@@ -24,7 +24,13 @@ import com.sabonim.timespan.data.settings.SettingsRepository
 import com.sabonim.timespan.domain.pomodoro.PomodoroService
 import com.sabonim.timespan.domain.tracking.TrackingService
 import com.sabonim.timespan.feature.tracker.AppOpenController
+import com.sabonim.timespan.platform.notifications.LiveActivityPort
+import com.sabonim.timespan.platform.notifications.NoLiveActivity
+import com.sabonim.timespan.platform.notifications.NoNotifications
 import com.sabonim.timespan.platform.notifications.NotificationAccess
+import com.sabonim.timespan.platform.notifications.NotificationActionHandler
+import com.sabonim.timespan.platform.notifications.NotificationSystem
+import com.sabonim.timespan.platform.sync.SystemSync
 import com.sabonim.timespan.resources.Res
 import com.sabonim.timespan.resources.error_days_recompute_failed
 import com.sabonim.timespan.resources.settings_reset_notice
@@ -47,6 +53,9 @@ class AppContainer(
     /** Папка файлов приложения: в ней папка картинок дел. */
     filesDir: Path,
     val clock: AppClock = LiveZoneClock,
+    /** Уведомления и живой таймер системы; в тестах — пустые. */
+    notificationSystem: NotificationSystem = NoNotifications,
+    liveActivity: LiveActivityPort = NoLiveActivity,
 ) {
     /** Как ApplicationScope Android-версии: наблюдатели уровня приложения. */
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -66,9 +75,14 @@ class AppContainer(
     val foreground = AppForeground()
     val messages = UserMessages()
     val praise = PraiseOverlay()
-    val notificationAccess = NotificationAccess()
+    val notificationAccess = NotificationAccess(notificationSystem, foreground)
     val freedomName = FreedomName(activities)
     private val appOpen = AppOpenController(tracking, messages, foreground, freedomName, scope)
+    val systemSync = SystemSync(
+        sessions, stats, activities, settings, notificationState, foreground, notificationAccess,
+        notificationSystem, liveActivity, messages, clock, scope,
+    )
+    val notificationActions = NotificationActionHandler(tracking, systemSync, messages)
 
     private var started = false
 
@@ -77,6 +91,7 @@ class AppContainer(
         if (started) return
         started = true
         appOpen.start()
+        systemSync.start()
         scope.launch { PackSvgs.preload() }
         scope.launch {
             try {

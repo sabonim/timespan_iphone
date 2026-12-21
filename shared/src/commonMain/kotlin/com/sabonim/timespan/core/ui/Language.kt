@@ -79,3 +79,6 @@ val AppLocale.isRtl: Boolean get() = language == "ar"
  * корейском и тайском.
  */
 val AppLocale.hasLetterSpacing: Boolean get() = language !in setOf("ar", "hi", "ja", "ko", "th")
+
+/** Язык ресурсов вне экрана (уведомления): на iPhone — первый из `AppleLanguages`, куда кладётся выбор. */
+expect fun resourceLanguageTag(): String

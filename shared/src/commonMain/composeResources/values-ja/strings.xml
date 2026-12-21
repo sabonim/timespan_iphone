@@ -209,12 +209,12 @@
     <string name="dnd_keep_no">再開する</string>
 
     <!-- Просьба включить уведомления -->
-    <string name="notifications_banner_text">通知がオフです。通知シェードにタイマーが表示されず、リマインダーも届きません。</string>
+    <string name="notifications_banner_text">通知がオフです。「まだ…中ですか？」のリマインダーと朝のあいさつは届きません。</string>
     <string name="notifications_banner_enable">オンにする</string>
     <string name="action_close">閉じる</string>
     <string name="action_ok">OK</string>
-    <string name="onboarding_notify_title">通知シェードにタイマー</string>
-    <string name="onboarding_notify_text">通知を許可してください。タイマーとすばやく切り替えるボタンが通知シェードに表示され、ときどき「まだ続けていますか？」とお尋ねします。</string>
+    <string name="onboarding_notify_title">リマインダー</string>
+    <string name="onboarding_notify_text">通知を許可してください。ときどき「まだ…中ですか？」と尋ね、朝には最初のアクティビティの記録をお知らせします。タイマーと切り替えボタンはロック画面にあります。</string>
     <string name="onboarding_notify_allow">通知を許可</string>
     <string name="onboarding_notify_granted">通知はオンです ✓</string>
 

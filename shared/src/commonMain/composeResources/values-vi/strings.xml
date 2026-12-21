@@ -218,12 +218,12 @@
     <string name="dnd_keep_no">Nhắc tôi</string>
 
     <!-- Просьба включить уведомления -->
-    <string name="notifications_banner_text">Thông báo đang tắt — không có đồng hồ trên thanh thông báo và không có lời nhắc.</string>
+    <string name="notifications_banner_text">Thông báo đang tắt — sẽ không có lời nhắc “Vẫn đang…?” và lời chào buổi sáng.</string>
     <string name="notifications_banner_enable">Bật</string>
     <string name="action_close">Đóng</string>
     <string name="action_ok">OK</string>
-    <string name="onboarding_notify_title">Đồng hồ trên thanh thông báo</string>
-    <string name="onboarding_notify_text">Hãy cho phép thông báo: đồng hồ và nút chuyển nhanh sẽ nằm trên thanh thông báo, và thỉnh thoảng Timespan sẽ hỏi “Vẫn đang làm chứ?”.</string>
+    <string name="onboarding_notify_title">Lời nhắc</string>
+    <string name="onboarding_notify_text">Cho phép thông báo: thỉnh thoảng mình sẽ hỏi “Vẫn đang…?”, và buổi sáng sẽ mời bạn ghi hoạt động đầu tiên. Bộ hẹn giờ và nút chuyển nằm trên Màn hình khóa.</string>
     <string name="onboarding_notify_allow">Cho phép thông báo</string>
     <string name="onboarding_notify_granted">Đã bật thông báo ✓</string>
 

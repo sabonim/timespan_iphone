@@ -27,3 +27,5 @@ actual object LocalAppLocale {
         CompositionLocalProvider(LocalAppLocale provides (value ?: Locale.getDefault().toLanguageTag()), content = content)
     }
 }
+
+actual fun resourceLanguageTag(): String = LanguageStore.load() ?: Locale.getDefault().toLanguageTag()
