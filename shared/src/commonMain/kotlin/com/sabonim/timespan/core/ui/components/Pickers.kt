@@ -103,7 +103,8 @@ internal fun pickedEmoji(text: String): String? {
         } else {
             code = ch.code
             i += 1
-            if (ch.isLetter() || ch.isWhitespace()) return null
+            // Сначала список эмодзи: ℹ (2139) по Unicode — буква (категория Ll)
+            if (!isEmojiCode(code) && (ch.isLetter() || ch.isWhitespace())) return null
             if (ch.isDigit() || ch == '#' || ch == '*') {
                 if (!keycap) return null
                 continue

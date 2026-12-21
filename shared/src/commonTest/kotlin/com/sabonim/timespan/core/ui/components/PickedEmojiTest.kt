@@ -9,7 +9,7 @@ class PickedEmojiTest {
 
     @Test
     fun `emoji of every kind becomes the icon`() {
-        listOf("😀", "❤️", "☕", "⭐", "👍🏽", "👩‍💻", "🇷🇺", "1️⃣", "#️⃣", "✈️").forEach {
+        listOf("😀", "❤️", "☕", "⭐", "👍🏽", "👩‍💻", "🇷🇺", "1️⃣", "#️⃣", "✈️", "\u2139\uFE0F", "\u2139").forEach {
             assertEquals(it, pickedEmoji(it), it)
         }
     }

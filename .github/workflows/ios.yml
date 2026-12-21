@@ -39,14 +39,20 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
-      # Кэш Kotlin/Native сохраняется и когда сборка упала — иначе ~1 ГБ качается заново
-      # («Always save cache» — github.com/actions/cache, save/README.md и caching-strategies.md, прочитано 21.12.2026)
+      # Кэш Kotlin/Native. Полный сохраняется в самом конце и только после удачной сборки — записанный
+      # кэш уже не заменить, неполный остался бы навсегда. Упавшая сборка сохраняет «черновик» под
+      # своим ключом (иначе ~1 ГБ качается заново); отменённая — ничего. Шаги сохранения — в конце файла.
+      # Источники (прочитаны 21.12.2026): github.com/actions/cache — restore/README.md (cache-hit верен
+      # только при точном ключе; cache-matched-key, restore-keys), save/README.md;
+      # docs.github.com/en/actions/reference/workflows-and-actions/expressions (success, failure, cancelled)
       - name: Кэш Kotlin/Native
         id: konan
         uses: actions/cache/restore@v6
         with:
           path: ~/.konan
           key: konan-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: |
+            konan-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}-partial-
 
       - name: Выбрать Xcode 26.4.1
         run: sudo xcode-select -s /Applications/Xcode_26.4.1.app/Contents/Developer
@@ -64,13 +70,6 @@ jobs:
       - name: Упавшие тесты — заметками сборки
         if: failure() && steps.tests.conclusion == 'failure'
         run: python3 .github/scripts/failed_tests.py
-
-      - name: Сохранить кэш Kotlin/Native
-        if: always() && steps.konan.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v6
-        with:
-          path: ~/.konan
-          key: ${{ steps.konan.outputs.cache-primary-key }}
 
       - name: Создать проект Xcode
         run: xcodegen generate --spec iosApp/project.yml
@@ -143,3 +142,19 @@ jobs:
         run: |
           echo "### Файл для Sideloadly: ${{ steps.ipa.outputs.artifact-url }}" >> "$GITHUB_STEP_SUMMARY"
           echo "### Снимок экрана: ${{ steps.png.outputs.artifact-url }}" >> "$GITHUB_STEP_SUMMARY"
+
+      # Без условия про статус шаг идёт только после удачной сборки (success() по умолчанию)
+      - name: Сохранить кэш Kotlin/Native
+        if: steps.konan.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.konan
+          key: ${{ steps.konan.outputs.cache-primary-key }}
+
+      # failure() при отмене ложно; черновик один на набор версий — второй раз не пишется
+      - name: Сохранить черновик кэша Kotlin/Native (сборка упала)
+        if: failure() && steps.konan.outputs.cache-hit != 'true' && steps.konan.outputs.cache-matched-key == ''
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.konan
+          key: ${{ steps.konan.outputs.cache-primary-key }}-partial-${{ github.run_id }}

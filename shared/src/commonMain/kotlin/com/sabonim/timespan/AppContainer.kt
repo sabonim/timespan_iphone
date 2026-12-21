@@ -90,12 +90,9 @@ class AppContainer(
         }
         scope.launch {
             try {
-                // Настройки сброшены из-за испорченного файла — сказать; картинки в этот раз не убирать:
-                // ссылка на картинку помодоро пропала вместе с настройками, файл ещё может пригодиться
-                if (settings.takeResetNotice()) {
-                    messages.inform(Res.string.settings_reset_notice)
-                    return@launch
-                }
+                // Настройки сброшены из-за испорченного файла — сказать. Картинка помодоро при этом
+                // уходит вместе с остальными лишними: ссылка на неё пропала, вернуть её нечем
+                if (settings.takeResetNotice()) messages.inform(Res.string.settings_reset_notice)
                 iconUsage.sweep()
             } catch (e: CancellationException) {
                 throw e
