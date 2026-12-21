@@ -34,7 +34,8 @@ private fun openUrl(url: String, done: (Boolean) -> Unit) {
  * Модель — код вида «iPhone15,2», как Build.MODEL в Android-версии (AboutSection.kt там):
  * поле machine из uname(3), «Machine hardware platform» (developer.apple.com/library/archive/
  * documentation/System/Conceptual/ManPages_iPhoneOS/man3/uname.3.html, прочитано 19.12.2026).
- * Не вышло — UIDevice.model («iPhone»). Версия — UIDevice.systemVersion
+ * Не вышло — UIDevice.model («iPhone»). Перед кодом — название модели, если оно есть в
+ * таблице (DeviceModel.kt; решение пользователя 21.12.2026). Версия — UIDevice.systemVersion
  * (developer.apple.com/documentation/uikit/uidevice, прочитано 19.12.2026).
  */
 @OptIn(ExperimentalForeignApi::class)
@@ -44,5 +45,5 @@ actual fun deviceInfo(): Pair<String, String> {
         val info = alloc<utsname>()
         if (uname(info.ptr) == 0) info.machine.toKString() else ""
     }
-    return machine.ifBlank { device.model } to device.systemVersion
+    return deviceModelLabel(machine.ifBlank { device.model }) to device.systemVersion
 }
