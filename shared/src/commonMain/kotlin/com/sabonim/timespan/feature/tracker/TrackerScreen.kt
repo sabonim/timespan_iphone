@@ -45,6 +45,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import com.sabonim.timespan.core.ui.durationTexts
 import org.jetbrains.compose.resources.stringResource
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -396,7 +397,8 @@ private fun CurrentCard(current: CurrentSession?, timerStyle: TimerStyle) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         if (current == null) {
-            // Без пальца 👆 над заголовком (решение пользователя, 21.12.2026)
+            // Вместо пальца 👆 — те же часы на нуле, бледные, на том же месте, где пойдёт
+            // время (решение пользователя, 21.12.2026)
             Text(stringResource(Res.string.tracker_empty_title), style = MaterialTheme.typography.titleLarge)
             Text(
                 stringResource(Res.string.tracker_empty_text),
@@ -404,6 +406,8 @@ private fun CurrentCard(current: CurrentSession?, timerStyle: TimerStyle) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
+            Spacer(Modifier.height(Dimens.cardGap))
+            TimerView(null, timerStyle, Modifier.alpha(IDLE_CLOCK_ALPHA))
             return@Column
         }
         NowHeading(current)
@@ -540,3 +544,6 @@ private fun ActivityTile(
         }
     }
 }
+
+/** Часы на пустом экране — бледные: видно, где пойдёт время, но не спорят с текстом. */
+private const val IDLE_CLOCK_ALPHA = 0.3f

@@ -52,21 +52,23 @@ fun sampleTimerSizes() = TimerSizes(words = MaterialTheme.typography.titleMedium
  * хранится — считается от [start]. Часы — общие с помодоро (ClockFaces.kt).
  * Иконки дела внутри нет ни у одного вида: она в строке над часами (макет).
  * [sample] — образец в настройках: шкала кольца не крутится (GlowRing).
+ * [start] = null — дела нет: часы стоят на нуле (пустой экран трекера, решение пользователя
+ * 21.12.2026); вслух не читаются — там и так написано, что делать.
  */
 @Composable
 fun TimerView(
-    start: Instant,
+    start: Instant?,
     style: TimerStyle,
     modifier: Modifier = Modifier,
     sizes: TimerSizes = fullTimerSizes(),
     sample: Boolean = false,
 ) {
     val now by rememberNow()
-    val elapsed = between(start, now).coerceAtLeast(Duration.ZERO)
+    val elapsed = start?.let { between(it, now).coerceAtLeast(Duration.ZERO) } ?: Duration.ZERO
     val locale = currentLocale()
     // TalkBack у любого вида слышит одно — прошедшее время цифрами: у стрелок, червячков
     // и ступенек цифр нет вовсе, а у листочков и барабанов они разбиты на куски
-    val modifier = modifier.clearAndSetSemantics { contentDescription = DurationFormatter.digital(elapsed, locale) }
+    val modifier = modifier.clearAndSetSemantics { if (start != null) contentDescription = DurationFormatter.digital(elapsed, locale) }
     val c = ConsoleTheme.colors
     val groups = ClockText.timerGroups(elapsed, locale)
     // Цифры и ход часов — слева направо при любом языке (Bidi.kt)
@@ -104,7 +106,7 @@ fun TimerView(
         TimerStyle.RING -> GlowRing(
             fraction = (elapsed.toMillis() % HOUR_MS) / HOUR_MS.toFloat(),
             modifier = modifier,
-            spinning = !sample,
+            spinning = !sample && start != null,
         ) {
             val text = DurationFormatter.digital(elapsed, locale)
             Text(
@@ -120,7 +122,8 @@ fun TimerView(
         // Сектор — от минуты начала дела до минутной стрелки (макет); цифр нет
         TimerStyle.CLOCK -> {
             val zone = LocalClock.current.zone
-            val (from, sweep) = ClockDial.sector(start, now, zone)
+            // Без дела — сектора нет, стрелки показывают который час
+            val (from, sweep) = start?.let { ClockDial.sector(it, now, zone) } ?: (0f to 0f)
             HandClock(
                 sectorFrom = from,
                 sectorSweep = sweep,
