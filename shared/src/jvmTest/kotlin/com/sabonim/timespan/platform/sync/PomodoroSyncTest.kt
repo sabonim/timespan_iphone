@@ -94,7 +94,7 @@ class PomodoroSyncTest {
         val alert = notifications.pomodoro().single()
         assertEquals(env.clock.instant() + 25.minutes, alert.at)
         assertEquals(listOf(NotificationIds.ACTION_POMODORO_NEXT, NotificationIds.ACTION_POMODORO_STOP), alert.buttons.map { it.action })
-        assertEquals(NotificationSound.File(PomodoroMelody.BOWL.fileName), alert.sound)
+        assertEquals(NotificationSound.File(PomodoroMelody.FLUTE.fileName), alert.sound)
 
         app.settings.setPomodoroSwitch(PomodoroSwitch.SOUND, false)
         app.systemSync.syncNow()
@@ -173,11 +173,17 @@ class PomodoroSyncTest {
         app.pomodoro.start()
         env.clock.advance(25.minutes)
         app.pomodoro.current()
-        assertEquals(listOf(PomodoroMelody.BOWL), audio.melodies)
+        assertEquals(listOf(PomodoroMelody.FLUTE), audio.melodies)
         assertEquals(1, audio.vibrations)
         app.pomodoro.start()
         env.clock.advance(20.minutes)
         app.pomodoro.current()
         assertEquals(1, audio.melodies.size, "ended while the app was closed - the notification has said it")
+    }
+
+    @Test
+    fun `every melody has its file in the app`() {
+        val sounds = java.io.File("../iosApp/App/Sounds")
+        PomodoroMelody.entries.forEach { assertTrue(java.io.File(sounds, it.fileName).isFile, it.fileName) }
     }
 }

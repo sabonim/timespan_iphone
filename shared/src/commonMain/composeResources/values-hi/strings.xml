@@ -660,6 +660,14 @@
     <string name="melody_music_box">म्यूज़िक बॉक्स</string>
     <string name="melody_drop">बूंद</string>
     <string name="melody_gong">घड़ियाल</string>
+    <string name="melody_flute">बांसुरी</string>
+    <string name="melody_guitar">गिटार</string>
+    <string name="melody_piano">पियानो</string>
+    <string name="melody_kalimba">कलिम्बा</string>
+    <string name="melody_birds">पक्षी</string>
+    <string name="melody_cuckoo">कोयल</string>
+    <string name="melody_surf">लहरें</string>
+    <string name="melody_fanfare">तुरही</string>
     <string name="pomodoro_keep_screen_on">स्क्रीन चालू रखें</string>
     <string name="pomodoro_keep_screen_on_help">पोमोडोरो चलते समय, जब तक ऐप खुला है, स्क्रीन बंद नहीं होती.</string>
     <string name="pomodoro_signal_sound_help">चरण बदलने पर छोटी-सी आवाज़. ऐप बंद हो, तो आवाज़ सूचना के साथ आती है, इसलिए सूचना चालू रखें.</string>

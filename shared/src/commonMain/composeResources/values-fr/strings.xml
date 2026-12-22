@@ -643,6 +643,14 @@
     <string name="melody_music_box">Boîte à musique</string>
     <string name="melody_drop">Goutte</string>
     <string name="melody_gong">Gong</string>
+    <string name="melody_flute">Flûte</string>
+    <string name="melody_guitar">Guitare</string>
+    <string name="melody_piano">Piano</string>
+    <string name="melody_kalimba">Kalimba</string>
+    <string name="melody_birds">Oiseaux</string>
+    <string name="melody_cuckoo">Coucou</string>
+    <string name="melody_surf">Vagues</string>
+    <string name="melody_fanfare">Fanfare</string>
     <string name="pomodoro_keep_screen_on">Laisser l’écran allumé</string>
     <string name="pomodoro_keep_screen_on_help">L’écran ne s’éteint pas tant qu’un pomodoro est en cours et que l’application est ouverte.</string>
     <string name="pomodoro_signal_sound_help">Un son bref au changement de phase. Quand l’application est fermée, il accompagne la notification\u00A0: laissez-la activée.</string>

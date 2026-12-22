@@ -650,6 +650,14 @@
     <string name="melody_music_box">Caixinha de música</string>
     <string name="melody_drop">Gota</string>
     <string name="melody_gong">Gongo</string>
+    <string name="melody_flute">Flauta</string>
+    <string name="melody_guitar">Violão</string>
+    <string name="melody_piano">Piano</string>
+    <string name="melody_kalimba">Kalimba</string>
+    <string name="melody_birds">Passarinhos</string>
+    <string name="melody_cuckoo">Cuco</string>
+    <string name="melody_surf">Ondas</string>
+    <string name="melody_fanfare">Fanfarra</string>
     <string name="pomodoro_keep_screen_on">Manter a tela ligada</string>
     <string name="pomodoro_keep_screen_on_help">A tela não apaga enquanto um pomodoro está em andamento e o app está aberto.</string>
     <string name="pomodoro_signal_sound_help">Um som curto quando a fase muda. Com o app fechado, ele toca junto com a notificação, então deixe-a ativada.</string>

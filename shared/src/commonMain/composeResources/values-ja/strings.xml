@@ -636,6 +636,14 @@
     <string name="melody_music_box">オルゴール</string>
     <string name="melody_drop">しずく</string>
     <string name="melody_gong">ゴング</string>
+    <string name="melody_flute">フルート</string>
+    <string name="melody_guitar">ギター</string>
+    <string name="melody_piano">ピアノ</string>
+    <string name="melody_kalimba">カリンバ</string>
+    <string name="melody_birds">小鳥</string>
+    <string name="melody_cuckoo">カッコウ</string>
+    <string name="melody_surf">波</string>
+    <string name="melody_fanfare">ファンファーレ</string>
     <string name="pomodoro_keep_screen_on">画面をオンのままにする</string>
     <string name="pomodoro_keep_screen_on_help">ポモドーロの実行中にアプリを開いていると、画面が消えません。</string>
     <string name="pomodoro_signal_sound_help">フェーズが変わると短い音が鳴ります。アプリを閉じているときは通知と一緒に鳴るので、通知はオンのままにしてください。</string>

@@ -6,13 +6,21 @@ import com.sabonim.timespan.domain.model.PomodoroPhase
 import com.sabonim.timespan.domain.model.PomodoroState
 import com.sabonim.timespan.resources.Res
 import com.sabonim.timespan.resources.melody_bell
+import com.sabonim.timespan.resources.melody_birds
 import com.sabonim.timespan.resources.melody_bowl
 import com.sabonim.timespan.resources.melody_chime
+import com.sabonim.timespan.resources.melody_cuckoo
 import com.sabonim.timespan.resources.melody_drop
+import com.sabonim.timespan.resources.melody_fanfare
+import com.sabonim.timespan.resources.melody_flute
 import com.sabonim.timespan.resources.melody_gong
+import com.sabonim.timespan.resources.melody_guitar
 import com.sabonim.timespan.resources.melody_harp
+import com.sabonim.timespan.resources.melody_kalimba
 import com.sabonim.timespan.resources.melody_marimba
 import com.sabonim.timespan.resources.melody_music_box
+import com.sabonim.timespan.resources.melody_piano
+import com.sabonim.timespan.resources.melody_surf
 import okio.Path
 import org.jetbrains.compose.resources.StringResource
 
@@ -31,6 +39,14 @@ enum class PomodoroMelody(val key: String, val title: StringResource) {
     MUSIC_BOX("music_box", Res.string.melody_music_box),
     DROP("drop", Res.string.melody_drop),
     GONG("gong", Res.string.melody_gong),
+    FLUTE("flute", Res.string.melody_flute),
+    GUITAR("guitar", Res.string.melody_guitar),
+    PIANO("piano", Res.string.melody_piano),
+    KALIMBA("kalimba", Res.string.melody_kalimba),
+    BIRDS("birds", Res.string.melody_birds),
+    CUCKOO("cuckoo", Res.string.melody_cuckoo),
+    SURF("surf", Res.string.melody_surf),
+    FANFARE("fanfare", Res.string.melody_fanfare),
     ;
 
     val fileName: String get() = "$key.wav"
@@ -41,8 +57,8 @@ enum class PomodoroMelody(val key: String, val title: StringResource) {
             entries.firstOrNull { it.key == settings.sounds[sound] } ?: default(sound)
 
         fun default(sound: PomodoroSound): PomodoroMelody = when (sound) {
-            PomodoroSound.FOCUS -> BELL
-            PomodoroSound.BREAK -> BOWL
+            PomodoroSound.FOCUS -> HARP
+            PomodoroSound.BREAK -> FLUTE
         }
 
         /** Мелодия фазы, которая начинается или ждёт кнопки; null — помодоро не идёт. */

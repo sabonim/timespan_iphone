@@ -648,6 +648,14 @@
     <string name="melody_music_box">Шкатулка</string>
     <string name="melody_drop">Капля</string>
     <string name="melody_gong">Гонг</string>
+    <string name="melody_flute">Флейта</string>
+    <string name="melody_guitar">Гитара</string>
+    <string name="melody_piano">Пианино</string>
+    <string name="melody_kalimba">Калимба</string>
+    <string name="melody_birds">Птицы</string>
+    <string name="melody_cuckoo">Кукушка</string>
+    <string name="melody_surf">Прибой</string>
+    <string name="melody_fanfare">Фанфары</string>
     <string name="pomodoro_keep_screen_on">Держать экран включённым</string>
     <string name="pomodoro_keep_screen_on_help">Экран не гаснет, пока идёт помодоро и приложение открыто.</string>
     <string name="pomodoro_signal_sound_help">Короткая мелодия в момент смены фазы. Когда приложение закрыто, она играет вместе с уведомлением — не выключайте его.</string>

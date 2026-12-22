@@ -660,6 +660,14 @@
     <string name="melody_music_box">Carillon</string>
     <string name="melody_drop">Goccia</string>
     <string name="melody_gong">Gong</string>
+    <string name="melody_flute">Flauto</string>
+    <string name="melody_guitar">Chitarra</string>
+    <string name="melody_piano">Pianoforte</string>
+    <string name="melody_kalimba">Kalimba</string>
+    <string name="melody_birds">Uccellini</string>
+    <string name="melody_cuckoo">Cucù</string>
+    <string name="melody_surf">Onde</string>
+    <string name="melody_fanfare">Fanfara</string>
     <string name="pomodoro_keep_screen_on">Mantieni lo schermo acceso</string>
     <string name="pomodoro_keep_screen_on_help">Lo schermo non si spegne finché c’è un pomodoro in corso e l’app è aperta.</string>
     <string name="pomodoro_signal_sound_help">Un breve suono al cambio di fase. Con l’app chiusa si sente insieme alla notifica, quindi lasciala attiva.</string>

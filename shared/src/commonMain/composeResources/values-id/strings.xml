@@ -628,6 +628,14 @@
     <string name="melody_music_box">Kotak musik</string>
     <string name="melody_drop">Tetesan</string>
     <string name="melody_gong">Gong</string>
+    <string name="melody_flute">Seruling</string>
+    <string name="melody_guitar">Gitar</string>
+    <string name="melody_piano">Piano</string>
+    <string name="melody_kalimba">Kalimba</string>
+    <string name="melody_birds">Burung</string>
+    <string name="melody_cuckoo">Burung kukuk</string>
+    <string name="melody_surf">Ombak</string>
+    <string name="melody_fanfare">Fanfare</string>
     <string name="pomodoro_keep_screen_on">Biarkan layar menyala</string>
     <string name="pomodoro_keep_screen_on_help">Layar tidak mati selama pomodoro berjalan dan aplikasi terbuka.</string>
     <string name="pomodoro_signal_sound_help">Suara singkat saat fase berganti. Saat aplikasi ditutup, suara berbunyi bersama notifikasi, jadi biarkan notifikasi aktif.</string>

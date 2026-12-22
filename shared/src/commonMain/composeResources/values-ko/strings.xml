@@ -632,6 +632,14 @@
     <string name="melody_music_box">오르골</string>
     <string name="melody_drop">물방울</string>
     <string name="melody_gong">징</string>
+    <string name="melody_flute">플루트</string>
+    <string name="melody_guitar">통기타</string>
+    <string name="melody_piano">피아노</string>
+    <string name="melody_kalimba">칼림바</string>
+    <string name="melody_birds">새소리</string>
+    <string name="melody_cuckoo">뻐꾸기</string>
+    <string name="melody_surf">파도</string>
+    <string name="melody_fanfare">팡파르</string>
     <string name="pomodoro_keep_screen_on">화면 켜짐 유지</string>
     <string name="pomodoro_keep_screen_on_help">뽀모도로가 진행 중이고 앱이 열려 있으면 화면이 꺼지지 않아요.</string>
     <string name="pomodoro_signal_sound_help">단계가 바뀔 때 짧은 소리가 나요. 앱이 닫혀 있으면 알림과 함께 울리니 알림을 켜 두세요.</string>

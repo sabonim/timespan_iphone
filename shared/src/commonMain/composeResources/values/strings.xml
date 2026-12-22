@@ -668,6 +668,14 @@
     <string name="melody_music_box">Music box</string>
     <string name="melody_drop">Drop</string>
     <string name="melody_gong">Gong</string>
+    <string name="melody_flute">Flute</string>
+    <string name="melody_guitar">Guitar</string>
+    <string name="melody_piano">Piano</string>
+    <string name="melody_kalimba">Kalimba</string>
+    <string name="melody_birds">Birds</string>
+    <string name="melody_cuckoo">Cuckoo</string>
+    <string name="melody_surf">Waves</string>
+    <string name="melody_fanfare">Fanfare</string>
     <string name="pomodoro_keep_screen_on">Keep the screen on</string>
     <string name="pomodoro_keep_screen_on_help">The screen does not turn off while a pomodoro is running and the app is open.</string>
     <string name="pomodoro_signal_sound_help">A short sound when the phase changes. While the app is closed, it plays together with the notification, so keep the notification on.</string>

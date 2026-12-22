@@ -639,6 +639,14 @@
     <string name="melody_music_box">กล่องดนตรี</string>
     <string name="melody_drop">หยดน้ำ</string>
     <string name="melody_gong">ฆ้อง</string>
+    <string name="melody_flute">ขลุ่ย</string>
+    <string name="melody_guitar">กีตาร์</string>
+    <string name="melody_piano">เปียโน</string>
+    <string name="melody_kalimba">คาลิมบา</string>
+    <string name="melody_birds">นก</string>
+    <string name="melody_cuckoo">นกกาเหว่า</string>
+    <string name="melody_surf">คลื่น</string>
+    <string name="melody_fanfare">แตร</string>
     <string name="pomodoro_keep_screen_on">เปิดหน้าจอค้างไว้</string>
     <string name="pomodoro_keep_screen_on_help">หน้าจอจะไม่ดับขณะที่โพโมโดโรทำงานและแอปเปิดอยู่</string>
     <string name="pomodoro_signal_sound_help">เสียงสั้นๆ เมื่อเปลี่ยนช่วง ตอนที่แอปปิดอยู่ เสียงจะดังพร้อมการแจ้งเตือน จึงควรเปิดการแจ้งเตือนไว้</string>

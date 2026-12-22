@@ -672,6 +672,14 @@
     <string name="melody_music_box">صندوق موسيقي</string>
     <string name="melody_drop">قطرة</string>
     <string name="melody_gong">غونغ</string>
+    <string name="melody_flute">فلوت</string>
+    <string name="melody_guitar">غيتار</string>
+    <string name="melody_piano">بيانو</string>
+    <string name="melody_kalimba">كاليمبا</string>
+    <string name="melody_birds">طيور</string>
+    <string name="melody_cuckoo">وقواق</string>
+    <string name="melody_surf">أمواج</string>
+    <string name="melody_fanfare">أبواق</string>
     <string name="pomodoro_keep_screen_on">إبقاء الشاشة قيد التشغيل</string>
     <string name="pomodoro_keep_screen_on_help">لا تنطفئ الشاشة ما دام البومودورو قيد التشغيل والتطبيق مفتوحًا.</string>
     <string name="pomodoro_signal_sound_help">صوت قصير عند تغيّر المرحلة. عندما يكون التطبيق مغلقًا، يصدر الصوت مع الإشعار، لذا يجب إبقاء الإشعار مفعّلًا.</string>

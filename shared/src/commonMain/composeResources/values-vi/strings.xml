@@ -655,6 +655,14 @@
     <string name="melody_music_box">Hộp nhạc</string>
     <string name="melody_drop">Giọt nước</string>
     <string name="melody_gong">Cồng</string>
+    <string name="melody_flute">Sáo</string>
+    <string name="melody_guitar">Đàn ghi-ta</string>
+    <string name="melody_piano">Đàn piano</string>
+    <string name="melody_kalimba">Kalimba</string>
+    <string name="melody_birds">Chim hót</string>
+    <string name="melody_cuckoo">Chim cúc cu</string>
+    <string name="melody_surf">Sóng biển</string>
+    <string name="melody_fanfare">Kèn</string>
     <string name="pomodoro_keep_screen_on">Giữ màn hình luôn sáng</string>
     <string name="pomodoro_keep_screen_on_help">Màn hình không tắt khi Pomodoro đang chạy và ứng dụng đang mở.</string>
     <string name="pomodoro_signal_sound_help">Một âm ngắn khi chuyển giai đoạn. Khi ứng dụng đã đóng, âm này phát cùng thông báo, vì vậy hãy để thông báo bật.</string>
