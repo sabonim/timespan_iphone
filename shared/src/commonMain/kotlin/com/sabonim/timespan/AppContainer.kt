@@ -7,6 +7,7 @@ import com.sabonim.timespan.core.time.AppClock
 import com.sabonim.timespan.core.time.LiveZoneClock
 import com.sabonim.timespan.core.ui.AppForeground
 import com.sabonim.timespan.core.ui.FreedomName
+import com.sabonim.timespan.core.ui.PomodoroOverlay
 import com.sabonim.timespan.core.ui.PraiseOverlay
 import com.sabonim.timespan.core.ui.UserMessages
 import com.sabonim.timespan.core.ui.components.PackSvgs
@@ -24,12 +25,19 @@ import com.sabonim.timespan.data.settings.SettingsRepository
 import com.sabonim.timespan.domain.pomodoro.PomodoroService
 import com.sabonim.timespan.domain.tracking.TrackingService
 import com.sabonim.timespan.feature.tracker.AppOpenController
+import com.sabonim.timespan.platform.audio.NoAudio
+import com.sabonim.timespan.platform.audio.PhoneAudio
+import com.sabonim.timespan.platform.icons.IconImages
+import com.sabonim.timespan.platform.noise.NoiseController
+import com.sabonim.timespan.platform.noise.NoiseFiles
 import com.sabonim.timespan.platform.notifications.LiveActivityPort
 import com.sabonim.timespan.platform.notifications.NoLiveActivity
 import com.sabonim.timespan.platform.notifications.NoNotifications
 import com.sabonim.timespan.platform.notifications.NotificationAccess
 import com.sabonim.timespan.platform.notifications.NotificationActionHandler
 import com.sabonim.timespan.platform.notifications.NotificationSystem
+import com.sabonim.timespan.platform.notifications.PomodoroAlerts
+import com.sabonim.timespan.platform.sync.BackgroundTime
 import com.sabonim.timespan.platform.sync.SystemSync
 import com.sabonim.timespan.resources.Res
 import com.sabonim.timespan.resources.error_days_recompute_failed
@@ -40,6 +48,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import okio.Path
+
+/** Папка шума: свой файл человека и посчитанный готовый шум. */
+private const val NOISE_DIR = "noise"
 
 /**
  * Связывание частей приложения — вручную, без Koin (решение блока 2): частей около двадцати, все
@@ -56,6 +67,8 @@ class AppContainer(
     /** Уведомления и живой таймер системы; в тестах — пустые. */
     notificationSystem: NotificationSystem = NoNotifications,
     liveActivity: LiveActivityPort = NoLiveActivity,
+    val audio: PhoneAudio = NoAudio,
+    backgroundTime: BackgroundTime = BackgroundTime { {} },
 ) {
     /** Как ApplicationScope Android-версии: наблюдатели уровня приложения. */
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -69,20 +82,26 @@ class AppContainer(
     val stats = StatsRepository(db.sessionDao(), db.pomodoroDao(), settings, clock)
     val tracking = TrackingService(SessionStore(db, db.sessionDao()), activities, settings, clock)
 
-    // Сигнал конца фазы (звук, окно, уведомление) — блок 6; до него фаза просто закрывается в БД
-    val pomodoro = PomodoroService(PomodoroStore(db, db.pomodoroDao()), settings, { }, notificationState, clock)
-
     val foreground = AppForeground()
     val messages = UserMessages()
     val praise = PraiseOverlay()
+    val pomodoroOverlay = PomodoroOverlay()
+    val iconImages = IconImages(iconStore)
+    val noiseFiles = NoiseFiles(filesDir / NOISE_DIR)
+    val noise = NoiseController(audio, noiseFiles, foreground, messages, scope)
+    val pomodoro = PomodoroService(
+        PomodoroStore(db, db.pomodoroDao()), settings,
+        PomodoroAlerts(settings, notificationState, foreground, pomodoroOverlay, audio, messages, clock),
+        notificationState, clock,
+    )
     val notificationAccess = NotificationAccess(notificationSystem, foreground)
     val freedomName = FreedomName(activities)
     private val appOpen = AppOpenController(tracking, messages, foreground, freedomName, scope)
     val systemSync = SystemSync(
         sessions, stats, activities, settings, notificationState, foreground, notificationAccess,
-        notificationSystem, liveActivity, messages, clock, scope,
+        notificationSystem, liveActivity, pomodoro, noise, backgroundTime, messages, clock, scope,
     )
-    val notificationActions = NotificationActionHandler(tracking, systemSync, messages)
+    val notificationActions = NotificationActionHandler(tracking, activities, pomodoro, notificationSystem, systemSync, messages)
 
     private var started = false
 
@@ -109,6 +128,7 @@ class AppContainer(
                 // уходит вместе с остальными лишними: ссылка на неё пропала, вернуть её нечем
                 if (settings.takeResetNotice()) messages.inform(Res.string.settings_reset_notice)
                 iconUsage.sweep()
+                noiseFiles.sweep(settings.current().pomodoro.noiseFile)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

@@ -101,7 +101,10 @@ enum class PomodoroSwitch(val default: Boolean, val inheritsFrom: PomodoroSwitch
     /** Строгий режим: фокус без пауз, уход в другое приложение отменяет его через 10 с. */
     STRICT_MODE(false),
 
-    /** «Не беспокоить» телефона на время фокуса (нужен доступ к режиму). */
+    /**
+     * «Не беспокоить» телефона на время фокуса — только Android: приложение на iPhone режим включить не
+     * может, вместо переключателя подсказка (решение пользователя 22.12.2026). Остаётся ради файла бэкапа.
+     */
     DO_NOT_DISTURB(false),
 
     /** Фоновый шум и в перерывах, не только в фокусе (решение пользователя). */
@@ -129,13 +132,13 @@ enum class PomodoroSound { FOCUS, BREAK }
 data class PomodoroSettings(
     val lengths: Map<PomodoroLength, Int> = PomodoroLength.entries.associateWith { it.default },
     val switches: Map<PomodoroSwitch, Boolean> = PomodoroSwitch.entries.associateWith { it.default },
-    /** Звуки фаз — адреса звуков телефона; нет записи — звук уведомлений по умолчанию. */
+    /** Мелодии фаз — ключи PomodoroMelody; нет записи — мелодия по умолчанию. */
     val sounds: Map<PomodoroSound, String> = emptyMap(),
     val face: PomodoroFace = PomodoroFace.ARC,
     val noise: PomodoroNoise = PomodoroNoise.OFF,
     /** Своя картинка на экране помодоро — файл в папке иконок (IconStore); null — помидорка. */
     val picture: String? = null,
-    /** Свой аудиофайл для шума — адрес content:, доступ к нему приложение запомнило (NoiseFiles). */
+    /** Свой аудиофайл для шума — имя копии в папке приложения (NoiseFiles). */
     val noiseFile: String? = null,
     /** Его название — показать в настройках. */
     val noiseFileName: String? = null,

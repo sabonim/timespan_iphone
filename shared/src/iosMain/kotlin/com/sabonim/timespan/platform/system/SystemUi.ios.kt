@@ -60,3 +60,11 @@ actual fun demoScreen(): String? {
 }
 
 private const val DEMO_ARG = "-timespanDemo"
+
+/**
+ * «Если true, экран не гаснет сам; выключайте, только когда нужно, и верните false» —
+ * developer.apple.com/documentation/uikit/uiapplication/isidletimerdisabled (прочитано 22.12.2026).
+ */
+actual fun setKeepScreenOn(on: Boolean) {
+    UIApplication.sharedApplication.idleTimerDisabled = on
+}

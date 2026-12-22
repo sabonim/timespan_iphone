@@ -13,12 +13,20 @@ import com.sabonim.timespan.data.repo.StatsRepository
 import com.sabonim.timespan.data.settings.NotificationStateRepository
 import com.sabonim.timespan.data.settings.SettingsRepository
 import com.sabonim.timespan.domain.model.CurrentSession
+import com.sabonim.timespan.data.settings.PomodoroSettings
+import com.sabonim.timespan.data.settings.PomodoroSwitch
+import com.sabonim.timespan.domain.model.PomodoroState
+import com.sabonim.timespan.domain.pomodoro.NoiseRules
+import com.sabonim.timespan.domain.pomodoro.PomodoroAhead
+import com.sabonim.timespan.domain.pomodoro.PomodoroService
+import com.sabonim.timespan.domain.pomodoro.StrictRules
 import com.sabonim.timespan.domain.reminders.AheadSchedule
 import com.sabonim.timespan.domain.reminders.NotificationInput
 import com.sabonim.timespan.domain.reminders.NotificationPlan
 import com.sabonim.timespan.domain.reminders.NotificationPlanner
 import com.sabonim.timespan.domain.reminders.OngoingContent
 import com.sabonim.timespan.domain.stats.EveningSummary
+import com.sabonim.timespan.platform.noise.NoiseController
 import com.sabonim.timespan.platform.notifications.LiveActivityPort
 import com.sabonim.timespan.platform.notifications.LiveContent
 import com.sabonim.timespan.platform.notifications.NotificationAccess
@@ -29,21 +37,34 @@ import com.sabonim.timespan.platform.notifications.ScheduledNotification
 import com.sabonim.timespan.resources.Res
 import com.sabonim.timespan.resources.error_evening_summary_failed
 import com.sabonim.timespan.resources.error_notifications_failed
+import com.sabonim.timespan.resources.error_pomodoro_failed
+import com.sabonim.timespan.resources.pomodoro_strict_cancelled_text
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
+
+/** Просьба к системе не усыплять приложение ещё немного; возвращает «готово, можно». */
+fun interface BackgroundTime {
+    suspend fun hold(): () -> Unit
+}
 
 /**
  * Приводит уведомления и живой таймер в соответствие с БД и настройками — как SystemSync
  * Android-версии, но по-айфонному (PLAN.md, раздел 4): будильников нет, поэтому всё, что должно
  * прийти, пока приложение закрыто, ставится заранее ([AheadSchedule]), а постоянное уведомление
- * заменяет живой таймер. Помодоро, шум и строгий режим добавит блок 6.
+ * заменяет живой таймер. Здесь же помодоро: закрывает истёкшие фазы, ставит цепочку их уведомлений
+ * ([PomodoroAhead]), помнит уход из строгого фокуса ([StrictRules]) и командует шумом ([NoiseRules]).
  *
  * [syncNow] идемпотентна: читает всё заново и выставляет систему так, как велит
  * [NotificationPlanner]; вызовы идут по очереди (Mutex).
@@ -58,6 +79,9 @@ class SystemSync(
     private val access: NotificationAccess,
     private val notifications: NotificationSystem,
     private val live: LiveActivityPort,
+    private val pomodoro: PomodoroService,
+    private val noise: NoiseController,
+    private val background: BackgroundTime,
     private val messages: UserMessages,
     private val clock: AppClock,
     private val scope: CoroutineScope,
@@ -71,6 +95,9 @@ class SystemSync(
 
     /** Приложение уходило с экрана: при возвращении показать живой таймер заново. */
     private var liveRelaunch = true
+
+    /** Ждёт ближайшей смены фазы, пока процесс жив (на экране или играет шум). */
+    private var ticker: Job? = null
 
     /**
      * Наблюдатель: смена сессии, активностей, настроек, состояния напоминаний, языка, выход
@@ -87,6 +114,9 @@ class SystemSync(
                 state.reminderState,
                 LanguageController.changes,
                 foreground.visible,
+                foreground.known,
+                foreground.ownScreen,
+                pomodoro.observeState(),
                 access.enabled,
             ) { _ -> }
                 .retryReporting(messages, Res.string.error_notifications_failed)
@@ -130,26 +160,109 @@ class SystemSync(
     }
 
     private suspend fun applyAll(now: Instant) {
+        val phase = settlePomodoro(now)
         val input = input(now)
         val plan = NotificationPlanner.plan(input, now, clock.zone)
         val texts = NotificationTexts.load()
-        applyLive(plan, texts)
+        applyLive(plan, texts, phase?.state ?: PomodoroState.Idle, now)
         val pending = reminders(input, plan, texts, now) +
             listOfNotNull(morning(input, plan, texts, now)) +
-            listOfNotNull(eveningSummary(input.current, texts, now))
+            listOfNotNull(eveningSummary(input.current, texts, now)) +
+            // Помодоро не прочиталось — уже поставленные его уведомления остаются
+            (phase?.let { pomodoroAhead(it, texts, now) } ?: lastPending.orEmpty().filter { NotificationIds.isPhaseEnd(it.id) || NotificationIds.isStrict(it.id) })
         if (pending != lastPending) {
             notifications.replacePending(pending)
             lastPending = pending
         }
-        cleanDelivered(input.current, plan)
+        cleanDelivered(input.current, plan, phase?.state)
+        if (phase != null) {
+            scheduleTick(phase, now)
+            noise.apply(NoiseRules.command(phase.state, phase.settings))
+        }
+    }
+
+    /** Помодоро на сейчас; [awaySince] — с какого момента человека нет (только в строгом режиме). */
+    private class Phase(val state: PomodoroState, val settings: PomodoroSettings, val awaySince: Instant?)
+
+    /**
+     * Запомнить уход, закрыть истёкшее, при возвращении — забыть уход и сказать об отмене. Свой
+     * перехват: сбой помодоро не должен оставить без напоминаний. null — не вышло.
+     */
+    private suspend fun settlePomodoro(now: Instant): Phase? = try {
+        val pomodoroSettings = settings.current().pomodoro
+        val visible = foreground.visible.value
+        // «Настройки», открытые самим приложением, — не уход; видимость ещё не известна — не пугаем
+        val left = !visible && foreground.known.value && !foreground.ownScreen.value && pomodoroSettings[PomodoroSwitch.STRICT_MODE]
+        if (left && state.strictAwaySince() == null) state.setStrictAwaySince(now)
+        val current = try {
+            // Сначала закрыть, потом забыть уход: иначе отменённый фокус ожил бы
+            pomodoro.current()
+        } finally {
+            if (visible && state.strictAwaySince() != null) state.setStrictAwaySince(null)
+        }
+        if (visible && state.strictCancelledPending()) {
+            state.setStrictCancelledPending(false)
+            messages.inform(Res.string.pomodoro_strict_cancelled_text)
+        }
+        Phase(current, pomodoroSettings, state.strictAwaySince())
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        messages.reportError(Res.string.error_pomodoro_failed, e)
+        null
+    }
+
+    /** Цепочка фаз вперёд; переключатель «Уведомление» — только о конце фаз: предупреждение строгого режима нужно всегда. */
+    private suspend fun pomodoroAhead(phase: Phase, texts: NotificationTexts, now: Instant): List<ScheduledNotification> {
+        val segmentId = (phase.state as? PomodoroState.Active)?.segment?.id ?: return emptyList()
+        return PomodoroAhead.events(phase.state, phase.settings, phase.awaySince, now).mapIndexedNotNull { index, event ->
+            when (event) {
+                is PomodoroAhead.Event.PhaseEnd ->
+                    if (!phase.settings[PomodoroSwitch.NOTIFICATIONS]) null
+                    else texts.phaseEnd(NotificationIds.phaseEnd(segmentId, index), event.at, event.state, phase.settings, clock.zone)
+                is PomodoroAhead.Event.StrictWarning -> texts.strictWarning(event.at, StrictRules.GRACE.inWholeSeconds.toInt(), phase.settings)
+                is PomodoroAhead.Event.StrictCancel -> texts.strictCancelled(event.at, phase.settings)
+            }
+        }
+    }
+
+    /**
+     * Проснуться к ближайшей смене фазы. Приложение могли уже усыпить — не страшно: фазу догонит
+     * открытие, а сообщит уведомление. Поэтому из фона просыпаемся чуть позже срока — иначе
+     * синхронизация сняла бы уведомление, которое вот-вот придёт. Отмену строгим режимом (10 с)
+     * дожидаемся, попросив у системы время: живой таймер сразу перестанет отсчитывать отменённый фокус.
+     */
+    private fun scheduleTick(phase: Phase, now: Instant) {
+        ticker?.cancel()
+        val segment = (phase.state as? PomodoroState.Active)?.segment ?: return
+        val cancelAt = StrictRules.cancelAt(segment, phase.awaySince, phase.settings)
+        val at = cancelAt ?: segment.endsAt ?: return
+        val slack = if (foreground.visible.value) Duration.ZERO else TICK_SLACK
+        ticker = scope.launch {
+            val release = if (cancelAt != null) background.hold() else null
+            try {
+                delay((at - now + slack).coerceAtLeast(MIN_TICK))
+            } catch (e: CancellationException) {
+                release?.invoke()
+                throw e
+            }
+            // Отдельно: синхронизация отменяет этот отсчёт и отменила бы сама себя
+            scope.launch {
+                try {
+                    syncNowReporting()
+                } finally {
+                    release?.invoke()
+                }
+            }
+        }
     }
 
     /**
      * Живой таймер. Тот же, что уже показан, не трогаем — кроме выхода приложения на экран: iOS могла
      * погасить таймер сама (живёт 8 часов), а запустить его заново даёт только открытое приложение.
      */
-    private suspend fun applyLive(plan: NotificationPlan, texts: NotificationTexts) {
-        val content = AheadSchedule.live(plan)?.let { texts.live(it, clock.zone) }
+    private suspend fun applyLive(plan: NotificationPlan, texts: NotificationTexts, phase: PomodoroState, now: Instant) {
+        val content = AheadSchedule.live(plan)?.let { texts.live(it, clock.zone, phase, now) }
         val visible = foreground.visible.value
         if (!visible) liveRelaunch = true
         if (liveApplied && content == lastLive && !(visible && liveRelaunch)) return
@@ -208,15 +321,28 @@ class SystemSync(
 
     /**
      * Пришедшие, но устаревшие: напоминания о прошлых сессиях (и все — пока приложение на экране,
-     * как на Android), «Новый день!», когда дело уже выбрано.
+     * как на Android), «Новый день!», когда дело уже выбрано, помодоро — когда приложение открыли
+     * или помодоро кончилось. [phase] = null — помодоро не прочиталось, его не трогаем.
      */
-    private suspend fun cleanDelivered(current: CurrentSession?, plan: NotificationPlan) {
-        val keepSession = current?.session?.id.takeUnless { foreground.visible.value }
+    private suspend fun cleanDelivered(current: CurrentSession?, plan: NotificationPlan, phase: PomodoroState?) {
+        val visible = foreground.visible.value
+        val running = (phase as? PomodoroState.Active)?.segment?.id
+        val keepSession = current?.session?.id.takeUnless { visible }
         val restful = current != null && (current.activity.isSleep || current.activity.isFreedom)
         val morningLive = plan.ongoing is OngoingContent.Morning || restful
         notifications.removeDelivered { id ->
             (NotificationIds.isReminder(id) && NotificationIds.reminderSession(id) != keepSession) ||
-                (id == NotificationIds.MORNING && !morningLive)
+                (id == NotificationIds.MORNING && !morningLive) ||
+                (NotificationIds.isPhaseEnd(id) && (visible || phase == PomodoroState.Idle)) ||
+                (NotificationIds.isStrict(id) && visible) ||
+                (NotificationIds.isQuestion(id) && (visible || (phase != null && id != running?.let(NotificationIds::question))))
         }
+    }
+
+    private companion object {
+        val TICK_SLACK: Duration = 1500.milliseconds
+
+        /** Срок уже прошёл, а фаза не закрылась (сбой записи) — не крутить без паузы. */
+        val MIN_TICK: Duration = 1.seconds
     }
 }

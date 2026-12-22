@@ -3,16 +3,19 @@ package com.sabonim.timespan.domain.pomodoro
 import com.sabonim.timespan.data.settings.PomodoroSettings
 import com.sabonim.timespan.data.settings.PomodoroSwitch
 import com.sabonim.timespan.domain.model.PomodoroPhase
+import com.sabonim.timespan.domain.model.PomodoroSegment
 import com.sabonim.timespan.domain.model.PomodoroState
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 
 /**
- * Строгий режим (решение пользователя) — чистые правила. Решение — от
- * состояния, а не от события «ушли»: момент ухода хранится, конец отсчёта
- * будит будильник, — поэтому отсчёт переживает выгрузку процесса, а фокус,
- * начавшийся без человека (автостарт, кнопка уведомления), тоже охраняется.
+ * Строгий режим — чистые правила. На Android конец отсчёта будил приложение; на iPhone его никто
+ * не разбудит, поэтому хранится только момент ухода, а отмена считается от него: когда бы
+ * приложение ни открыли снова, фокус закрыт ровно через [GRACE] после ухода.
+ *
+ * iPhone не отличает погасший экран от ухода, поэтому экран в строгом фокусе не гаснет сам
+ * ([guarded] — и для этого), а погашенный кнопкой считается уходом (решение пользователя 22.12.2026).
  */
 object StrictRules {
 
@@ -26,56 +29,16 @@ object StrictRules {
         return segment.id.takeIf { segment.phase == PomodoroPhase.FOCUS && segment.pausedAt == null }
     }
 
-    /** Ушли из какого фокуса и когда (хранится). */
-    data class Memory(val focusId: Long?, val leftAt: Instant?)
+    /** С какого момента человека нет в этом фокусе: ушёл посреди него или фокус начался без него. */
+    fun awayFrom(segment: PomodoroSegment, awaySince: Instant): Instant = maxOf(awaySince, segment.start)
 
-    data class Decision(
-        val memory: Memory,
-        /** Показать «вернитесь за 10 с». */
-        val warn: Boolean,
-        /** Убрать предупреждение. */
-        val unwarn: Boolean,
-        /** Отменить этот фокус. */
-        val interrupt: Long?,
-        /** Когда проверить снова (конец отсчёта); null — не нужно. */
-        val checkAt: Instant?,
-    )
-
-    /** Где человек, пока идёт охраняемый фокус. */
-    enum class Presence {
-        /** Приложение на экране (или видимость ещё не известна — процесс только поднялся). */
-        HERE,
-
-        /** Ушёл в другое приложение: экран включён и разблокирован, не разговор, не наш экран настроек. */
-        AWAY,
-
-        /**
-         * Не здесь, но это не уход: экран погас или заблокирован, идёт разговор.
-         * Перепроверка через [RECHECK]: разблокировал в другом приложении — событий нет.
-         */
-        RESTING,
-    }
-
-    /** Как часто перепроверять, пока человек «не здесь, но не ушёл». */
-    val RECHECK: Duration = 30.seconds
-
-    fun decide(guarded: Long?, presence: Presence, memory: Memory, now: Instant): Decision {
-        val cleared = Memory(null, null)
-        val hadWarning = memory.leftAt != null
-        if (guarded == null || presence != Presence.AWAY) {
-            val recheck = if (guarded != null && presence == Presence.RESTING) now + RECHECK else null
-            return Decision(cleared, warn = false, unwarn = hadWarning, interrupt = null, checkAt = recheck)
-        }
-        val leftAt = memory.leftAt
-        // Новый уход или другой фокус (начался сам, пока человека не было) — отсчёт заново
-        if (memory.focusId != guarded || leftAt == null) {
-            return Decision(Memory(guarded, now), warn = true, unwarn = false, interrupt = null, checkAt = now + GRACE)
-        }
-        val deadline = leftAt + GRACE
-        return if (now < deadline) {
-            Decision(memory, warn = false, unwarn = false, interrupt = null, checkAt = deadline)
-        } else {
-            Decision(cleared, warn = false, unwarn = true, interrupt = guarded, checkAt = null)
-        }
+    /**
+     * Когда отрезок [segment] отменится, если человек не вернётся; null — не отменится: строгий
+     * режим выключен, человек здесь ([awaySince] = null), это перерыв, пауза или фокус кончится раньше.
+     */
+    fun cancelAt(segment: PomodoroSegment, awaySince: Instant?, settings: PomodoroSettings): Instant? {
+        if (awaySince == null || !settings[PomodoroSwitch.STRICT_MODE] || segment.phase != PomodoroPhase.FOCUS) return null
+        val endsAt = segment.endsAt ?: return null
+        return (awayFrom(segment, awaySince) + GRACE).takeIf { it < endsAt }
     }
 }

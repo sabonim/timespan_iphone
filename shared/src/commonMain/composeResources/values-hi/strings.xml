@@ -443,8 +443,6 @@
     <string name="pomodoro_chip_spoken">पोमोडोरो: %1$s बाकी</string>
     <string name="pomodoro_chip_paused_spoken">पोमोडोरो रुका है: %1$s बाकी</string>
     <string name="pomodoro_settings_spoken">पोमोडोरो सेटिंग</string>
-    <string name="pomodoro_allow_dnd_spoken">“परेशान न करें” का ऐक्सेस दें</string>
-    <string name="pomodoro_allow_exact_alarms_spoken">सटीक अलार्म की अनुमति दें</string>
     <string name="pomodoro_noise_file_pick_spoken">नॉइज़ फ़ाइल बदलें</string>
     <string name="dnd_spoken_until">रिमाइंडर बंद: %1$s तक</string>
     <string name="dnd_spoken_until_switch">रिमाइंडर बंद: गतिविधि बदलने तक</string>
@@ -492,8 +490,6 @@
     <string name="pomodoro_break_started">छोटा ब्रेक शुरू हुआ</string>
     <string name="pomodoro_long_break_started">लंबा ब्रेक शुरू हुआ</string>
     <string name="pomodoro_until">%1$s तक</string>
-    <string name="pomodoro_exact_alarms_text">सूचनाएं कुछ मिनट देर से आ सकती हैं. सटीक अलार्म की अनुमति दें, ताकि टाइमर ठीक समय पर बजे.</string>
-    <string name="pomodoro_exact_alarms_allow">अनुमति दें</string>
     <string name="pomodoro_summary_title">शाबाश!</string>
     <string name="pomodoro_summary_text">आपने %1$s फ़ोकस किया.</string>
     <string name="pomodoro_summary_sessions">सेशन</string>
@@ -654,13 +650,21 @@
     <string name="pomodoro_signal_vibration">वाइब्रेशन</string>
     <string name="pomodoro_sound_focus">फ़ोकस शुरू होने की आवाज़</string>
     <string name="pomodoro_sound_break">ब्रेक शुरू होने की आवाज़</string>
-    <string name="pomodoro_sound_default">सूचना की डिफ़ॉल्ट आवाज़</string>
     <string name="pomodoro_sound_picker_title">आवाज़</string>
+    <string name="pomodoro_sound_picker_hint">सुनने के लिए टैप करें.</string>
+    <string name="melody_bell">घंटी</string>
+    <string name="melody_chime">झंकार</string>
+    <string name="melody_bowl">सिंगिंग बाउल</string>
+    <string name="melody_marimba">मारिम्बा</string>
+    <string name="melody_harp">हार्प</string>
+    <string name="melody_music_box">म्यूज़िक बॉक्स</string>
+    <string name="melody_drop">बूंद</string>
+    <string name="melody_gong">घड़ियाल</string>
     <string name="pomodoro_keep_screen_on">स्क्रीन चालू रखें</string>
     <string name="pomodoro_keep_screen_on_help">पोमोडोरो चलते समय, जब तक ऐप खुला है, स्क्रीन बंद नहीं होती.</string>
-    <string name="pomodoro_signal_sound_help">चरण बदलने पर छोटी-सी आवाज़. ऐप खुला हो या बंद, आवाज़ आती है.</string>
-    <string name="pomodoro_signal_vibration_help">चरण बदलने पर फ़ोन हल्का-सा वाइब्रेट करता है.</string>
-    <string name="pomodoro_notifications_help">चरण बदलने पर बिना आवाज़ वाली सूचना. ऐप बंद हो, तो यह सूचनाओं में “ब्रेक शुरू करें” और “खत्म करें” बटन के साथ दिखती है; ऐप खुला हो, तो स्क्रीन के नीचे एक लाइन में. आवाज़ और वाइब्रेशन अलग से सेट होते हैं.</string>
+    <string name="pomodoro_signal_sound_help">चरण बदलने पर छोटी-सी आवाज़. ऐप बंद हो, तो आवाज़ सूचना के साथ आती है, इसलिए सूचना चालू रखें.</string>
+    <string name="pomodoro_signal_vibration_help">चरण बदलने पर फ़ोन हल्का-सा वाइब्रेट करता है. ऐप बंद हो, तो सूचना के साथ.</string>
+    <string name="pomodoro_notifications_help">ऐप बंद हो, तो “ब्रेक शुरू करें” और “खत्म करें” बटन वाली सूचना; ऐप खुला हो, तो स्क्रीन के नीचे एक लाइन.</string>
     <string name="pomodoro_face_arc">चाप</string>
     <string name="pomodoro_face_grid">ग्रिड</string>
     <string name="pomodoro_face_hourglass">रेत घड़ी</string>
@@ -691,17 +695,15 @@
     <string name="pomodoro_noise_wind">हवा</string>
     <string name="pomodoro_section_focus_mode">फ़ोकस मोड</string>
     <string name="pomodoro_strict_mode">सख्त मोड</string>
-    <string name="pomodoro_strict_mode_help">पूरा ध्यान: फ़ोकस के दौरान पॉज़ नहीं कर सकते. किसी दूसरे ऐप पर जाने पर लौटने के लिए 10 सेकंड मिलते हैं, नहीं तो सेशन रद्द हो जाता है. स्क्रीन बंद या लॉक करने में कोई दिक्कत नहीं — फ़ोन रख सकते हैं.</string>
+    <string name="pomodoro_strict_mode_help">पूरा ध्यान: फ़ोकस के दौरान पॉज़ नहीं कर सकते. किसी दूसरे ऐप पर जाने पर लौटने के लिए 10 सेकंड मिलते हैं, नहीं तो सेशन रद्द हो जाता है. स्क्रीन बंद या लॉक करना भी ऐप छोड़ना माना जाता है, इसलिए फ़ोकस के दौरान स्क्रीन अपने-आप बंद नहीं होती.</string>
     <string name="pomodoro_strict_warning_title">फ़ोकस पर लौट आइए</string>
     <string name="pomodoro_strict_warning_text">सख्त मोड: %1$d\u00A0सेकंड में सेशन रद्द हो जाएगा</string>
     <string name="pomodoro_strict_cancelled_title">सेशन रद्द हुआ</string>
     <string name="pomodoro_strict_cancelled_text">सख्त मोड में फ़ोकस सेशन के दौरान ऐप छोड़ दिया गया</string>
     <string name="error_focus_dnd_failed">फ़ोन का “परेशान न करें” मोड नहीं बदला जा सका.</string>
     <string name="pomodoro_dnd">परेशान न करें</string>
+    <string name="pomodoro_dnd_hint">दूसरे ऐप ध्यान न भटकाएं, इसके लिए कंट्रोल सेंटर खोलें और “फ़ोकस” → “परेशान न करें” चुनें. उस मोड की सेटिंग में Timespan को अनुमति दें, नहीं तो इसकी आवाज़ भी नहीं आएगी.</string>
     <!-- меню: проверить. «सिर्फ़ ज़रूरी» — AOSP zen_interruption_level_priority (10, 13, main); в шторке SystemUI — «सिर्फ़ प्राथमिकता» -->
-    <string name="pomodoro_dnd_help">फ़ोकस के दौरान दूसरे ऐप की आवाज़ बंद रहती है: फ़ोन “सिर्फ़ ज़रूरी” पर चला जाता है (फ़ोन की सेटिंग में जिन कॉल और अलार्म की अनुमति है, वे फिर भी आते हैं) और फ़ोकस सेशन खत्म होने पर पहले जैसा हो जाता है. पॉज़ और ब्रेक के दौरान फ़ोन की आवाज़ बंद नहीं होती.</string>
-    <string name="pomodoro_dnd_access_needed">“परेशान न करें” का ऐक्सेस चाहिए</string>
-    <string name="pomodoro_dnd_access_hint">फ़ोन की सेटिंग में Timespan को अनुमति दें, नहीं तो यह मोड चालू नहीं होगा.</string>
     <string name="error_focus_dnd_left_on">Timespan ने फ़ोकस सेशन के लिए “परेशान न करें” चालू किया था, लेकिन उसका ऐक्सेस वापस ले लिया गया. कृपया क्विक सेटिंग में “परेशान न करें” बंद करें.</string>
     <string name="pomodoro_strict_needs_notifications">सूचनाएं बंद हैं: 10 सेकंड पहले वाली चेतावनी नहीं दिखेगी.</string>
 

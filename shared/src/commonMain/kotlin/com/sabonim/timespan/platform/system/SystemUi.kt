@@ -18,3 +18,6 @@ expect fun appVersion(): Pair<String, String>
  * Только параметр запуска — с экрана телефона приложение так не открыть. null — обычный запуск.
  */
 expect fun demoScreen(): String?
+
+/** Не гасить экран, пока приложение на нём (на Android — View.keepScreenOn). Только с главного потока. */
+expect fun setKeepScreenOn(on: Boolean)

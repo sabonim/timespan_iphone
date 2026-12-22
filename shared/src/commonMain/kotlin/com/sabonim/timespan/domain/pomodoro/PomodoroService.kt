@@ -28,13 +28,17 @@ data class PomodoroTransition(val finished: PomodoroSegment, val state: Pomodoro
  */
 fun interface PomodoroSignals {
     suspend fun phaseEnded(transition: PomodoroTransition)
+
+    /** Строгий режим отменил фокус, пока человека не было. */
+    suspend fun strictCancelled() = Unit
 }
 
 /**
  * Единственный, кто пишет помодоро. Каждое действие — одна транзакция, и
  * сначала [settleIn]: если отрезок уже истёк (будильник опоздал, процесс
  * выгружали), он закрывается в свой срок, а не «сейчас». Закрыли — после
- * записи сигнал ([PomodoroSignals]), кто бы ни закрыл.
+ * записи сигнал ([PomodoroSignals]), кто бы ни закрыл. Там же — отмена строгим режимом
+ * (StrictRules): от хранимого момента ухода, поэтому верна, когда бы приложение ни открыли.
  */
 class PomodoroService(
     private val store: PomodoroStore,
@@ -155,26 +159,36 @@ class PomodoroService(
      * записи, вне транзакции: уведомление не должно держать БД.
      */
     private suspend fun <T> settled(block: suspend (Instant, PomodoroSettings) -> T): T {
+        val awaySince = praised.strictAwaySince()
         var transition: PomodoroTransition? = null
+        var cancelled = false
         val result = store.transaction {
             val now = clock.instant()
             val pomodoro = settings.current().pomodoro
-            settleIn(now, pomodoro)?.let { transition = PomodoroTransition(it, PomodoroEngine.state(store.last(), pomodoro)) }
+            val settled = settleIn(now, pomodoro, awaySince)
+            cancelled = settled.cancelled
+            settled.finished?.let { transition = PomodoroTransition(it, PomodoroEngine.state(store.last(), pomodoro)) }
             block(now, pomodoro)
         }
-        transition?.let { signals.phaseEnded(it) }
+        if (cancelled) signals.strictCancelled() else transition?.let { signals.phaseEnded(it) }
         return result
     }
 
     /**
      * Истёкший отрезок закрывается в свой срок; с автостартом следующий
      * начинается в тот же миг — цепочка догоняет «сейчас», сколько бы ни
-     * опоздал будильник. Возвращает последний закрытый отрезок.
+     * опоздал будильник. Фокус, в который человек не вернулся, отменяется вместе с серией.
      */
-    private suspend fun settleIn(now: Instant, pomodoro: PomodoroSettings): PomodoroSegment? {
+    private suspend fun settleIn(now: Instant, pomodoro: PomodoroSettings, awaySince: Instant?): Settled {
         var finished: PomodoroSegment? = null
         var open = store.last()?.takeIf { it.isOpen }
         while (open != null) {
+            val cancelAt = StrictRules.cancelAt(open, awaySince, pomodoro)
+            if (cancelAt != null && cancelAt <= now) {
+                store.finish(open.id, cancelAt, SegmentStatus.STOPPED, open.paused)
+                store.closeRun(open.id)
+                return Settled(finished, cancelled = true)
+            }
             val endsAt = open.endsAt ?: break
             if (endsAt > now) break
             store.finish(open.id, endsAt, SegmentStatus.DONE, open.paused)
@@ -183,8 +197,11 @@ class PomodoroService(
             val (phase, cycle) = PomodoroEngine.next(open, pomodoro)
             open = store.get(open(open.runStart, phase, cycle, endsAt, pomodoro))
         }
-        return finished
+        return Settled(finished, cancelled = false)
     }
+
+    /** Последний закрытый отрезок и отменил ли строгий режим фокус. */
+    private class Settled(val finished: PomodoroSegment?, val cancelled: Boolean)
 
     private suspend fun open(runStart: Instant, phase: PomodoroPhase, cycle: Int, start: Instant, pomodoro: PomodoroSettings): Long =
         store.insertOpen(runStart, phase, cycle, start, PomodoroEngine.length(phase, pomodoro))

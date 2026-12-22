@@ -11,6 +11,13 @@ data class LiveButton(val activityId: Long, val title: String) {
 }
 
 /**
+ * Строка помодоро в живом таймере: «🍅 Фокус» и обратный отсчёт от [startMs] до [endMs] (мс с 1970), если
+ * [counting]; иначе [still] — остаток на паузе или пусто (ждёт кнопки). Отсчёт дошёл до нуля, а
+ * приложение не проснулось — строка прячется (срок годности живого таймера).
+ */
+data class LivePomodoro(val label: String, val counting: Boolean, val startMs: Long, val endMs: Long, val still: String)
+
+/**
  * Живой таймер на экране блокировки и в «островке» — замена постоянного уведомления Android.
  * [timerStartMs] — с какого момента идёт таймер (мс с 1970), если [hasTimer].
  */
@@ -20,6 +27,7 @@ data class LiveContent(
     val hasTimer: Boolean,
     val timerStartMs: Long,
     val buttons: List<LiveButton>,
+    val pomodoro: LivePomodoro? = null,
 )
 
 /**

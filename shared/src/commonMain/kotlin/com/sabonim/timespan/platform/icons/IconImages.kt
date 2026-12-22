@@ -41,7 +41,19 @@ class IconImages(private val store: IconStore) {
         return ActivityIcon.Photo(store.write("jpg") { it.write(jpeg) })
     }
 
+    /**
+     * Своя картинка помодоро: целиком, не крупнее [PICTURE_MAX]. В JPEG, поэтому прозрачный фон
+     * станет сплошным (на Android картинка с прозрачностью сохранялась в PNG).
+     */
+    suspend fun savePicture(read: suspend () -> ByteArray): String {
+        val data = read()
+        val jpeg = withContext(Dispatchers.Default) { ImageCodec.upright(data, PICTURE_MAX).jpeg }
+        return store.write("jpg") { it.write(jpeg) }
+    }
+
     private companion object {
+        const val PICTURE_MAX = 1280
+
         const val PREVIEW_MAX = 2048
 
         /** Сторона файла иконки: самая крупная иконка (похвала) на плотном экране — около 500 точек. */

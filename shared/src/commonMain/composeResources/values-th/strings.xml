@@ -434,8 +434,6 @@
     <string name="pomodoro_chip_spoken">โพโมโดโร: เหลือ %1$s</string>
     <string name="pomodoro_chip_paused_spoken">โพโมโดโรหยุดชั่วคราว: เหลือ %1$s</string>
     <string name="pomodoro_settings_spoken">การตั้งค่าโพโมโดโร</string>
-    <string name="pomodoro_allow_dnd_spoken">อนุญาตการเข้าถึง “ห้ามรบกวน”</string>
-    <string name="pomodoro_allow_exact_alarms_spoken">อนุญาตการปลุกตรงเวลา</string>
     <string name="pomodoro_noise_file_pick_spoken">เปลี่ยนไฟล์เสียงพื้นหลัง</string>
     <string name="dnd_spoken_until">พักการเตือน: จนถึง %1$s</string>
     <string name="dnd_spoken_until_switch">พักการเตือน: จนกว่าจะเปลี่ยนกิจกรรม</string>
@@ -482,8 +480,6 @@
     <string name="pomodoro_break_started">เริ่มพักสั้นแล้ว</string>
     <string name="pomodoro_long_break_started">เริ่มพักยาวแล้ว</string>
     <string name="pomodoro_until">ถึง %1$s</string>
-    <string name="pomodoro_exact_alarms_text">สัญญาณอาจดังช้าไปสองสามนาที อนุญาตการปลุกตรงเวลา แล้วตัวจับเวลาจะดังตรงเวลา</string>
-    <string name="pomodoro_exact_alarms_allow">อนุญาต</string>
     <string name="pomodoro_summary_title">เยี่ยมมาก!</string>
     <string name="pomodoro_summary_text">คุณโฟกัสได้ %1$s</string>
     <string name="pomodoro_summary_sessions">รอบ</string>
@@ -633,13 +629,21 @@
     <string name="pomodoro_signal_vibration">การสั่น</string>
     <string name="pomodoro_sound_focus">เสียงเมื่อเริ่มโฟกัส</string>
     <string name="pomodoro_sound_break">เสียงเมื่อเริ่มพัก</string>
-    <string name="pomodoro_sound_default">เสียงแจ้งเตือนเริ่มต้น</string>
     <string name="pomodoro_sound_picker_title">เสียง</string>
+    <string name="pomodoro_sound_picker_hint">แตะเพื่อฟัง</string>
+    <string name="melody_bell">กระดิ่ง</string>
+    <string name="melody_chime">ระฆังราว</string>
+    <string name="melody_bowl">ขันทิเบต</string>
+    <string name="melody_marimba">มาริมบา</string>
+    <string name="melody_harp">ฮาร์ป</string>
+    <string name="melody_music_box">กล่องดนตรี</string>
+    <string name="melody_drop">หยดน้ำ</string>
+    <string name="melody_gong">ฆ้อง</string>
     <string name="pomodoro_keep_screen_on">เปิดหน้าจอค้างไว้</string>
     <string name="pomodoro_keep_screen_on_help">หน้าจอจะไม่ดับขณะที่โพโมโดโรทำงานและแอปเปิดอยู่</string>
-    <string name="pomodoro_signal_sound_help">เสียงสั้นๆ เมื่อเปลี่ยนช่วง ดังทั้งตอนที่แอปเปิดและปิดอยู่</string>
-    <string name="pomodoro_signal_vibration_help">โทรศัพท์จะสั่นสั้นๆ เมื่อเปลี่ยนช่วง</string>
-    <string name="pomodoro_notifications_help">การแจ้งเตือนแบบไม่มีเสียงเมื่อเปลี่ยนช่วง ขณะที่แอปปิด การแจ้งเตือนจะแสดงพร้อมปุ่ม “เริ่มพัก” และ “เสร็จสิ้น” ขณะที่แอปเปิด จะแสดงเป็นแถบที่ด้านล่างของหน้าจอ เสียงและการสั่นตั้งค่าแยกต่างหาก</string>
+    <string name="pomodoro_signal_sound_help">เสียงสั้นๆ เมื่อเปลี่ยนช่วง ตอนที่แอปปิดอยู่ เสียงจะดังพร้อมการแจ้งเตือน จึงควรเปิดการแจ้งเตือนไว้</string>
+    <string name="pomodoro_signal_vibration_help">โทรศัพท์จะสั่นสั้นๆ เมื่อเปลี่ยนช่วง ตอนที่แอปปิดอยู่จะสั่นพร้อมการแจ้งเตือน</string>
+    <string name="pomodoro_notifications_help">ตอนที่แอปปิดอยู่ จะเป็นการแจ้งเตือนพร้อมปุ่ม “เริ่มพัก” และ “เสร็จสิ้น” ตอนที่แอปเปิดอยู่ จะเป็นแถบที่ด้านล่างของหน้าจอ</string>
     <string name="pomodoro_face_arc">เส้นโค้ง</string>
     <string name="pomodoro_face_grid">ช่องตาราง</string>
     <string name="pomodoro_face_hourglass">นาฬิกาทราย</string>
@@ -670,17 +674,15 @@
     <string name="pomodoro_noise_wind">ลม</string>
     <string name="pomodoro_section_focus_mode">โหมดโฟกัส</string>
     <string name="pomodoro_strict_mode">โหมดเข้มงวด</string>
-    <string name="pomodoro_strict_mode_help">ตั้งใจเต็มที่: หยุดชั่วคราวระหว่างโฟกัสไม่ได้ ถ้าสลับไปแอปอื่น คุณมีเวลา 10\u00A0วินาทีให้กลับมา ไม่เช่นนั้นรอบนี้จะถูกยกเลิก ปิดหรือล็อกหน้าจอได้ — วางโทรศัพท์ลงได้เลย</string>
+    <string name="pomodoro_strict_mode_help">ตั้งใจเต็มที่: หยุดชั่วคราวระหว่างโฟกัสไม่ได้ ถ้าสลับไปแอปอื่น คุณมีเวลา 10\u00A0วินาทีให้กลับมา ไม่เช่นนั้นรอบนี้จะถูกยกเลิก การปิดหรือล็อกหน้าจอก็นับว่าออกจากแอปเช่นกัน หน้าจอจึงไม่ดับเองระหว่างโฟกัส</string>
     <string name="pomodoro_strict_warning_title">กลับมาโฟกัส</string>
     <string name="pomodoro_strict_warning_text">โหมดเข้มงวด: รอบนี้จะถูกยกเลิกใน %1$d\u00A0วินาที</string>
     <string name="pomodoro_strict_cancelled_title">ยกเลิกรอบแล้ว</string>
     <string name="pomodoro_strict_cancelled_text">คุณออกจากแอประหว่างโฟกัสในโหมดเข้มงวด</string>
     <string name="error_focus_dnd_failed">เปลี่ยนโหมดห้ามรบกวนของโทรศัพท์ไม่ได้</string>
     <string name="pomodoro_dnd">ห้ามรบกวน</string>
+    <string name="pomodoro_dnd_hint">ถ้าไม่อยากให้แอปอื่นรบกวน ให้เปิดศูนย์ควบคุมแล้วเลือก “โฟกัส” → “ห้ามรบกวน” และอนุญาต Timespan ในการตั้งค่าของโหมดนั้น ไม่เช่นนั้นเสียงเตือนของ Timespan จะเงียบไปด้วย</string>
     <!-- «เฉพาะเรื่องสำคัญ» — пункт AOSP (Priority only), слово в слово -->
-    <string name="pomodoro_dnd_help">ปิดเสียงแอปอื่นขณะที่คุณโฟกัส: โทรศัพท์จะเปลี่ยนเป็น “เฉพาะเรื่องสำคัญ” (สายเรียกเข้าและการปลุกที่คุณอนุญาตไว้ในการตั้งค่าโทรศัพท์ยังดังได้) และกลับเป็นปกติเมื่อโฟกัสจบ ระหว่างหยุดชั่วคราวและช่วงพัก โทรศัพท์จะไม่ถูกปิดเสียง</string>
-    <string name="pomodoro_dnd_access_needed">ต้องมีสิทธิ์เข้าถึง “ห้ามรบกวน”</string>
-    <string name="pomodoro_dnd_access_hint">อนุญาต Timespan ในการตั้งค่าโทรศัพท์ ไม่เช่นนั้นโหมดนี้จะเปิดไม่ได้</string>
     <string name="error_focus_dnd_left_on">Timespan เปิด “ห้ามรบกวน” ไว้ระหว่างโฟกัส แต่สิทธิ์เข้าถึงถูกเพิกถอนไปแล้ว โปรดปิด “ห้ามรบกวน” ในการตั้งค่าด่วน</string>
     <string name="pomodoro_strict_needs_notifications">การแจ้งเตือนปิดอยู่: คุณจะไม่เห็นคำเตือน 10\u00A0วินาที</string>
 

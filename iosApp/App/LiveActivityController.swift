@@ -27,7 +27,15 @@ final class LiveActivityController: NSObject, LiveActivityPort {
             title: content.title,
             text: content.text,
             timerStart: content.hasTimer ? Date(timeIntervalSince1970: Double(content.timerStartMs) / 1000) : nil,
-            buttons: content.buttons.map { LiveButtonState(id: $0.activityId, title: $0.title) }
+            buttons: content.buttons.map { LiveButtonState(id: $0.activityId, title: $0.title) },
+            pomodoro: content.pomodoro.map {
+                PomodoroRowState(
+                    label: $0.label,
+                    start: $0.counting ? Date(timeIntervalSince1970: Double($0.startMs) / 1000) : nil,
+                    end: $0.counting ? Date(timeIntervalSince1970: Double($0.endMs) / 1000) : nil,
+                    still: $0.still
+                )
+            }
         )
     }
 
@@ -40,7 +48,9 @@ final class LiveActivityController: NSObject, LiveActivityPort {
             }
             return
         }
-        let content = ActivityContent(state: state, staleDate: nil)
+        // Фаза дошла до нуля, а приложение спит — «в staleDate система помечает содержимое устаревшим»
+        // (developer.apple.com/documentation/activitykit/activitycontent/staledate, прочитано 22.12.2026): строка прячется
+        let content = ActivityContent(state: state, staleDate: state.pomodoro?.end)
         let alive = running.filter { $0.activityState == .active || $0.activityState == .stale }
         if let current = alive.first {
             await current.update(content)

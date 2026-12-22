@@ -76,6 +76,7 @@ import kotlin.time.Duration.Companion.minutes
 fun SettingsRoute(
     onBack: () -> Unit,
     onOpenActivities: () -> Unit,
+    onOpenPomodoro: () -> Unit,
     viewModel: SettingsViewModel = appViewModel { c -> SettingsViewModel(c.settings, c.tracking, c.messages, c.notificationAccess) },
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -85,6 +86,7 @@ fun SettingsRoute(
         state = state,
         onBack = onBack,
         onOpenActivities = onOpenActivities,
+        onOpenPomodoro = onOpenPomodoro,
         onTheme = viewModel::setTheme,
         onTimerStyle = viewModel::setTimerStyle,
         onChangeFallbackHour = viewModel::changeFallbackHour,
@@ -118,8 +120,7 @@ data class NotificationSettingsActions(
 )
 
 /**
- * Настройки — как в Android-версии. Отличия iPhone: строка «Помодоро» выключена до блока 6,
- * «Данные» — до блока 7; нет «Если напоминания не приходят» (на iPhone не нужно, PLAN.md, раздел 4).
+ * Настройки — как в Android-версии. Отличия iPhone: «Данные» выключены до блока 7; нет «Если напоминания не приходят» (на iPhone не нужно, PLAN.md, раздел 4).
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -127,6 +128,7 @@ fun SettingsScreen(
     state: SettingsUiState,
     onBack: () -> Unit,
     onOpenActivities: () -> Unit,
+    onOpenPomodoro: () -> Unit,
     onTheme: (ThemeMode) -> Unit,
     onTimerStyle: (TimerStyle) -> Unit,
     onChangeFallbackHour: (Int) -> Unit,
@@ -152,8 +154,7 @@ fun SettingsScreen(
             ConsoleCard {
                 SettingsLinkRow(stringResource(Res.string.activities_title), onClick = onOpenActivities)
                 CardDivider()
-                // Экран помодоро — блок 6
-                SettingsLinkRow(stringResource(Res.string.pomodoro_settings_title), enabled = false) {}
+                SettingsLinkRow(stringResource(Res.string.pomodoro_settings_title), onClick = onOpenPomodoro)
             }
 
             // Категории раскрываются по стрелке (решение пользователя)

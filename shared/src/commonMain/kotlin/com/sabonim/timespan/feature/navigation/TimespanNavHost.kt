@@ -11,6 +11,8 @@ import com.sabonim.timespan.feature.activities.ActivityEditRoute
 import com.sabonim.timespan.feature.activities.ActivityEditViewModel
 import com.sabonim.timespan.feature.onboarding.OnboardingRoute
 import com.sabonim.timespan.core.ui.LocalAppContainer
+import com.sabonim.timespan.feature.pomodoro.PomodoroRoute
+import com.sabonim.timespan.feature.pomodoro.PomodoroSettingsRoute
 import com.sabonim.timespan.feature.settings.SettingsRoute
 import com.sabonim.timespan.feature.stats.DemoStats
 import com.sabonim.timespan.feature.stats.StatsRoute
@@ -34,6 +36,10 @@ object Destinations {
 
     @Serializable data object Stats
 
+    @Serializable data object Pomodoro
+
+    @Serializable data object PomodoroSettings
+
     /**
      * [activityId] = [NEW] — новая активность. Имя поля — ключ, под которым карточка
      * читает аргумент (ActivityEditViewModel.ARG_ID).
@@ -45,10 +51,7 @@ object Destinations {
     }
 }
 
-/**
- * Блоки 2–4: онбординг, главный экран, настройки, дела и статистика. Помодоро переносится
- * в блоке 6 — до тех пор его клавиша на главном экране ничего не открывает.
- */
+/** Переходы между экранами. */
 @Composable
 fun TimespanNavHost(onboardingDone: Boolean) {
     val nav = rememberNavController()
@@ -59,6 +62,8 @@ fun TimespanNavHost(onboardingDone: Boolean) {
             "settings" -> Destinations.Settings
             "activities" -> Destinations.Activities
             "stats" -> Destinations.Stats
+            "pomodoro" -> Destinations.Pomodoro
+            "pomodoro-settings" -> Destinations.PomodoroSettings
             else -> if (onboardingDone) Destinations.Tracker else Destinations.Onboarding
         }
     }
@@ -84,7 +89,7 @@ fun TimespanNavHost(onboardingDone: Boolean) {
             TrackerRoute(
                 onOpenSettings = { nav.navigate(Destinations.Settings) },
                 onOpenStats = { nav.navigate(Destinations.Stats) },
-                onOpenPomodoro = {},
+                onOpenPomodoro = { nav.navigate(Destinations.Pomodoro) },
                 onEditActivity = { nav.navigate(Destinations.ActivityEdit(it)) },
             )
         }
@@ -92,6 +97,7 @@ fun TimespanNavHost(onboardingDone: Boolean) {
             SettingsRoute(
                 onBack = { nav.popBackStack() },
                 onOpenActivities = { nav.navigate(Destinations.Activities) },
+                onOpenPomodoro = { nav.navigate(Destinations.PomodoroSettings) },
             )
         }
         composable<Destinations.Activities> {
@@ -103,6 +109,12 @@ fun TimespanNavHost(onboardingDone: Boolean) {
         }
         composable<Destinations.Stats> {
             StatsRoute(onBack = { nav.popBackStack() })
+        }
+        composable<Destinations.Pomodoro> {
+            PomodoroRoute(onBack = { nav.popBackStack() }, onOpenSettings = { nav.navigate(Destinations.PomodoroSettings) })
+        }
+        composable<Destinations.PomodoroSettings> {
+            PomodoroSettingsRoute(onBack = { nav.popBackStack() })
         }
         composable<Destinations.ActivityEdit> {
             ActivityEditRoute(onDone = { nav.popBackStack() })

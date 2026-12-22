@@ -8,6 +8,19 @@ enum class NotificationAuth { NOT_DETERMINED, DENIED, AUTHORIZED }
 /** Кнопка уведомления. [action] — что сделать ([NotificationIds]); [opensApp] — открыть приложение. */
 data class NotificationButton(val action: String, val title: String, val opensApp: Boolean = false)
 
+/** Чем звучит уведомление. На iPhone телефон вибрирует только вместе со звуком: «только вибрация» — звук-тишина. */
+sealed interface NotificationSound {
+    data object Default : NotificationSound
+    data object Silent : NotificationSound
+
+    /** Файл приложения (iosApp/App/Sounds). */
+    data class File(val name: String) : NotificationSound
+
+    companion object {
+        val VIBRATION_ONLY = File("silence.wav")
+    }
+}
+
 /**
  * Уведомление, поставленное заранее: на iPhone приложение не просыпается «по будильнику», поэтому
  * всё, что должно прийти, пока его нет на экране, отдаётся системе с готовым текстом и временем.
@@ -19,6 +32,7 @@ data class ScheduledNotification(
     val title: String,
     val body: String,
     val buttons: List<NotificationButton> = emptyList(),
+    val sound: NotificationSound = NotificationSound.Default,
 )
 
 /**
@@ -37,6 +51,9 @@ interface NotificationSystem {
     /** Заменить все поставленные заранее уведомления приложения на [list]. */
     suspend fun replacePending(list: List<ScheduledNotification>)
 
+    /** Показать сейчас, не трогая поставленные заранее; с тем же id — вместо прежнего. */
+    suspend fun showNow(item: ScheduledNotification)
+
     /** Убрать из списка уведомлений уже пришедшие, для [id] которых [remove] — true. */
     suspend fun removeDelivered(remove: (String) -> Boolean)
 }
@@ -47,6 +64,7 @@ object NoNotifications : NotificationSystem {
     override suspend fun requestAuthorization() = Unit
     override suspend fun openSettings() = false
     override suspend fun replacePending(list: List<ScheduledNotification>) = Unit
+    override suspend fun showNow(item: ScheduledNotification) = Unit
     override suspend fun removeDelivered(remove: (String) -> Boolean) = Unit
 }
 
@@ -54,12 +72,21 @@ object NoNotifications : NotificationSystem {
 object NotificationIds {
     private const val REMINDER = "reminder."
     private const val SUMMARY = "summary."
+    private const val POMODORO = "pomodoro."
+    private const val STRICT = "strict."
+    private const val QUESTION = "question."
     const val MORNING = "morning"
+    const val STRICT_WARNING = "${STRICT}warning"
+    const val STRICT_CANCELLED = "${STRICT}cancelled"
 
     const val ACTION_SWITCH = "switch."
     const val ACTION_FREEDOM = "freedom"
     const val ACTION_REMINDER_YES = "yes"
     const val ACTION_OPEN = "open"
+    const val ACTION_POMODORO_NEXT = "pomodoro.next"
+    const val ACTION_POMODORO_STOP = "pomodoro.stop"
+    const val ACTION_POMODORO_KEEP = "pomodoro.keep"
+    private const val ACTION_POMODORO_INTERRUPT = "pomodoro.interrupt."
 
     fun reminder(sessionId: Long, index: Int) = "$REMINDER$sessionId.$index"
     fun summary(sleepId: Long) = "$SUMMARY$sleepId"
@@ -71,6 +98,26 @@ object NotificationIds {
         id.takeIf(::isReminder)?.removePrefix(REMINDER)?.substringBefore('.')?.toLongOrNull()
 
     fun isSummary(id: String) = id.startsWith(SUMMARY)
+
+    /** Конец фазы: номер [index] в цепочке от отрезка [segmentId]. */
+    fun phaseEnd(segmentId: Long, index: Int) = "$POMODORO$segmentId.$index"
+
+    fun isPhaseEnd(id: String) = id.startsWith(POMODORO)
+
+    fun isStrict(id: String) = id.startsWith(STRICT)
+
+    /** «Прервать помодоро?» об отрезке [segmentId]. */
+    fun question(segmentId: Long) = "$QUESTION$segmentId"
+
+    fun isQuestion(id: String) = id.startsWith(QUESTION)
+
+    fun isPomodoroAction(action: String) = action.startsWith(POMODORO)
+
+    fun interrupt(segmentId: Long) = "$ACTION_POMODORO_INTERRUPT$segmentId"
+
+    /** Отрезок из кнопки «Прервать»; null — другая кнопка. */
+    fun interruptTarget(action: String): Long? =
+        action.takeIf { it.startsWith(ACTION_POMODORO_INTERRUPT) }?.removePrefix(ACTION_POMODORO_INTERRUPT)?.toLongOrNull()
 
     fun switchTo(activityId: Long) = "$ACTION_SWITCH$activityId"
 

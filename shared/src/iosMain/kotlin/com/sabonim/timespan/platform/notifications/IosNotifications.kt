@@ -75,6 +75,12 @@ class IosNotifications : NotificationSystem {
         }
     }
 
+    /** «Use a nil trigger to deliver immediately» — UNNotificationRequest.h, прочитано 22.12.2026. */
+    override suspend fun showNow(item: ScheduledNotification) {
+        registerCategories(listOf(item))
+        add(UNNotificationRequest.requestWithIdentifier(item.id, content(item), trigger = null))
+    }
+
     private suspend fun add(request: UNNotificationRequest) = suspendCancellableCoroutine { cont ->
         // Сбой одного уведомления (например, их стало слишком много) не мешает остальным
         center.addNotificationRequest(request) { _ -> cont.resume(Unit) }
@@ -114,20 +120,28 @@ class IosNotifications : NotificationSystem {
     )
 
     private fun categoryId(buttons: List<NotificationButton>): String =
-        buttons.joinToString("|") { "${it.action}=${it.title}" }
+        buttons.joinToString("|") { "${it.action}=${it.title}=${it.opensApp}" }
+
+    private fun content(item: ScheduledNotification): UNMutableNotificationContent = UNMutableNotificationContent().apply {
+        setTitle(item.title)
+        setBody(item.body)
+        setSound(
+            when (val sound = item.sound) {
+                NotificationSound.Default -> UNNotificationSound.defaultSound
+                NotificationSound.Silent -> null
+                // Файл — в самом приложении (…/unnotificationsound, прочитано 22.12.2026)
+                is NotificationSound.File -> UNNotificationSound.soundNamed(sound.name)
+            },
+        )
+        if (item.buttons.isNotEmpty()) setCategoryIdentifier(categoryId(item.buttons))
+    }
 
     @OptIn(ExperimentalForeignApi::class)
     private fun request(item: ScheduledNotification, now: kotlin.time.Instant): UNNotificationRequest {
-        val content = UNMutableNotificationContent().apply {
-            setTitle(item.title)
-            setBody(item.body)
-            setSound(UNNotificationSound.defaultSound)
-            if (item.buttons.isNotEmpty()) setCategoryIdentifier(categoryId(item.buttons))
-        }
         // Срок прошёл или «сейчас» — через секунду: интервал триггера должен быть больше нуля
         val seconds = item.at?.let { (it - now).inWholeMilliseconds / MILLIS_PER_SECOND } ?: 0.0
         val trigger = UNTimeIntervalNotificationTrigger.triggerWithTimeInterval(seconds.coerceAtLeast(MIN_DELAY_S), repeats = false)
-        return UNNotificationRequest.requestWithIdentifier(item.id, content, trigger)
+        return UNNotificationRequest.requestWithIdentifier(item.id, content(item), trigger)
     }
 
     private companion object {

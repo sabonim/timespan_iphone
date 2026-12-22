@@ -34,6 +34,8 @@ import com.sabonim.timespan.core.ui.theme.isAppInDarkTheme
 import com.sabonim.timespan.core.ui.catchReporting
 import com.sabonim.timespan.data.settings.ThemeMode
 import com.sabonim.timespan.feature.navigation.TimespanNavHost
+import com.sabonim.timespan.feature.pomodoro.PomodoroPrompts
+import com.sabonim.timespan.feature.praise.PraisePrompts
 import com.sabonim.timespan.platform.system.applyWindowTheme
 import com.sabonim.timespan.resources.Res
 import com.sabonim.timespan.resources.error_load_failed
@@ -108,6 +110,9 @@ private fun Root(container: AppContainer) {
                     // Стартовый экран выбирается один раз: дальше переходы делает NavHost
                     val onboardingDone = remember { state.onboardingDone }
                     TimespanNavHost(onboardingDone = onboardingDone)
+                    // Окна поверх любого экрана: конец фазы, итоги, похвала
+                    PomodoroPrompts()
+                    PraisePrompts()
                     SnackbarHost(
                         snackbar,
                         Modifier

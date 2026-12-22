@@ -41,7 +41,7 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         NSSupportsLiveActivities: true
-        NSAlarmKitUsageDescription: "Timespan звонит, когда закончилась фаза помодоро."
+        # Фоновый шум помодоро играет и при погашенном экране
         UIBackgroundModes:
           - audio
     settings:

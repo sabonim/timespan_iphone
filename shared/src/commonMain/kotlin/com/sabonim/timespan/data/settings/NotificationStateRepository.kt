@@ -1,7 +1,5 @@
 package com.sabonim.timespan.data.settings
 
-import com.sabonim.timespan.domain.pomodoro.StrictRules
-import com.sabonim.timespan.domain.pomodoro.FocusDndRules
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -54,15 +52,10 @@ class NotificationStateRepository(
 
     suspend fun currentReminderState(): ReminderState = reminderState.first()
 
-    /** Строгий режим: из какого фокуса ушли и когда (StrictRules) — переживает выгрузку процесса. */
-    suspend fun strictMemory(): StrictRules.Memory = data.first().let { p ->
-        StrictRules.Memory(focusId = p[STRICT_FOCUS], leftAt = p[STRICT_LEFT_AT_MS]?.let(::instantOfEpochMilli))
-    }
+    /** Строгий режим: с какого момента приложения нет на экране (StrictRules) — переживает выгрузку процесса. */
+    suspend fun strictAwaySince(): Instant? = data.first()[STRICT_LEFT_AT_MS]?.let(::instantOfEpochMilli)
 
-    suspend fun setStrictMemory(memory: StrictRules.Memory) = store.edit { p ->
-        val focus = memory.focusId
-        val leftAt = memory.leftAt
-        if (focus == null) p.remove(STRICT_FOCUS) else p[STRICT_FOCUS] = focus
+    suspend fun setStrictAwaySince(leftAt: Instant?) = store.edit { p ->
         if (leftAt == null) p.remove(STRICT_LEFT_AT_MS) else p[STRICT_LEFT_AT_MS] = leftAt.toEpochMilliseconds()
     }
 
@@ -70,17 +63,6 @@ class NotificationStateRepository(
     suspend fun strictCancelledPending(): Boolean = data.first()[STRICT_CANCELLED] ?: false
 
     suspend fun setStrictCancelledPending(pending: Boolean) = store.edit { it[STRICT_CANCELLED] = pending }
-
-    /** Что приложение помнит о своём «Не беспокоить» на время фокуса (FocusDnd). */
-    suspend fun focusDndMemory(): FocusDndRules.Memory = data.first().let { p ->
-        FocusDndRules.Memory(ours = p[FOCUS_DND_OURS] ?: false, declinedFocus = p[FOCUS_DND_DECLINED])
-    }
-
-    suspend fun setFocusDndMemory(memory: FocusDndRules.Memory) = store.edit { p ->
-        p[FOCUS_DND_OURS] = memory.ours
-        val declined = memory.declinedFocus
-        if (declined == null) p.remove(FOCUS_DND_DECLINED) else p[FOCUS_DND_DECLINED] = declined
-    }
 
     /** Сон (id сессии), за который вечерняя сводка уже была; null — ещё ни разу. */
     suspend fun eveningSummarySleep(): Long? = data.first()[EVENING_SUMMARY_SLEEP]
@@ -95,12 +77,11 @@ class NotificationStateRepository(
     /**
      * После восстановления из бэкапа: отметки ссылаются на id сессий и отрезков
      * прежней БД (тишина до смены дела, похвала за серию, вечерняя сводка, строгий
-     * режим) или на время, которого в новой истории нет. «Тишина помодоро наша» —
-     * остаётся: иначе включённый приложением режим телефона никто бы не выключил.
+     * режим) или на время, которого в новой истории нет.
      * [praisedUpTo] — последний фокус из файла: давние серии считаются похваленными.
      */
     suspend fun resetAfterRestore(praisedUpTo: Long?) = store.edit { p ->
-        listOf(REMINDER_ANCHOR_MS, DND_UNTIL_MS, DND_SESSION_ID, FOCUS_DND_DECLINED, STRICT_FOCUS, STRICT_LEFT_AT_MS, PRAISED_FOCUS, EVENING_SUMMARY_SLEEP)
+        listOf(REMINDER_ANCHOR_MS, DND_UNTIL_MS, DND_SESSION_ID, STRICT_LEFT_AT_MS, PRAISED_FOCUS, EVENING_SUMMARY_SLEEP)
             .forEach { p.remove(it) }
         p.remove(STRICT_CANCELLED)
         if (praisedUpTo != null) p[PRAISED_FOCUS] = praisedUpTo
@@ -128,9 +109,6 @@ class NotificationStateRepository(
         val DND_SESSION_ID = longPreferencesKey("dnd_session_id")
         val PERMISSION_ASKED = booleanPreferencesKey("notification_permission_asked")
         val BANNER_DISMISSED = booleanPreferencesKey("notification_banner_dismissed")
-        private val FOCUS_DND_OURS = booleanPreferencesKey("focus_dnd_ours")
-        private val FOCUS_DND_DECLINED = longPreferencesKey("focus_dnd_declined")
-        private val STRICT_FOCUS = longPreferencesKey("strict_focus_id")
         private val STRICT_LEFT_AT_MS = longPreferencesKey("strict_left_at_ms")
         private val STRICT_CANCELLED = booleanPreferencesKey("strict_cancelled_pending")
         private val PRAISED_FOCUS = longPreferencesKey("praised_series_focus")

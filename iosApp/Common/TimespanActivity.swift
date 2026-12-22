@@ -23,7 +23,17 @@ struct TimespanActivityAttributes: ActivityAttributes {
         /// С какого момента идёт таймер; nil — без таймера («Свобода», утро)
         var timerStart: Date?
         var buttons: [LiveButtonState]
+        /// Строка помодоро; nil — не идёт
+        var pomodoro: PomodoroRowState?
     }
+}
+
+/// «🍅 Фокус» и обратный отсчёт от start до end; без них — still (остаток на паузе или пусто).
+struct PomodoroRowState: Codable, Hashable {
+    var label: String
+    var start: Date?
+    var end: Date?
+    var still: String
 }
 
 /// Кнопка таймера: какое дело включить (-1 — «Свобода», LiveButton.FREEDOM в Kotlin).

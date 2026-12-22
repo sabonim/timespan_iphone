@@ -28,15 +28,8 @@ struct iOSApp: App {
 
 struct ComposeView: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIViewController {
-        MainViewControllerKt.MainViewController(probes: SwiftProbes.shared)
+        MainViewControllerKt.MainViewController()
     }
 
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
-}
-
-/// Показать строку состояния на экране Compose.
-func report(_ text: String) {
-    DispatchQueue.main.async {
-        ProbeActionsKt.reportProbe(text: text)
-    }
 }

@@ -440,8 +440,6 @@
     <string name="pomodoro_chip_spoken">Pomodoro: còn %1$s</string>
     <string name="pomodoro_chip_paused_spoken">Pomodoro đang tạm dừng: còn %1$s</string>
     <string name="pomodoro_settings_spoken">Cài đặt Pomodoro</string>
-    <string name="pomodoro_allow_dnd_spoken">Cho phép truy cập Không làm phiền</string>
-    <string name="pomodoro_allow_exact_alarms_spoken">Cho phép báo thức chính xác</string>
     <string name="pomodoro_noise_file_pick_spoken">Đổi tệp tiếng ồn</string>
     <string name="dnd_spoken_until">Tạm dừng nhắc: đến %1$s</string>
     <string name="dnd_spoken_until_switch">Tạm dừng nhắc: đến khi bạn đổi hoạt động</string>
@@ -488,8 +486,6 @@
     <string name="pomodoro_break_started">Đã bắt đầu nghỉ ngắn</string>
     <string name="pomodoro_long_break_started">Đã bắt đầu nghỉ dài</string>
     <string name="pomodoro_until">đến %1$s</string>
-    <string name="pomodoro_exact_alarms_text">Âm báo có thể đến trễ vài phút. Hãy cho phép báo thức chính xác để đồng hồ reo đúng giờ.</string>
-    <string name="pomodoro_exact_alarms_allow">Cho phép</string>
     <string name="pomodoro_summary_title">Làm tốt lắm!</string>
     <string name="pomodoro_summary_text">Bạn đã tập trung được %1$s.</string>
     <string name="pomodoro_summary_sessions">Phiên</string>
@@ -649,13 +645,21 @@
     <string name="pomodoro_signal_vibration">Rung</string>
     <string name="pomodoro_sound_focus">Âm báo bắt đầu tập trung</string>
     <string name="pomodoro_sound_break">Âm báo bắt đầu nghỉ</string>
-    <string name="pomodoro_sound_default">Âm thông báo mặc định</string>
     <string name="pomodoro_sound_picker_title">Âm thanh</string>
+    <string name="pomodoro_sound_picker_hint">Chạm để nghe thử.</string>
+    <string name="melody_bell">Chuông nhỏ</string>
+    <string name="melody_chime">Chuông ngân</string>
+    <string name="melody_bowl">Chuông xoay</string>
+    <string name="melody_marimba">Marimba</string>
+    <string name="melody_harp">Đàn hạc</string>
+    <string name="melody_music_box">Hộp nhạc</string>
+    <string name="melody_drop">Giọt nước</string>
+    <string name="melody_gong">Cồng</string>
     <string name="pomodoro_keep_screen_on">Giữ màn hình luôn sáng</string>
     <string name="pomodoro_keep_screen_on_help">Màn hình không tắt khi Pomodoro đang chạy và ứng dụng đang mở.</string>
-    <string name="pomodoro_signal_sound_help">Một âm ngắn khi chuyển giai đoạn. Âm này phát cả khi ứng dụng đang mở lẫn khi đã đóng.</string>
-    <string name="pomodoro_signal_vibration_help">Điện thoại rung nhẹ khi chuyển giai đoạn.</string>
-    <string name="pomodoro_notifications_help">Một thông báo không âm thanh khi chuyển giai đoạn. Khi ứng dụng đóng, thông báo hiện cùng các nút “Bắt đầu nghỉ” và “Kết thúc”; khi ứng dụng mở, nó hiện thành một dòng ở cuối màn hình. Âm thanh và rung có cài đặt riêng.</string>
+    <string name="pomodoro_signal_sound_help">Một âm ngắn khi chuyển giai đoạn. Khi ứng dụng đã đóng, âm này phát cùng thông báo, vì vậy hãy để thông báo bật.</string>
+    <string name="pomodoro_signal_vibration_help">Điện thoại rung nhẹ khi chuyển giai đoạn. Khi ứng dụng đã đóng, điện thoại rung cùng thông báo.</string>
+    <string name="pomodoro_notifications_help">Khi ứng dụng đóng, đó là thông báo có các nút “Bắt đầu nghỉ” và “Kết thúc”; khi ứng dụng mở, đó là một dòng ở cuối màn hình.</string>
     <string name="pomodoro_face_arc">Vòng cung</string>
     <string name="pomodoro_face_grid">Ô lưới</string>
     <string name="pomodoro_face_hourglass">Đồng hồ cát</string>
@@ -686,17 +690,15 @@
     <string name="pomodoro_noise_wind">Gió</string>
     <string name="pomodoro_section_focus_mode">Chế độ tập trung</string>
     <string name="pomodoro_strict_mode">Chế độ nghiêm ngặt</string>
-    <string name="pomodoro_strict_mode_help">Dốc toàn lực: không thể tạm dừng khi đang tập trung. Nếu bạn chuyển sang ứng dụng khác, bạn có 10\u00A0giây để quay lại, nếu không phiên sẽ bị hủy. Tắt hoặc khóa màn hình thì không sao — bạn cứ đặt điện thoại xuống.</string>
+    <string name="pomodoro_strict_mode_help">Dốc toàn lực: không thể tạm dừng khi đang tập trung. Nếu bạn chuyển sang ứng dụng khác, bạn có 10\u00A0giây để quay lại, nếu không phiên sẽ bị hủy. Tắt hoặc khóa màn hình cũng tính là rời đi, nên màn hình luôn sáng khi đang tập trung.</string>
     <string name="pomodoro_strict_warning_title">Quay lại tập trung nào</string>
     <string name="pomodoro_strict_warning_text">Chế độ nghiêm ngặt: phiên sẽ bị hủy sau %1$d\u00A0giây</string>
     <string name="pomodoro_strict_cancelled_title">Đã hủy phiên</string>
     <string name="pomodoro_strict_cancelled_text">Bạn đã rời ứng dụng trong phiên tập trung ở chế độ nghiêm ngặt</string>
     <string name="error_focus_dnd_failed">Không đổi được chế độ Không làm phiền của điện thoại.</string>
     <string name="pomodoro_dnd">Không làm phiền</string>
+    <string name="pomodoro_dnd_hint">Để các ứng dụng khác không làm phiền, hãy mở Trung tâm điều khiển và chọn “Tập trung” → “Không làm phiền”. Hãy cho phép Timespan trong cài đặt của chế độ đó, nếu không tín hiệu của ứng dụng cũng sẽ bị tắt tiếng.</string>
     <!-- «Chỉ ưu tiên» — пункт AOSP (Priority only) по памяти; сверить с docs/phone-settings-labels.md -->
-    <string name="pomodoro_dnd_help">Tắt tiếng các ứng dụng khác khi bạn tập trung: điện thoại chuyển sang “Chỉ cho các mục ưu tiên” (cuộc gọi và báo thức bạn đã cho phép trong cài đặt điện thoại vẫn đổ chuông) và trở lại như cũ khi phiên tập trung kết thúc. Trong lúc tạm dừng và giờ nghỉ, điện thoại không bị tắt tiếng.</string>
-    <string name="pomodoro_dnd_access_needed">Cần quyền truy cập Không làm phiền</string>
-    <string name="pomodoro_dnd_access_hint">Hãy cho phép Timespan trong cài đặt điện thoại, nếu không chế độ này sẽ không bật được.</string>
     <string name="error_focus_dnd_left_on">Timespan đã bật Không làm phiền cho phiên tập trung, nhưng quyền truy cập đã bị thu hồi. Vui lòng tắt Không làm phiền trong Cài đặt nhanh.</string>
     <string name="pomodoro_strict_needs_notifications">Thông báo đang tắt: bạn sẽ không thấy cảnh báo 10\u00A0giây.</string>
 

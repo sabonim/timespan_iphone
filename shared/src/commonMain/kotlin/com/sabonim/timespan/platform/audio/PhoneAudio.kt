@@ -1,0 +1,96 @@
+package com.sabonim.timespan.platform.audio
+
+import com.sabonim.timespan.data.settings.PomodoroSettings
+import com.sabonim.timespan.data.settings.PomodoroSound
+import com.sabonim.timespan.domain.model.PomodoroPhase
+import com.sabonim.timespan.domain.model.PomodoroState
+import com.sabonim.timespan.resources.Res
+import com.sabonim.timespan.resources.melody_bell
+import com.sabonim.timespan.resources.melody_bowl
+import com.sabonim.timespan.resources.melody_chime
+import com.sabonim.timespan.resources.melody_drop
+import com.sabonim.timespan.resources.melody_gong
+import com.sabonim.timespan.resources.melody_harp
+import com.sabonim.timespan.resources.melody_marimba
+import com.sabonim.timespan.resources.melody_music_box
+import okio.Path
+import org.jetbrains.compose.resources.StringResource
+
+/**
+ * Свои мелодии сигналов: звуки телефона iOS приложениям не даёт (PLAN.md, раздел 4). Файлы
+ * `iosApp/App/Sounds/<key>.wav` делает `tools/make_sounds.py`; Linear PCM в wav короче 30 секунд
+ * годится и для уведомления (developer.apple.com/documentation/usernotifications/unnotificationsound,
+ * прочитано 22.12.2026).
+ */
+enum class PomodoroMelody(val key: String, val title: StringResource) {
+    BELL("bell", Res.string.melody_bell),
+    CHIME("chime", Res.string.melody_chime),
+    BOWL("bowl", Res.string.melody_bowl),
+    MARIMBA("marimba", Res.string.melody_marimba),
+    HARP("harp", Res.string.melody_harp),
+    MUSIC_BOX("music_box", Res.string.melody_music_box),
+    DROP("drop", Res.string.melody_drop),
+    GONG("gong", Res.string.melody_gong),
+    ;
+
+    val fileName: String get() = "$key.wav"
+
+    companion object {
+        /** Не выбрана или незнакомая (адрес звука Android из бэкапа) — своя для начала фокуса и перерыва. */
+        fun of(sound: PomodoroSound, settings: PomodoroSettings): PomodoroMelody =
+            entries.firstOrNull { it.key == settings.sounds[sound] } ?: default(sound)
+
+        fun default(sound: PomodoroSound): PomodoroMelody = when (sound) {
+            PomodoroSound.FOCUS -> BELL
+            PomodoroSound.BREAK -> BOWL
+        }
+
+        /** Мелодия фазы, которая начинается или ждёт кнопки; null — помодоро не идёт. */
+        fun of(state: PomodoroState, settings: PomodoroSettings): PomodoroMelody? {
+            val phase = when (state) {
+                is PomodoroState.Active -> state.segment.phase
+                is PomodoroState.Awaiting -> state.next
+                PomodoroState.Idle -> return null
+            }
+            return of(if (phase == PomodoroPhase.FOCUS) PomodoroSound.FOCUS else PomodoroSound.BREAK, settings)
+        }
+    }
+}
+
+/** Звук телефона (на iPhone — AVFAudio, iosMain). Что и когда играть, решают [NoiseController] и PomodoroAlerts. */
+interface PhoneAudio {
+    /** Короткий сигнал при открытом приложении; громкость и беззвучный режим — как у телефона. */
+    suspend fun playMelody(melody: PomodoroMelody)
+
+    suspend fun vibrate()
+
+    /** Играть файл [path] по кругу вместо прежнего. Файл не звук или звук заняли — исключение. */
+    suspend fun loop(path: Path, volume: Float)
+
+    suspend fun setLoopVolume(volume: Float)
+
+    suspend fun isLooping(): Boolean
+
+    suspend fun stopLoop()
+
+    /** Звук отняли (звонок, музыка другого приложения) и вернули — кому сообщить. */
+    fun listen(listener: AudioInterruptions)
+}
+
+interface AudioInterruptions {
+    fun interrupted()
+
+    /** Помеха кончилась, и система советует продолжить. */
+    fun mayResume()
+}
+
+/** Без звука: тесты и Windows. */
+object NoAudio : PhoneAudio {
+    override suspend fun playMelody(melody: PomodoroMelody) = Unit
+    override suspend fun vibrate() = Unit
+    override suspend fun loop(path: Path, volume: Float) = Unit
+    override suspend fun setLoopVolume(volume: Float) = Unit
+    override suspend fun isLooping() = false
+    override suspend fun stopLoop() = Unit
+    override fun listen(listener: AudioInterruptions) = Unit
+}

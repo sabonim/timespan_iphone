@@ -47,4 +47,6 @@ fun createAppContainer(
     filesDir = (documentsDir() + "/files").toPath(),
     notificationSystem = notifications,
     liveActivity = live,
+    audio = com.sabonim.timespan.platform.audio.IosAudio(),
+    backgroundTime = com.sabonim.timespan.platform.system.IosBackgroundTime,
 )
