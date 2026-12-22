@@ -10,6 +10,12 @@ def clean(text: str, limit: int) -> str:
     return text[:limit]
 
 
+def reasons(trace: str) -> str:
+    """Настоящая причина бывает глубже: «Suppressed:», «Caused by:» и первые наши строки следа."""
+    lines = [line.strip() for line in (trace or "").splitlines()]
+    return " | ".join(line for line in lines if line.startswith(("Suppressed:", "Caused by:")) or "sabonim" in line)
+
+
 shown = 0
 for path in sorted(glob.glob("shared/build/test-results/*/*.xml")):
     for case in ET.parse(path).getroot().iter("testcase"):
@@ -17,7 +23,7 @@ for path in sorted(glob.glob("shared/build/test-results/*/*.xml")):
             if shown >= 10:
                 break
             title = clean(case.get("classname", "").split(".")[-1] + " / " + case.get("name", ""), 150).replace(",", " ")
-            message = clean(bad.get("message") or bad.text or "", 600)
+            message = clean((bad.get("message") or "") + " " + (reasons(bad.text) or bad.text or ""), 1500)
             print(f"::error title={title}::{message}")
             shown += 1
 # Код не собрался — строки компилятора «e: файл:строка:столбец текст» из журнала шага

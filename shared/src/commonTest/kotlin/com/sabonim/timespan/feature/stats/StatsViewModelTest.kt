@@ -13,7 +13,6 @@ import com.sabonim.timespan.testing.TestEnvironment
 import com.sabonim.timespan.testing.awaitReal
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
@@ -70,7 +69,6 @@ class StatsViewModelTest {
     fun `day tab follows today and walks back and forth`() = runTest {
         threeDays()
         val vm = vm()
-        backgroundScope.launch { vm.day.collect {} }
         val today = LocalDate.parse("2026-10-08")
         assertEquals(today, awaitReal { vm.day.first { it.day != null } }.day)
 
@@ -91,7 +89,6 @@ class StatsViewModelTest {
         env.tracking.switchTo(sleep)
         env.clock.set(env.at("2026-10-12T15:00"))
         val vm = vm()
-        backgroundScope.launch { vm.day.collect {} }
         val today = LocalDate.parse("2026-10-12")
         val day = awaitReal { vm.day.first { it.day == today } }
         val piece = day.entries.single()
@@ -110,8 +107,6 @@ class StatsViewModelTest {
     fun `opening a day from the list of days switches to the day`() = runTest {
         threeDays()
         val vm = vm()
-        backgroundScope.launch { vm.day.collect {} }
-        backgroundScope.launch { vm.today.collect {} }
         awaitReal { vm.today.first { it != null } }
         vm.selectGeneralView(GeneralView.ALL_DAYS)
 
@@ -124,7 +119,6 @@ class StatsViewModelTest {
     fun `feed groups sessions by logical day - newest first`() = runTest {
         threeDays()
         val vm = vm()
-        backgroundScope.launch { vm.feed.collect {} }
         val feed = awaitReal { vm.feed.first { it.days.size == 3 } }
         assertEquals(
             listOf("2026-10-08", "2026-10-07", "2026-10-06").map { LocalDate.parse(it) },
@@ -191,8 +185,6 @@ class StatsViewModelTest {
     fun `opening a day from another section returns to the general one`() = runTest {
         threeDays()
         val vm = vm()
-        backgroundScope.launch { vm.day.collect {} }
-        backgroundScope.launch { vm.today.collect {} }
         awaitReal { vm.today.first { it != null } }
         vm.selectSection(StatsSection.SLEEP)
         vm.selectGeneralView(GeneralView.MONTH)
@@ -253,15 +245,12 @@ class StatsViewModelTest {
         threeDays()
         val saved = SavedStateHandle()
         val first = vm(saved)
-        backgroundScope.launch { first.day.collect {} }
-        backgroundScope.launch { first.today.collect {} }
         awaitReal { first.today.first { it != null } }
         first.openDay(LocalDate.parse("2026-10-07"))
         first.selectGeneralView(GeneralView.MONTH)
         first.selectSection(StatsSection.ACTIVITY)
 
         val restored = vm(saved)
-        backgroundScope.launch { restored.day.collect {} }
         assertEquals(StatsSection.ACTIVITY, restored.section.value)
         assertEquals(GeneralView.MONTH, restored.generalView.value)
         assertEquals(LocalDate.parse("2026-10-07"), awaitReal { restored.day.first { it.day != null } }.day)
@@ -288,7 +277,6 @@ class StatsViewModelTest {
         }
         env.activities.setArchived(ids[2], true)
         val vm = vm()
-        backgroundScope.launch { vm.streaks.collect {} }
         val first = awaitReal { vm.streaks.first { it != null } }!!
         // «📚» ещё ни разу не шла — всё равно в списке: строка с нулём, а не «Серий пока нет.»
         assertEquals(listOf(ids[0], ids[3]), first.activities.map { it.id })
@@ -317,7 +305,6 @@ class StatsViewModelTest {
     @Test
     fun `no history - nothing to show`() = runTest {
         val vm = vm()
-        backgroundScope.launch { vm.day.collect {} }
         val state = awaitReal { vm.day.first { !it.loading } }
         assertNull(state.day)
     }
@@ -326,7 +313,6 @@ class StatsViewModelTest {
     fun `moving a start that covers nothing applies at once`() = runTest {
         threeDays()
         val vm = vm()
-        backgroundScope.launch { vm.day.collect {} }
         val day = awaitReal { vm.day.first { it.entries.isNotEmpty() } }
         // Сегодня: сон 00:30–08:00, работа с 08:00. Работа «началась» в 07:30
         val workSession = day.entries.first { it.activity.id == work }.session
@@ -342,7 +328,6 @@ class StatsViewModelTest {
     fun `an edit that covers a whole activity asks first`() = runTest {
         threeDays()
         val vm = vm()
-        backgroundScope.launch { vm.day.collect {} }
         val day = awaitReal { vm.day.first { it.entries.isNotEmpty() } }
         val workSession = day.entries.first { it.activity.id == work }.session
         // Начало работы — в 00:00 сегодняшнего дня: сон 00:30–08:00 накроется целиком
@@ -363,7 +348,6 @@ class StatsViewModelTest {
         threeDays()
         val saved = SavedStateHandle()
         val first = vm(saved)
-        backgroundScope.launch { first.day.collect {} }
         val day = awaitReal { first.day.first { it.entries.isNotEmpty() } }
         val workSession = day.entries.first { it.activity.id == work }.session
         first.startEdit(workSession.id, EditAction.INSERT)
@@ -380,7 +364,6 @@ class StatsViewModelTest {
     fun `an edit of a vanished activity closes with a plain message`() = runTest {
         threeDays()
         val vm = vm()
-        backgroundScope.launch { vm.day.collect {} }
         awaitReal { vm.day.first { it.entries.isNotEmpty() } }
         vm.startEdit(9_999, EditAction.CHANGE_ACTIVITY)
         assertNull(vm.edit.value)
@@ -391,7 +374,6 @@ class StatsViewModelTest {
     fun `OK without changing the minute changes nothing and shows no error`() = runTest {
         threeDays()
         val vm = vm()
-        backgroundScope.launch { vm.day.collect {} }
         val day = awaitReal { vm.day.first { it.entries.isNotEmpty() } }
         val workSession = day.entries.first { it.activity.id == work }.session
         val before = env.sessions()
@@ -411,7 +393,6 @@ class StatsViewModelTest {
         env.tracking.switchTo(work)
         env.clock.set(env.at("2026-10-09T12:00"))
         val vm = vm()
-        backgroundScope.launch { vm.day.collect {} }
         val day8 = LocalDate.parse("2026-10-08")
         vm.openDay(day8)
         val piece = awaitReal { vm.day.first { it.day == day8 && it.entries.isNotEmpty() } }.entries.single()
@@ -432,7 +413,6 @@ class StatsViewModelTest {
     fun `insert outside its activity names the allowed bounds`() = runTest {
         threeDays()
         val vm = vm()
-        backgroundScope.launch { vm.day.collect {} }
         val day = awaitReal { vm.day.first { it.entries.isNotEmpty() } }
         // Сегодня сон 00:30–08:00: вставка «с 07:00 до 09:00» выходит за конец сна
         val sleepSession = day.entries.first { it.activity.id == sleep }.session
@@ -455,8 +435,6 @@ class StatsViewModelTest {
         env.pomodoro.current() // фаза закрылась
 
         val vm = vm()
-        backgroundScope.launch { vm.day.collect {} }
-        backgroundScope.launch { vm.feed.collect {} }
         val day = awaitReal { vm.day.first { it.focus.isNotEmpty() } }
         assertEquals(1, day.focus.size)
         val today = awaitReal { vm.feed.first { feed -> feed.days.any { it.pomodoros > 0 } } }.days.first()

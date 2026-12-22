@@ -10,7 +10,6 @@ import com.sabonim.timespan.testing.MainDispatcher
 import com.sabonim.timespan.testing.TestEnvironment
 import com.sabonim.timespan.testing.awaitReal
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -51,7 +50,6 @@ class PomodoroPromptViewModelTest {
     @Test
     fun `waiting phase is offered only while the pomodoro screen is closed`() = runTest {
         focusDone()
-        backgroundScope.launch { vm.state.collect {} }
         val awaiting = checkNotNull(awaitingShown())
 
         overlay.screenShown()
@@ -63,7 +61,6 @@ class PomodoroPromptViewModelTest {
     @Test
     fun `closing the window past the buttons hides it for that phase only`() = runTest {
         focusDone()
-        backgroundScope.launch { vm.state.collect {} }
         val awaiting = checkNotNull(awaitingShown())
         vm.dismissPrompt(awaiting.finished.id)
         awaitReal { vm.state.first { it.awaiting == null } }
@@ -78,7 +75,6 @@ class PomodoroPromptViewModelTest {
     @Test
     fun `finish shows the summary - done clears it`() = runTest {
         focusDone()
-        backgroundScope.launch { vm.state.collect {} }
         awaitingShown()
         vm.finish().join()
         val summary = awaitReal { vm.state.first { it.summary != null } }.summary
@@ -91,7 +87,6 @@ class PomodoroPromptViewModelTest {
     @Test
     fun `the last focus of a series brings the praise - seen - gone - the waiting window stays`() = runTest {
         focusDone()
-        backgroundScope.launch { vm.state.collect {} }
         assertNull(awaitingShown().let { vm.state.value.seriesPraise }, "first of three focuses")
         // Серия из одного цикла: только что законченный фокус — последний
         env.settings.setPomodoroLength(PomodoroLength.LONG_BREAK_EVERY, 1)
@@ -107,7 +102,6 @@ class PomodoroPromptViewModelTest {
     fun `strict focus keeps the screen on by itself - a break does not`() = runTest {
         env.settings.setPomodoroSwitch(PomodoroSwitch.STRICT_MODE, true)
         env.pomodoro.start()
-        backgroundScope.launch { vm.state.collect {} }
         assertTrue(awaitReal { vm.state.first { it.keepScreenOn } }.keepScreenOn)
 
         env.clock.advance(25.minutes)
