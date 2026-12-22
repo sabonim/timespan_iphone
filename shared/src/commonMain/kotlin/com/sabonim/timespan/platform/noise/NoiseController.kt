@@ -101,6 +101,8 @@ class NoiseController(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            // Прежний шум мог ещё играть, а помним мы его уже забытым — некому было бы остановить
+            audio.stopLoop()
             if (!foreground.visible.value || command == null) return
             failed = command
             messages.reportError(if (command.noise == PomodoroNoise.FILE) Res.string.error_noise_file_gone else Res.string.error_noise_failed, e)

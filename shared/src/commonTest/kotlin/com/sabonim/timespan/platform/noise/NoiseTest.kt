@@ -111,6 +111,14 @@ class NoiseTest {
     }
 
     @Test
+    fun `the new noise failed - the old one does not play on by itself`() = runTest {
+        controller.apply(NoiseRules.Command(PomodoroNoise.RAIN, audible = true))
+        assertTrue(audio.isLooping())
+        controller.apply(NoiseRules.Command(PomodoroNoise.FILE, audible = true, file = "own-gone.mp3"))
+        assertFalse(audio.isLooping())
+    }
+
+    @Test
     fun `own file is copied - swept only when nobody uses it`() = runTest {
         val picked = env.dir / "sea.mp3"
         systemFileSystem.write(picked) { writeUtf8("sound") }
