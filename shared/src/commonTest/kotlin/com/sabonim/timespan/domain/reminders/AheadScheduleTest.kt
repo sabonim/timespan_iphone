@@ -119,11 +119,14 @@ class AheadScheduleTest {
     }
 
     @Test
-    fun `live timer goes out with sleep and stays for freedom and work`() {
+    fun `live timer goes out with sleep and freedom and stays for work`() {
         val now = at("2026-10-08T23:30")
         assertNull(AheadSchedule.live(plan(input(current(sleep, at("2026-10-08T23:00"))), now)))
         assertTrue(AheadSchedule.live(plan(input(current(work, at("2026-10-08T23:00"))), now)) is OngoingContent.Tracking)
-        assertTrue(AheadSchedule.live(plan(input(current(freedom, at("2026-10-08T23:00"))), now)) is OngoingContent.Tracking)
+        assertNull(AheadSchedule.live(plan(input(current(freedom, at("2026-10-08T23:00"))), now)))
+        // И утром, когда план — уже «Новый день!»
+        val morning = at("2026-10-09T12:00")
+        assertNull(AheadSchedule.live(plan(input(current(freedom, at("2026-10-08T23:00"))), morning)))
         assertNull(AheadSchedule.live(plan(input(null), now)))
     }
 

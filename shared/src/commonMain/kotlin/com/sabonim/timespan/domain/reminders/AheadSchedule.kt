@@ -45,11 +45,12 @@ object AheadSchedule {
     }
 
     /**
-     * Живой таймер: то же, что постоянное уведомление Android, но со «Сном» он гаснет — ночью на
-     * экране блокировки ничего (решение пользователя 21.12.2026): живой таймер живёт 8 часов, а утром
-     * приходит «Новый день!» обычным уведомлением.
+     * Живой таймер: то же, что постоянное уведомление Android, но со «Сном» и «Свободой» он
+     * гаснет — на экране блокировки ничего (решения пользователя 21 и 22.12.2026): живой таймер живёт
+     * 8 часов, а утром приходит «Новый день!» обычным уведомлением.
      */
-    fun live(plan: NotificationPlan): OngoingContent? = plan.ongoing?.takeUnless { it.current.activity.isSleep }
+    fun live(plan: NotificationPlan): OngoingContent? = 
+        plan.ongoing?.takeUnless { it.current.activity.isSleep || it.current.activity.isFreedom }
 
     /** Сколько уже идёт сессия к моменту [at] — для текста «уже 2 ч» в напоминании. */
     fun elapsed(current: CurrentSession, at: Instant): Duration = at - current.session.start

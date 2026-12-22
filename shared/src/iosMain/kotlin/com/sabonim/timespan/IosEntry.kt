@@ -6,7 +6,9 @@ import com.sabonim.timespan.platform.notifications.LiveActivityPort
 import com.sabonim.timespan.platform.notifications.NoLiveActivity
 import com.sabonim.timespan.platform.notifications.NotificationIds
 import kotlinx.cinterop.ObjCSignatureOverride
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import platform.UserNotifications.UNNotification
 import platform.UserNotifications.UNNotificationPresentationOptionList
 import platform.UserNotifications.UNNotificationPresentationOptionNone
@@ -55,7 +57,10 @@ suspend fun handleLiveButton(activityId: Long) {
  * Делегат уведомлений. Пока приложение на экране, напоминание и «Новый день!» не показываются
  * («UNNotificationPresentationOptionNone — уведомление молчит совсем», …/usernotificationcenter(_:willpresent:withcompletionhandler:),
  * прочитано 21.12.2026): на Android их тоже нет при открытом приложении; итоги дня — в список, без баннера.
- * Нажатие обрабатывается, и только потом зовётся completionHandler («всегда вызывайте его по окончании»).
+ * Нажатие обрабатывается, и только потом зовётся completionHandler («всегда вызывайте его по окончании») —
+ * обязательно с главного потока: когда нажатие открывает приложение, iOS внутри него трогает экран и с
+ * другого потока роняет приложение («Call must be made on main thread» —
+ * developer.apple.com/forums/thread/709563, прочитано в выдаче поиска 22.12.2026; в справке Apple про поток не сказано).
  */
 private class NotificationDelegate : NSObject(), UNUserNotificationCenterDelegateProtocol {
     @ObjCSignatureOverride
@@ -76,9 +81,9 @@ private class NotificationDelegate : NSObject(), UNUserNotificationCenterDelegat
     ) {
         val action = didReceiveNotificationResponse.actionIdentifier
         container.start()
-        container.scope.launch {
+        container.scope.launch(Dispatchers.Main) {
             try {
-                container.notificationActions.handle(action)
+                withContext(Dispatchers.Default) { container.notificationActions.handle(action) }
             } finally {
                 withCompletionHandler()
             }
