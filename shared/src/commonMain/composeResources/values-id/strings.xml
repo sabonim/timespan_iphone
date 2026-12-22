@@ -636,6 +636,14 @@
     <string name="melody_cuckoo">Burung kukuk</string>
     <string name="melody_surf">Ombak</string>
     <string name="melody_fanfare">Fanfare</string>
+    <string name="melody_kalimba_up">Kalimba nyaring</string>
+    <string name="melody_xylophone">Silofon</string>
+    <string name="melody_bird_flutes">Seruling burung</string>
+    <string name="melody_sleigh_bells">Lonceng kereta salju</string>
+    <string name="melody_twinkle">Kerlip</string>
+    <string name="melody_magic">Sihir</string>
+    <string name="melody_coins">Koin</string>
+    <string name="melody_church_bells">Lonceng gereja</string>
     <string name="pomodoro_keep_screen_on">Biarkan layar menyala</string>
     <string name="pomodoro_keep_screen_on_help">Layar tidak mati selama pomodoro berjalan dan aplikasi terbuka.</string>
     <string name="pomodoro_signal_sound_help">Suara singkat saat fase berganti. Saat aplikasi ditutup, suara berbunyi bersama notifikasi, jadi biarkan notifikasi aktif.</string>

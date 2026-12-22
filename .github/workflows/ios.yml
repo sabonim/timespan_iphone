@@ -34,6 +34,22 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Пароль — секрет репозитория, виден только этому шагу. Как — tools/make_library.py;
+      # gpg на сервере есть (macos-26-arm64-Readme.md, прочитано 22.12.2026)
+      - name: Открыть звуки библиотеки
+        env:
+          SOUNDS_PASSWORD: ${{ secrets.SOUNDS_PASSWORD }}
+        run: |
+          set -o pipefail
+          if [ -z "$SOUNDS_PASSWORD" ]; then
+            echo "::error::Нет секрета SOUNDS_PASSWORD (Settings → Secrets and variables → Actions)"
+            exit 1
+          fi
+          mkdir -p iosApp/App/Sounds/biblioteka
+          printf '%s' "$SOUNDS_PASSWORD" | gpg --batch --quiet --pinentry-mode loopback --passphrase-fd 0 \
+            --decrypt iosApp/biblioteka.tar.gpg | tar -x -C iosApp/App/Sounds/biblioteka
+          ls iosApp/App/Sounds/biblioteka
+
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -77,7 +93,7 @@ jobs:
       # developer.apple.com/documentation/usernotifications/unnotificationsound (прочитано 22.12.2026)
       - name: Проверить мелодии
         run: |
-          for f in iosApp/App/Sounds/*.caf; do
+          for f in iosApp/App/Sounds/*.caf iosApp/App/Sounds/biblioteka/*.caf; do
             afconvert "$f" "$RUNNER_TEMP/check.wav" -d LEI16 -f WAVE || { echo "::error::не читается $f"; exit 1; }
           done
 

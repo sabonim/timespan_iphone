@@ -663,6 +663,14 @@
     <string name="melody_cuckoo">Chim cúc cu</string>
     <string name="melody_surf">Sóng biển</string>
     <string name="melody_fanfare">Kèn</string>
+    <string name="melody_kalimba_up">Kalimba trong trẻo</string>
+    <string name="melody_xylophone">Mộc cầm</string>
+    <string name="melody_bird_flutes">Sáo chim</string>
+    <string name="melody_sleigh_bells">Chuông xe trượt tuyết</string>
+    <string name="melody_twinkle">Lấp lánh</string>
+    <string name="melody_magic">Phép thuật</string>
+    <string name="melody_coins">Đồng xu</string>
+    <string name="melody_church_bells">Chuông nhà thờ</string>
     <string name="pomodoro_keep_screen_on">Giữ màn hình luôn sáng</string>
     <string name="pomodoro_keep_screen_on_help">Màn hình không tắt khi Pomodoro đang chạy và ứng dụng đang mở.</string>
     <string name="pomodoro_signal_sound_help">Một âm ngắn khi chuyển giai đoạn. Khi ứng dụng đã đóng, âm này phát cùng thông báo, vì vậy hãy để thông báo bật.</string>

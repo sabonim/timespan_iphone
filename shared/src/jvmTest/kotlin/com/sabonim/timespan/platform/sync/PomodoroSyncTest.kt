@@ -183,7 +183,7 @@ class PomodoroSyncTest {
 
     @Test
     fun `every melody has its file in the app`() {
-        val sounds = java.io.File("../iosApp/App/Sounds")
-        PomodoroMelody.entries.forEach { assertTrue(java.io.File(sounds, it.fileName).isFile, it.fileName) }
+        val sounds = java.io.File("../iosApp/App/Sounds").walk().map { it.name }.toList()
+        PomodoroMelody.entries.forEach { assertEquals(1, sounds.count { name -> name == it.fileName }, it.fileName) }
     }
 }

@@ -656,6 +656,14 @@
     <string name="melody_cuckoo">Кукушка</string>
     <string name="melody_surf">Прибой</string>
     <string name="melody_fanfare">Фанфары</string>
+    <string name="melody_kalimba_up">Звонкая калимба</string>
+    <string name="melody_xylophone">Ксилофон</string>
+    <string name="melody_bird_flutes">Птичьи флейты</string>
+    <string name="melody_sleigh_bells">Бубенцы</string>
+    <string name="melody_twinkle">Мерцание</string>
+    <string name="melody_magic">Волшебство</string>
+    <string name="melody_coins">Монетки</string>
+    <string name="melody_church_bells">Церковные колокола</string>
     <string name="pomodoro_keep_screen_on">Держать экран включённым</string>
     <string name="pomodoro_keep_screen_on_help">Экран не гаснет, пока идёт помодоро и приложение открыто.</string>
     <string name="pomodoro_signal_sound_help">Короткая мелодия в момент смены фазы. Когда приложение закрыто, она играет вместе с уведомлением — не выключайте его.</string>

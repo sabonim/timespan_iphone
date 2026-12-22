@@ -9,6 +9,8 @@ xcuserdata/
 DerivedData/
 *.xcuserstate
 *.ipa
+# Звуки библиотеки: раздавать их лицензия не разрешает, в git — только iosApp/biblioteka.tar.gpg
+iosApp/App/Sounds/biblioteka/
 # Ключи и пароли — никогда в git
 *.jks
 *.keystore

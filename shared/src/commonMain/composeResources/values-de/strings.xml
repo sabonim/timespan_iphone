@@ -648,6 +648,14 @@
     <string name="melody_cuckoo">Kuckuck</string>
     <string name="melody_surf">Wellen</string>
     <string name="melody_fanfare">Fanfare</string>
+    <string name="melody_kalimba_up">Helle Kalimba</string>
+    <string name="melody_xylophone">Xylofon</string>
+    <string name="melody_bird_flutes">Vogelflöten</string>
+    <string name="melody_sleigh_bells">Schlittenglocken</string>
+    <string name="melody_twinkle">Funkeln</string>
+    <string name="melody_magic">Zauber</string>
+    <string name="melody_coins">Münzen</string>
+    <string name="melody_church_bells">Kirchenglocken</string>
     <string name="pomodoro_keep_screen_on">Bildschirm anlassen</string>
     <string name="pomodoro_keep_screen_on_help">Der Bildschirm bleibt an, solange ein Pomodoro läuft und die App geöffnet ist.</string>
     <string name="pomodoro_signal_sound_help">Ein kurzer Ton beim Phasenwechsel. Bei geschlossener App ertönt er zusammen mit der Benachrichtigung – lassen Sie sie eingeschaltet.</string>

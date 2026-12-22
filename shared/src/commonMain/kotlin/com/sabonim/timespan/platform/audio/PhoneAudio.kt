@@ -6,9 +6,12 @@ import com.sabonim.timespan.domain.model.PomodoroPhase
 import com.sabonim.timespan.domain.model.PomodoroState
 import com.sabonim.timespan.resources.Res
 import com.sabonim.timespan.resources.melody_bell
+import com.sabonim.timespan.resources.melody_bird_flutes
 import com.sabonim.timespan.resources.melody_birds
 import com.sabonim.timespan.resources.melody_bowl
 import com.sabonim.timespan.resources.melody_chime
+import com.sabonim.timespan.resources.melody_church_bells
+import com.sabonim.timespan.resources.melody_coins
 import com.sabonim.timespan.resources.melody_cuckoo
 import com.sabonim.timespan.resources.melody_drop
 import com.sabonim.timespan.resources.melody_fanfare
@@ -17,10 +20,15 @@ import com.sabonim.timespan.resources.melody_gong
 import com.sabonim.timespan.resources.melody_guitar
 import com.sabonim.timespan.resources.melody_harp
 import com.sabonim.timespan.resources.melody_kalimba
+import com.sabonim.timespan.resources.melody_kalimba_up
+import com.sabonim.timespan.resources.melody_magic
 import com.sabonim.timespan.resources.melody_marimba
 import com.sabonim.timespan.resources.melody_music_box
 import com.sabonim.timespan.resources.melody_piano
+import com.sabonim.timespan.resources.melody_sleigh_bells
 import com.sabonim.timespan.resources.melody_surf
+import com.sabonim.timespan.resources.melody_twinkle
+import com.sabonim.timespan.resources.melody_xylophone
 import okio.Path
 import org.jetbrains.compose.resources.StringResource
 
@@ -47,6 +55,16 @@ enum class PomodoroMelody(val key: String, val title: StringResource) {
     CUCKOO("cuckoo", Res.string.melody_cuckoo),
     SURF("surf", Res.string.melody_surf),
     FANFARE("fanfare", Res.string.melody_fanfare),
+
+    // Из библиотеки Sonniss: в открытом репозитории только шифрованный архив (tools/make_library.py)
+    KALIMBA_UP("kalimba_up", Res.string.melody_kalimba_up),
+    XYLOPHONE("xylophone", Res.string.melody_xylophone),
+    BIRD_FLUTES("bird_flutes", Res.string.melody_bird_flutes),
+    SLEIGH_BELLS("sleigh_bells", Res.string.melody_sleigh_bells),
+    TWINKLE("twinkle", Res.string.melody_twinkle),
+    MAGIC("magic", Res.string.melody_magic),
+    COINS("coins", Res.string.melody_coins),
+    CHURCH_BELLS("church_bells", Res.string.melody_church_bells),
     ;
 
     val fileName: String get() = "$key.caf"

@@ -676,6 +676,14 @@
     <string name="melody_cuckoo">Cuckoo</string>
     <string name="melody_surf">Waves</string>
     <string name="melody_fanfare">Fanfare</string>
+    <string name="melody_kalimba_up">Bright kalimba</string>
+    <string name="melody_xylophone">Xylophone</string>
+    <string name="melody_bird_flutes">Bird flutes</string>
+    <string name="melody_sleigh_bells">Sleigh bells</string>
+    <string name="melody_twinkle">Twinkle</string>
+    <string name="melody_magic">Magic</string>
+    <string name="melody_coins">Coins</string>
+    <string name="melody_church_bells">Church bells</string>
     <string name="pomodoro_keep_screen_on">Keep the screen on</string>
     <string name="pomodoro_keep_screen_on_help">The screen does not turn off while a pomodoro is running and the app is open.</string>
     <string name="pomodoro_signal_sound_help">A short sound when the phase changes. While the app is closed, it plays together with the notification, so keep the notification on.</string>
