@@ -17,7 +17,7 @@ sealed interface NotificationSound {
     data class File(val name: String) : NotificationSound
 
     companion object {
-        val VIBRATION_ONLY = File("silence.wav")
+        val VIBRATION_ONLY = File("silence.caf")
     }
 }
 

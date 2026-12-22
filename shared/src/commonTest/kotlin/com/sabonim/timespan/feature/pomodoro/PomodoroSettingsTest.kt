@@ -109,7 +109,7 @@ class PomodoroSettingsTest {
         assertEquals(PomodoroMelody.HARP, PomodoroMelody.of(PomodoroSound.FOCUS, settings.current().pomodoro))
         settings.setPomodoroSound(PomodoroSound.FOCUS, PomodoroMelody.PIANO.key)
         assertEquals(PomodoroMelody.PIANO, PomodoroMelody.of(PomodoroSound.FOCUS, settings.current().pomodoro))
-        assertEquals(PomodoroMelody.FLUTE, PomodoroMelody.of(PomodoroSound.BREAK, settings.current().pomodoro))
+        assertEquals(PomodoroMelody.GUITAR, PomodoroMelody.of(PomodoroSound.BREAK, settings.current().pomodoro))
         // Так выбор хранил Android — придёт из бэкапа (блок 7)
         settings.setPomodoroSound(PomodoroSound.FOCUS, "content://media/internal/audio/media/7")
         assertEquals(PomodoroMelody.HARP, PomodoroMelody.of(PomodoroSound.FOCUS, settings.current().pomodoro))

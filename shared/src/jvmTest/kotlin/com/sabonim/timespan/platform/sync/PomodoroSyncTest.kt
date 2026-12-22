@@ -94,7 +94,7 @@ class PomodoroSyncTest {
         val alert = notifications.pomodoro().single()
         assertEquals(env.clock.instant() + 25.minutes, alert.at)
         assertEquals(listOf(NotificationIds.ACTION_POMODORO_NEXT, NotificationIds.ACTION_POMODORO_STOP), alert.buttons.map { it.action })
-        assertEquals(NotificationSound.File(PomodoroMelody.FLUTE.fileName), alert.sound)
+        assertEquals(NotificationSound.File(PomodoroMelody.GUITAR.fileName), alert.sound)
 
         app.settings.setPomodoroSwitch(PomodoroSwitch.SOUND, false)
         app.systemSync.syncNow()
@@ -173,7 +173,7 @@ class PomodoroSyncTest {
         app.pomodoro.start()
         env.clock.advance(25.minutes)
         app.pomodoro.current()
-        assertEquals(listOf(PomodoroMelody.FLUTE), audio.melodies)
+        assertEquals(listOf(PomodoroMelody.GUITAR), audio.melodies)
         assertEquals(1, audio.vibrations)
         app.pomodoro.start()
         env.clock.advance(20.minutes)

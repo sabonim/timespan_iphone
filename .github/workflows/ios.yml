@@ -73,6 +73,14 @@ jobs:
         if: failure() && steps.tests.conclusion == 'failure'
         run: python3 .github/scripts/failed_tests.py
 
+      # Мелодии сжаты на Windows (tools/make_sounds.py) — убедиться, что их читает сам Apple. Команда — из
+      # developer.apple.com/documentation/usernotifications/unnotificationsound (прочитано 22.12.2026)
+      - name: Проверить мелодии
+        run: |
+          for f in iosApp/App/Sounds/*.caf; do
+            afconvert "$f" "$RUNNER_TEMP/check.wav" -d LEI16 -f WAVE || { echo "::error::не читается $f"; exit 1; }
+          done
+
       - name: Создать проект Xcode
         run: xcodegen generate --spec iosApp/project.yml
 

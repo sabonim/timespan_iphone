@@ -26,8 +26,8 @@ import org.jetbrains.compose.resources.StringResource
 
 /**
  * Свои мелодии сигналов: звуки телефона iOS приложениям не даёт (PLAN.md, раздел 4). Файлы
- * `iosApp/App/Sounds/<key>.wav` делает `tools/make_sounds.py`; Linear PCM в wav короче 30 секунд
- * годится и для уведомления (developer.apple.com/documentation/usernotifications/unnotificationsound,
+ * `iosApp/App/Sounds/<key>.caf` делает `tools/make_sounds.py`; IMA4 и µLaw в caf короче 30 секунд
+ * годятся и для уведомления (developer.apple.com/documentation/usernotifications/unnotificationsound,
  * прочитано 22.12.2026).
  */
 enum class PomodoroMelody(val key: String, val title: StringResource) {
@@ -49,7 +49,7 @@ enum class PomodoroMelody(val key: String, val title: StringResource) {
     FANFARE("fanfare", Res.string.melody_fanfare),
     ;
 
-    val fileName: String get() = "$key.wav"
+    val fileName: String get() = "$key.caf"
 
     companion object {
         /** Не выбрана или незнакомая (адрес звука Android из бэкапа) — своя для начала фокуса и перерыва. */
@@ -58,7 +58,7 @@ enum class PomodoroMelody(val key: String, val title: StringResource) {
 
         fun default(sound: PomodoroSound): PomodoroMelody = when (sound) {
             PomodoroSound.FOCUS -> HARP
-            PomodoroSound.BREAK -> FLUTE
+            PomodoroSound.BREAK -> GUITAR
         }
 
         /** Мелодия фазы, которая начинается или ждёт кнопки; null — помодоро не идёт. */

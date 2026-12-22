@@ -58,7 +58,7 @@ class IosAudio : PhoneAudio {
     }
 
     override suspend fun playMelody(melody: PomodoroMelody) = withContext(Dispatchers.Main) {
-        val url = checkNotNull(NSBundle.mainBundle.URLForResource(melody.key, withExtension = "wav")) { "melody file missing" }
+        val url = checkNotNull(NSBundle.mainBundle.URLForResource(melody.key, withExtension = "caf")) { "melody file missing" }
         this@IosAudio.melody?.stop()
         if (loop?.playing != true) check("ambient category") { session.setCategory(AVAudioSessionCategoryAmbient, error = it) }
         val player = player(url)

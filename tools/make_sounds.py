@@ -1,12 +1,13 @@
 """Свои мелодии сигналов помодоро — считаются здесь, чужих записей нет.
 
-Запуск (нужен numpy): python tools/make_sounds.py
-Пишет iosApp/App/Sounds/<имя>.wav: 44,1 кГц, 16 бит, один канал. Для уведомления iPhone годится
-Linear PCM в wav короче 30 секунд (developer.apple.com/documentation/usernotifications/
-unnotificationsound, прочитано 22.12.2026). Имена — PomodoroMelody (PhoneAudio.kt).
+Запуск (нужны numpy и ffmpeg): python tools/make_sounds.py
+Пишет iosApp/App/Sounds/<имя>.caf: 44,1 кГц, один канал, короче 30 секунд. Для уведомления iPhone годятся
+Linear PCM, IMA4, µLaw и aLaw в caf (developer.apple.com/documentation/usernotifications/unnotificationsound,
+прочитано 22.12.2026). IMA4 вчетверо меньше PCM; где он заметно шумит — µLaw, вдвое меньше.
+Имена — PomodoroMelody (PhoneAudio.kt).
 """
 import pathlib
-import wave
+import subprocess
 
 import numpy as np
 
@@ -152,12 +153,24 @@ SOUNDS = {
 }
 
 
-def save(name, samples):
-    with wave.open(str(OUT / f"{name}.wav"), "wb") as f:
-        f.setnchannels(1)
-        f.setsampwidth(2)
-        f.setframerate(RATE)
-        f.writeframes((samples * 32767).astype("<i2").tobytes())
+PCM = ["-f", "s16le", "-ac", "1", "-ar", str(RATE)]
+MIN_SNR_DB = 25
+
+
+def ffmpeg(args, data=None):
+    return subprocess.run(["ffmpeg", "-v", "error", "-y", *args], input=data, stdout=subprocess.PIPE, check=True).stdout
+
+
+def save(path, samples):
+    """Сжать в IMA4; потери слышны (сигнал к шуму ниже MIN_SNR_DB) — в µLaw."""
+    pcm = (samples * 32767).astype("<i2")
+    for codec in ("adpcm_ima_qt", "pcm_mulaw"):
+        ffmpeg([*PCM, "-i", "-", "-c:a", codec, "-fflags", "+bitexact", "-flags:a", "+bitexact", str(path)], pcm.tobytes())
+        back = np.frombuffer(ffmpeg(["-i", str(path), *PCM, "-"]), "<i2")[: len(pcm)]
+        noise = np.mean((pcm.astype(float) - back) ** 2)
+        if noise == 0 or 10 * np.log10(np.mean(pcm.astype(float) ** 2) / noise) >= MIN_SNR_DB:
+            break
+    print(path.stem, round(len(pcm) / RATE, 1), "с,", path.stat().st_size // 1024, "КБ,", codec)
 
 
 def main():
@@ -168,10 +181,9 @@ def main():
         # (флейта) при том же пике втрое громче звона, поэтому ограничена и средняя
         fade = int(RATE * 0.15)
         s[-fade:] *= np.linspace(1, 0, fade)
-        save(name, s * min(0.85 / np.abs(s).max(), 0.2 / np.sqrt(np.mean(s**2))))
-        print(name, round(len(s) / RATE, 1), "с")
+        save(OUT / f"{name}.caf", s * min(0.85 / np.abs(s).max(), 0.2 / np.sqrt(np.mean(s**2))))
     # Тишина: уведомление «без звука, но с вибрацией» — вибрация у iPhone идёт только вместе со звуком
-    save("silence", np.zeros(RATE // 2))
+    save(OUT / "silence.caf", np.zeros(RATE // 2))
 
 
 if __name__ == "__main__":
