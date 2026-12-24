@@ -78,8 +78,10 @@ fun SettingsRoute(
     onOpenActivities: () -> Unit,
     onOpenPomodoro: () -> Unit,
     viewModel: SettingsViewModel = appViewModel { c -> SettingsViewModel(c.settings, c.tracking, c.messages, c.notificationAccess) },
+    backupViewModel: BackupViewModel = appViewModel { c -> BackupViewModel(c.backup) },
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val backup by backupViewModel.state.collectAsStateWithLifecycle()
     val uri = LocalUriHandler.current
     val container = LocalAppContainer.current
     SettingsScreen(
@@ -97,6 +99,15 @@ fun SettingsRoute(
             onReminderInterval = viewModel::setReminderInterval,
             onWakeTime = viewModel::setWakeTime,
             onMorningPrompt = viewModel::setMorningPromptEnabled,
+        ),
+        backup = backup,
+        backupActions = BackupActions(
+            prepareFile = backupViewModel::prepareFile,
+            onSaveFinished = backupViewModel::finishSave,
+            onPickedForRestore = backupViewModel::askRestore,
+            onConfirmRestore = backupViewModel::confirmRestore,
+            onCancelRestore = backupViewModel::cancelRestore,
+            onNoPicker = { container.messages.inform(Res.string.error_backup_no_picker) },
         ),
         onOpenPage = { url ->
             // Страница сайта — в Safari, это уход из приложения, а не своё окно
@@ -120,7 +131,7 @@ data class NotificationSettingsActions(
 )
 
 /**
- * Настройки — как в Android-версии. Отличия iPhone: «Данные» выключены до блока 7; нет «Если напоминания не приходят» (на iPhone не нужно, PLAN.md, раздел 4).
+ * Настройки — как в Android-версии. Отличие iPhone: нет «Если напоминания не приходят» (на iPhone не нужно, PLAN.md, раздел 4).
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -135,6 +146,8 @@ fun SettingsScreen(
     onChangeSleepGoal: (Int) -> Unit,
     onWeekStart: (DayOfWeek) -> Unit,
     notifications: NotificationSettingsActions,
+    backup: BackupUiState,
+    backupActions: BackupActions,
     onOpenPage: (String) -> Unit,
     onContact: (FeedbackEmail) -> Unit = {},
 ) {
@@ -214,7 +227,7 @@ fun SettingsScreen(
                     TimerStylePicker(settings.timerStyle, onTimerStyle)
                 }
             }
-            val data = backupSection()
+            val data = rememberBackupSection(backup, backupActions)
             val aboutApp = aboutSection(onOpenPage, onContact)
             ExpandableSettingsGroup(listOf(general, timer, notificationsSection, data, aboutApp))
             // Версия — серой строкой под всеми карточками

@@ -11,6 +11,7 @@ import com.sabonim.timespan.core.ui.PomodoroOverlay
 import com.sabonim.timespan.core.ui.PraiseOverlay
 import com.sabonim.timespan.core.ui.UserMessages
 import com.sabonim.timespan.core.ui.components.PackSvgs
+import com.sabonim.timespan.data.backup.BackupRepository
 import com.sabonim.timespan.data.db.TimespanDatabase
 import com.sabonim.timespan.data.files.ICONS_DIR
 import com.sabonim.timespan.data.files.IconStore
@@ -27,6 +28,7 @@ import com.sabonim.timespan.domain.tracking.TrackingService
 import com.sabonim.timespan.feature.tracker.AppOpenController
 import com.sabonim.timespan.platform.audio.NoAudio
 import com.sabonim.timespan.platform.audio.PhoneAudio
+import com.sabonim.timespan.platform.backup.BackupService
 import com.sabonim.timespan.platform.icons.IconImages
 import com.sabonim.timespan.platform.noise.NoiseController
 import com.sabonim.timespan.platform.noise.NoiseFiles
@@ -48,6 +50,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import okio.Path
+
+/** Папка готового файла бэкапа, пока его не забрало окно «Файлы». */
+private const val BACKUP_DIR = "backup"
 
 /** Папка шума: свой файл человека и посчитанный готовый шум. */
 private const val NOISE_DIR = "noise"
@@ -102,6 +107,11 @@ class AppContainer(
         notificationSystem, liveActivity, pomodoro, noise, backgroundTime, messages, clock, scope,
     )
     val notificationActions = NotificationActionHandler(tracking, activities, pomodoro, notificationSystem, systemSync, messages)
+    val backup = BackupService(
+        filesDir / BACKUP_DIR,
+        BackupRepository(db, db.backupDao(), settings, notificationState, iconStore, iconUsage),
+        tracking, systemSync, messages, freedomName, backgroundTime, clock, scope,
+    )
 
     private var started = false
 

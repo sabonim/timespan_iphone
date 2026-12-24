@@ -466,12 +466,8 @@ class SettingsRepository(
         private val FOCUS_SOUND = stringPreferencesKey("pomodoro_focus_sound")
         private val BREAK_SOUND = stringPreferencesKey("pomodoro_break_sound")
 
-        /**
-         * Свои мелодии помодоро в настройках из бэкапа: адреса звуков того телефона, где сохраняли, —
-         * на другом там может быть другая мелодия, человеку скажут выбрать заново.
-         */
-        fun hasPomodoroSoundsIn(settings: List<BackupSetting>): Boolean =
-            settings.any { it.key == FOCUS_SOUND.name || it.key == BREAK_SOUND.name }
+        /** Мелодия помодоро в бэкапе: с iPhone — ключ своего звука, с Android — адрес звука того телефона. */
+        fun isPomodoroSound(setting: BackupSetting): Boolean = setting.key == FOCUS_SOUND.name || setting.key == BREAK_SOUND.name
 
         /** В бэкапе выбран «Свой файл» шума: сам адрес файла в бэкап не входит (setNoiseFile). */
         fun hasNoiseFileIn(settings: List<BackupSetting>): Boolean =
