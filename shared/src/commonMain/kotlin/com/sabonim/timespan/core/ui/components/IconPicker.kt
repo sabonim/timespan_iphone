@@ -155,12 +155,9 @@ private fun PhotoTab(onPhoto: (PickedPhoto) -> Unit) {
         Text(stringResource(Res.string.icon_photo_hint), style = MaterialTheme.typography.bodyMedium, color = ConsoleTheme.colors.text400)
         Spacer(Modifier.height(Dimens.gapLarge))
         AmberButton(stringResource(Res.string.icon_photo_pick), onClick = {
-            // Окно выбора фото — своё окно приложения, а не уход (строгий режим помодоро)
-            container.foreground.leavingForOwnScreen()
-            if (!pick()) {
-                container.foreground.stayedInApp()
-                container.messages.inform(Res.string.error_no_photo_picker)
-            }
+            // Окно фото на iPhone — лист внутри приложения: ON_STOP и ON_START не приходят, «свой экран»
+            // отмечать нельзя — отметка осталась бы до настоящего ухода из строгого фокуса
+            if (!pick()) container.messages.inform(Res.string.error_no_photo_picker)
         })
     }
 }

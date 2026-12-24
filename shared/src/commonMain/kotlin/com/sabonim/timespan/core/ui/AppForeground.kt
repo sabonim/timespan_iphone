@@ -6,6 +6,9 @@ import androidx.lifecycle.LifecycleEventObserver
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 
 /**
  * Видно ли приложение на экране — один источник для всех, кому это важно:
@@ -34,6 +37,15 @@ class AppForeground constructor() {
     private val _ownScreen = MutableStateFlow(false)
     val ownScreen: StateFlow<Boolean> = _ownScreen.asStateFlow()
 
+    /** Когда отметили «свой экран»: экран открывается сразу, давняя отметка — о нём, а не об этом уходе. */
+    private var ownScreenAt: TimeMark? = null
+
+    /**
+     * Приложение ушло с экрана. Зовётся сразу, на главном потоке: iOS скоро усыпит приложение, и время
+     * доработать надо просить не откладывая (SystemSync).
+     */
+    var onHidden: () -> Unit = {}
+
     /**
      * Вызывается из корня приложения (главный поток) с жизнью его экрана. Возвращает, как
      * перестать слушать: экран Compose могут создать заново, и старый не должен влиять на видимость.
@@ -52,6 +64,7 @@ class AppForeground constructor() {
 
     /** Перед тем как открыть чужой экран из приложения. */
     fun leavingForOwnScreen() {
+        ownScreenAt = TimeSource.Monotonic.markNow()
         _ownScreen.value = true
     }
 
@@ -64,9 +77,16 @@ class AppForeground constructor() {
     }
 
     fun setVisible(visible: Boolean) {
-        if (visible) _ownScreen.value = false
+        val hidden = _visible.value && !visible
+        if (visible || (ownScreenAt?.elapsedNow() ?: OWN_SCREEN_OPENS) >= OWN_SCREEN_OPENS) _ownScreen.value = false
         _known.value = true
         _visible.value = visible
+        if (hidden) onHidden()
+    }
+
+    private companion object {
+        /** За это время чужой экран точно открылся: дальше уход — уже настоящий. */
+        val OWN_SCREEN_OPENS = 10.seconds
     }
 }
 

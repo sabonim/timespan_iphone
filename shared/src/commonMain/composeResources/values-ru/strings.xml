@@ -535,6 +535,7 @@
         <item quantity="other">У %1$d записи часовой пояс, неизвестный этому телефону, — взят пояс телефона.</item>
     </plurals>
     <string name="backup_restored_partial">История восстановлена, но не удалось: %1$s. Попробуйте восстановить ещё раз.</string>
+    <string name="backup_restore_interrupted">Восстановление из файла прервалось. Восстановите данные из файла ещё раз.</string>
     <string name="backup_part_icons">картинки</string>
     <string name="backup_part_marks">служебные отметки</string>
     <string name="backup_part_settings">настройки</string>
@@ -686,6 +687,7 @@
     <string name="settings_reset_notice">Файл настроек был повреждён, настройки вернулись к исходным. История цела. Проверьте напоминания и помодоро в настройках.</string>
     <string name="pomodoro_noise_in_breaks">И в перерывах тоже</string>
     <string name="pomodoro_noise_yielded">Шум замолчал: заиграл звук другого приложения.</string>
+    <string name="pomodoro_noise_unplugged">Шум замолчал: наушники отключились.</string>
     <string name="pomodoro_noise_resume">Включить шум</string>
     <string name="pomodoro_noise">Шум во время фокуса</string>
     <string name="pomodoro_noise_help">Шум играет во время фокуса (с галочкой «И в перерывах тоже» — и в перерывах) и смолкает на паузе — даже если приложение закрыто. Заиграл звук другого приложения — шум уступает; включить снова — кнопкой на экране помодоро. Громкость — кнопками громкости телефона. Белый шипит, розовый мягче, коричневый — глухой гул; голубой ярче белого, фиолетовый почти свистит; серый на слух ровный; зелёный — средние частоты, как фон леса; дождь — с редкими каплями; ветер — с порывами.</string>
@@ -701,7 +703,7 @@
     <string name="pomodoro_noise_wind">Ветер</string>
     <string name="pomodoro_section_focus_mode">Режим фокуса</string>
     <string name="pomodoro_strict_mode">Строгий режим</string>
-    <string name="pomodoro_strict_mode_help">Полная отдача: во время фокуса без пауз. Если уйти в другое приложение, на возвращение есть 10 секунд, иначе сессия отменяется. Погашенный или заблокированный экран — тоже уход, поэтому во время фокуса экран сам не гаснет.</string>
+    <string name="pomodoro_strict_mode_help">Полная отдача: во время фокуса без пауз. Если уйти в другое приложение, на возвращение есть 10 секунд, иначе сессия отменяется. Погашенный или заблокированный экран — тоже уход, поэтому экран сам не гаснет во время фокуса и в перерыве, после которого фокус начнётся сам.</string>
     <string name="pomodoro_strict_warning_title">Вернитесь к фокусу</string>
     <string name="pomodoro_strict_warning_text">Строгий режим: через %1$d с сессия будет отменена</string>
     <string name="pomodoro_strict_cancelled_title">Сессия отменена</string>

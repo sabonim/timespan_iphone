@@ -529,6 +529,7 @@
         <item quantity="other">%1$d รายการมีเขตเวลาที่โทรศัพท์เครื่องนี้ไม่รู้จัก — จึงใช้เขตเวลาของโทรศัพท์แทน</item>
     </plurals>
     <string name="backup_restored_partial">กู้คืนประวัติแล้ว แต่ส่วนนี้ไม่สำเร็จ: %1$s ลองกู้คืนอีกครั้ง</string>
+    <string name="backup_restore_interrupted">การกู้คืนจากไฟล์ถูกขัดจังหวะ โปรดกู้คืนข้อมูลจากไฟล์อีกครั้ง</string>
     <string name="backup_part_icons">รูปภาพ</string>
     <string name="backup_part_marks">ข้อมูลภายใน</string>
     <string name="backup_part_settings">การตั้งค่า</string>
@@ -677,6 +678,7 @@
     <string name="settings_reset_notice">ไฟล์การตั้งค่าเสียหาย จึงคืนการตั้งค่าเป็นค่าเริ่มต้น ประวัติของคุณยังอยู่ครบ โปรดตรวจสอบการแจ้งเตือนและโพโมโดโรในการตั้งค่า</string>
     <string name="pomodoro_noise_in_breaks">ระหว่างพักด้วย</string>
     <string name="pomodoro_noise_yielded">เสียงพื้นหลังหยุดเพราะแอปอื่นเริ่มเล่นเสียง</string>
+    <string name="pomodoro_noise_unplugged">เสียงพื้นหลังหยุดเพราะหูฟังถูกตัดการเชื่อมต่อ</string>
     <string name="pomodoro_noise_resume">เปิดเสียงพื้นหลังอีกครั้ง</string>
     <string name="pomodoro_noise">เสียงพื้นหลังขณะโฟกัส</string>
     <string name="pomodoro_noise_help">เสียงพื้นหลังจะเล่นระหว่างโฟกัส (และระหว่างพักด้วย ถ้าเลือกช่องนั้นไว้) และหยุดเมื่อคุณหยุดชั่วคราว แม้แอปจะปิดอยู่ หากแอปอื่นเริ่มเล่นเสียง เสียงพื้นหลังจะหยุด เปิดใหม่ได้จากหน้าโพโมโดโร ปรับระดับเสียงด้วยปุ่มปรับเสียงของโทรศัพท์ สีขาวเป็นเสียงซ่า สีชมพูนุ่มกว่า สีน้ำตาลเป็นเสียงทุ้มต่ำ สีน้ำเงินแหลมกว่าสีขาว สีม่วงเกือบเป็นเสียงหวีด สีเทาฟังเรียบสม่ำเสมอ สีเขียวอยู่ตรงกลางเหมือนเสียงป่า เสียงฝนเป็นหยดน้ำห่างๆ เสียงลมมาเป็นระลอก</string>
@@ -692,7 +694,7 @@
     <string name="pomodoro_noise_wind">ลม</string>
     <string name="pomodoro_section_focus_mode">โหมดโฟกัส</string>
     <string name="pomodoro_strict_mode">โหมดเข้มงวด</string>
-    <string name="pomodoro_strict_mode_help">ตั้งใจเต็มที่: หยุดชั่วคราวระหว่างโฟกัสไม่ได้ ถ้าสลับไปแอปอื่น คุณมีเวลา 10\u00A0วินาทีให้กลับมา ไม่เช่นนั้นรอบนี้จะถูกยกเลิก การปิดหรือล็อกหน้าจอก็นับว่าออกจากแอปเช่นกัน หน้าจอจึงไม่ดับเองระหว่างโฟกัส</string>
+    <string name="pomodoro_strict_mode_help">ตั้งใจเต็มที่: หยุดชั่วคราวระหว่างโฟกัสไม่ได้ ถ้าสลับไปแอปอื่น คุณมีเวลา 10\u00A0วินาทีให้กลับมา ไม่เช่นนั้นรอบนี้จะถูกยกเลิก การปิดหรือล็อกหน้าจอก็นับว่าออกจากแอปเช่นกัน หน้าจอจึงไม่ดับเองระหว่างโฟกัส รวมถึงช่วงพักที่โฟกัสรอบถัดไปจะเริ่มเอง</string>
     <string name="pomodoro_strict_warning_title">กลับมาโฟกัส</string>
     <string name="pomodoro_strict_warning_text">โหมดเข้มงวด: รอบนี้จะถูกยกเลิกใน %1$d\u00A0วินาที</string>
     <string name="pomodoro_strict_cancelled_title">ยกเลิกรอบแล้ว</string>

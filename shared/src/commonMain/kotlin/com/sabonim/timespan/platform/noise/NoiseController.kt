@@ -14,6 +14,7 @@ import com.sabonim.timespan.resources.error_noise_file_gone
 import com.sabonim.timespan.resources.error_noise_file_unplayable
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -23,6 +24,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlin.time.Duration.Companion.milliseconds
 
+/** Почему шум молчит, хотя помодоро идёт: экран помодоро говорит об этом и предлагает включить снова. */
+enum class NoiseSilence { OTHER_APP, UNPLUGGED }
+
 /**
  * Фоновый шум: выполняет команду [NoiseRules]. Как NoiseController, NoiseFocus и NoisePlayer
  * Android-версии вместе:
@@ -31,7 +35,9 @@ import kotlin.time.Duration.Companion.milliseconds
  *   новая фаза чужую музыку не перебивает;
  * - система не всегда говорит, что помеха кончилась: в тихом перерыве посмотрели видео — и новый фокус
  *   молчал бы. Поэтому, когда шум снова должен стать слышен, а чужого звука уже нет, уступка забыта;
- * - помодоро кончилось — уступка забыта;
+ * - пауза и ожидание кнопки уступку не забывают (SPEC.md: «шум ждёт просьбы до конца помодоро»),
+ *   помодоро кончилось — забыта;
+ * - отключились наушники — молчит до просьбы: из динамика шум услышали бы все вокруг;
  * - система не дала играть (приложение только выходит на экран) — ещё две попытки, [RETRIES], и лишь потом сообщение;
  * - из фона звук включается не всегда (iOS решает сама) — попробуем, когда приложение откроют;
  *   о сбое говорим, только если приложение на экране.
@@ -55,21 +61,32 @@ class NoiseController(
     /** Сколько раз подряд не вышло с этой командой. */
     private var attempts = 0
 
-    private val _yielded = MutableStateFlow(false)
+    /** Ждёт следующей попытки: до неё другие вызовы не пробуют — иначе все попытки сгорели бы разом. */
+    private var retry: Job? = null
 
-    /** Шум молчит: играет другое приложение. Экран помодоро предлагает включить снова. */
-    val yielded: StateFlow<Boolean> = _yielded.asStateFlow()
+    /** Помодоро ещё идёт, хотя шум сейчас может быть не нужен (пауза, ожидание кнопки). */
+    private var ongoing = false
+
+    private val _yielded = MutableStateFlow<NoiseSilence?>(null)
+
+    /** Шум уступил и ждёт просьбы; null — не уступал. */
+    val yielded: StateFlow<NoiseSilence?> = _yielded.asStateFlow()
 
     init {
         audio.listen(this)
     }
 
-    suspend fun apply(command: NoiseRules.Command?) = mutex.withLock {
+    /** [ongoing] — помодоро идёт: команды может не быть и посреди него. */
+    suspend fun apply(command: NoiseRules.Command?, ongoing: Boolean = command != null) = mutex.withLock {
         val heardAgain = command?.audible == true && wanted?.audible != true
-        if (!foreground.visible.value || command != wanted) attempts = 0
+        if (!foreground.visible.value || command != wanted) {
+            attempts = 0
+            cancelRetry()
+        }
         wanted = command
+        this.ongoing = ongoing
         if (!foreground.visible.value || command != failed) failed = null
-        if (_yielded.value && heardAgain && !audio.othersPlaying()) _yielded.value = false
+        if (_yielded.value == NoiseSilence.OTHER_APP && heardAgain && !audio.othersPlaying()) _yielded.value = null
         play()
     }
 
@@ -85,7 +102,9 @@ class NoiseController(
     /** Человек попросил шум снова (кнопка на экране помодоро). */
     fun resume() = replay()
 
-    override fun mayResume() = replay()
+    override fun mayResume() {
+        if (_yielded.value != NoiseSilence.UNPLUGGED) replay()
+    }
 
     override fun wokenUp() {
         scope.launch { mutex.withLock { play() } }
@@ -93,7 +112,11 @@ class NoiseController(
 
     override fun interrupted() {
         // Без шума звук отнимать не у кого (мелодия сигнала не в счёт)
-        if (wanted != null) _yielded.value = true
+        if (wanted != null && _yielded.value == null) _yielded.value = NoiseSilence.OTHER_APP
+    }
+
+    override fun unplugged() {
+        if (wanted != null && _yielded.value == null) _yielded.value = NoiseSilence.UNPLUGGED
     }
 
     private fun replay() {
@@ -107,26 +130,38 @@ class NoiseController(
 
     /** Забыть уступку и прошлые неудачи. */
     private fun forgive() {
-        _yielded.value = false
+        _yielded.value = null
         failed = null
         attempts = 0
+        cancelRetry()
+    }
+
+    private fun cancelRetry() {
+        retry?.cancel()
+        retry = null
     }
 
     private suspend fun play() {
         val command = wanted
         try {
             if (command == null) {
-                _yielded.value = false
+                if (!ongoing) _yielded.value = null
                 if (loaded != null) audio.stopLoop()
                 loaded = null
                 return
             }
-            if (_yielded.value || failed == command) return
+            if (_yielded.value != null || failed == command) return
             val volume = if (command.audible) 1f else 0f
             val key = command.noise to command.file
             if (loaded == key && audio.isLooping()) {
                 attempts = 0
                 audio.setLoopVolume(volume)
+                return
+            }
+            if (retry != null) return
+            // После звонка — с того же места: своя запись может быть долгой
+            if (loaded == key && audio.resumeLoop(volume)) {
+                attempts = 0
                 return
             }
             loaded = null
@@ -137,17 +172,23 @@ class NoiseController(
             throw e
         } catch (e: Exception) {
             // Прежний шум мог ещё играть, а помним мы его уже забытым — некому было бы остановить
-            audio.stopLoop()
+            if (loaded == null) audio.stopLoop()
             if (!foreground.visible.value || command == null) return
             if (attempts < RETRIES.size) {
                 val pause = RETRIES[attempts++]
-                scope.launch {
+                retry = scope.launch {
                     delay(pause)
-                    mutex.withLock { play() }
+                    mutex.withLock {
+                        retry = null
+                        play()
+                    }
                 }
                 return
             }
             failed = command
+            // Прежнее место не вернуть — в следующий раз с начала
+            if (loaded != null) audio.stopLoop()
+            loaded = null
             when (e) {
                 is NoiseFileMissing -> messages.reportError(Res.string.error_noise_file_gone, e)
                 is SoundUnreadable -> messages.reportError(Res.string.error_noise_file_unplayable, e)

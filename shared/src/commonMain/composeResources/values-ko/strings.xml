@@ -516,6 +516,7 @@
         <item quantity="other">기록 %1$d개의 시간대를 이 휴대전화에서 인식하지 못해 현재 시간대로 표시해요.</item>
     </plurals>
     <string name="backup_restored_partial">기록은 복원했지만 다음 항목은 실패했어요: %1$s. 다시 복원해 보세요.</string>
+    <string name="backup_restore_interrupted">파일에서 복원하던 중에 중단됐어요. 파일에서 다시 복원해 주세요.</string>
     <string name="backup_part_icons">이미지</string>
     <string name="backup_part_marks">내부 데이터</string>
     <string name="backup_part_settings">설정</string>
@@ -670,6 +671,7 @@
     <string name="settings_reset_notice">설정 파일이 손상되어 설정이 기본값으로 초기화되었습니다. 기록은 안전합니다. 설정에서 알림과 뽀모도로를 확인해 주세요.</string>
     <string name="pomodoro_noise_in_breaks">휴식 중에도</string>
     <string name="pomodoro_noise_yielded">다른 앱에서 소리가 재생되어 소음을 멈췄어요.</string>
+    <string name="pomodoro_noise_unplugged">헤드폰 연결이 끊어져 소음을 멈췄어요.</string>
     <string name="pomodoro_noise_resume">소음 다시 켜기</string>
     <string name="pomodoro_noise">집중할 때 소음</string>
     <string name="pomodoro_noise_help">소음은 집중하는 동안 재생되고(체크하면 휴식 중에도), 일시중지하면 함께 멈춰요. 앱이 닫혀 있어도 마찬가지예요. 다른 앱에서 소리가 재생되면 소음이 멈추니, 뽀모도로 화면에서 다시 켜세요. 음량은 휴대전화의 음량 버튼으로 조절해요. 화이트는 ‘쉬—’ 하는 소리, 핑크는 그보다 부드럽고, 브라운은 낮게 웅웅거려요. 블루는 화이트보다 밝고, 바이올렛은 휘파람에 가까워요. 그레이는 고르게 들리고, 그린은 숲처럼 중간 음역이에요. 빗소리는 띄엄띄엄 떨어지는 빗방울, 바람 소리는 불었다 멎었다 해요.</string>
@@ -685,7 +687,7 @@
     <string name="pomodoro_noise_wind">바람 소리</string>
     <string name="pomodoro_section_focus_mode">집중 모드</string>
     <string name="pomodoro_strict_mode">엄격 모드</string>
-    <string name="pomodoro_strict_mode_help">완전히 몰입하는 모드예요. 집중하는 동안에는 일시중지할 수 없어요. 다른 앱으로 전환하면 10초 안에 돌아와야 하고, 그렇지 않으면 세션이 취소돼요. 화면을 끄거나 잠그는 것도 앱을 나간 것으로 보기 때문에, 집중하는 동안에는 화면이 저절로 꺼지지 않아요.</string>
+    <string name="pomodoro_strict_mode_help">완전히 몰입하는 모드예요. 집중하는 동안에는 일시중지할 수 없어요. 다른 앱으로 전환하면 10초 안에 돌아와야 하고, 그렇지 않으면 세션이 취소돼요. 화면을 끄거나 잠그는 것도 앱을 나간 것으로 보기 때문에, 집중하는 동안과 다음 집중이 자동으로 시작되는 휴식 동안에는 화면이 저절로 꺼지지 않아요.</string>
     <string name="pomodoro_strict_warning_title">집중으로 돌아오세요</string>
     <string name="pomodoro_strict_warning_text">엄격 모드: %1$d⁠초 후 세션이 취소돼요</string>
     <string name="pomodoro_strict_cancelled_title">세션이 취소됐어요</string>

@@ -42,6 +42,7 @@ import com.sabonim.timespan.platform.notifications.PomodoroAlerts
 import com.sabonim.timespan.platform.sync.BackgroundTime
 import com.sabonim.timespan.platform.sync.SystemSync
 import com.sabonim.timespan.resources.Res
+import com.sabonim.timespan.resources.backup_restore_interrupted
 import com.sabonim.timespan.resources.error_days_recompute_failed
 import com.sabonim.timespan.resources.settings_reset_notice
 import kotlinx.coroutines.CancellationException
@@ -110,7 +111,7 @@ class AppContainer(
     val backup = BackupService(
         filesDir / BACKUP_DIR,
         BackupRepository(db, db.backupDao(), settings, notificationState, iconStore, iconUsage),
-        tracking, systemSync, messages, freedomName, backgroundTime, clock, scope,
+        notificationState, tracking, systemSync, messages, freedomName, backgroundTime, clock, scope,
     )
 
     private var started = false
@@ -137,6 +138,7 @@ class AppContainer(
                 // Настройки сброшены из-за испорченного файла — сказать. Картинка помодоро при этом
                 // уходит вместе с остальными лишними: ссылка на неё пропала, вернуть её нечем
                 if (settings.takeResetNotice()) messages.inform(Res.string.settings_reset_notice)
+                if (notificationState.takeRestoreUnfinished()) messages.inform(Res.string.backup_restore_interrupted)
                 iconUsage.sweep()
                 noiseFiles.sweep(settings.current().pomodoro.noiseFile)
             } catch (e: CancellationException) {

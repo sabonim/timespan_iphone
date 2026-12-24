@@ -13,6 +13,10 @@ class FakeAudio : PhoneAudio {
     val loops = mutableListOf<Path>()
     var volume = -1f
     private var looping = false
+
+    /** Сколько раз прерванный шум продолжили с того же места. */
+    var resumes = 0
+    private var loaded = false
     private var others = false
 
     /** Сколько ближайших запусков система не даст. */
@@ -35,6 +39,19 @@ class FakeAudio : PhoneAudio {
         loops += path
         this.volume = volume
         looping = true
+        loaded = true
+    }
+
+    override suspend fun resumeLoop(volume: Float): Boolean {
+        if (!loaded) return false
+        if (refusals > 0) {
+            refusals--
+            throw SoundRefused("test")
+        }
+        resumes++
+        this.volume = volume
+        looping = true
+        return true
     }
 
     override suspend fun setLoopVolume(volume: Float) {
@@ -45,6 +62,7 @@ class FakeAudio : PhoneAudio {
 
     override suspend fun stopLoop() {
         looping = false
+        loaded = false
     }
 
     override suspend fun othersPlaying() = others
@@ -58,6 +76,18 @@ class FakeAudio : PhoneAudio {
         looping = false
         others = true
         listener?.interrupted()
+    }
+
+    /** Наушники отключились. */
+    fun unplug() {
+        looping = false
+        listener?.unplugged()
+    }
+
+    /** Помеха кончилась, система советует продолжить. */
+    fun giveBack() {
+        others = false
+        listener?.mayResume()
     }
 
     /** Чужой звук кончился, а система об этом не сказала. */

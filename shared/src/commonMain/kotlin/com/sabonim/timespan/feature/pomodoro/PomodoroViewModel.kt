@@ -14,6 +14,7 @@ import com.sabonim.timespan.data.settings.SettingsRepository
 import com.sabonim.timespan.domain.model.PomodoroState
 import com.sabonim.timespan.domain.pomodoro.PomodoroService
 import com.sabonim.timespan.platform.noise.NoiseController
+import com.sabonim.timespan.platform.noise.NoiseSilence
 import com.sabonim.timespan.platform.notifications.NotificationAccess
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -26,8 +27,8 @@ data class PomodoroUiState(
     val settings: PomodoroSettings = PomodoroSettings(),
     /** Уведомления выключены — о конце фазы при закрытом приложении не узнать. */
     val notificationsOff: Boolean = false,
-    /** Шум уступил звук другому приложению — предложить включить снова. */
-    val noiseYielded: Boolean = false,
+    /** Шум молчит до просьбы — сказать почему и предложить включить снова. */
+    val noiseSilence: NoiseSilence? = null,
 )
 
 class PomodoroViewModel(
@@ -41,7 +42,7 @@ class PomodoroViewModel(
 
     val state: StateFlow<PomodoroUiState> =
         combine(service.observeState(), settings.settings, access.enabled, noise.yielded) { p, s, notificationsOn, yielded ->
-            PomodoroUiState(loading = false, pomodoro = p, settings = s.pomodoro, notificationsOff = !notificationsOn, noiseYielded = yielded)
+            PomodoroUiState(loading = false, pomodoro = p, settings = s.pomodoro, notificationsOff = !notificationsOn, noiseSilence = yielded)
         }
         .catchReporting(messages, Res.string.error_load_failed, PomodoroUiState(loading = false))
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PomodoroUiState())

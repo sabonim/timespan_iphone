@@ -540,6 +540,7 @@
         <item quantity="other">%1$d एंट्री के टाइम ज़ोन यह फ़ोन नहीं पहचानता — उनके लिए फ़ोन का ज़ोन लिया गया है.</item>
     </plurals>
     <string name="backup_restored_partial">इतिहास रीस्टोर हो गया, पर यह नहीं हो सका: %1$s. फिर से रीस्टोर करके देखें.</string>
+    <string name="backup_restore_interrupted">फ़ाइल से रीस्टोर करना बीच में रुक गया. कृपया फ़ाइल से डेटा फिर से रीस्टोर करें.</string>
     <string name="backup_part_icons">तस्वीरें</string>
     <string name="backup_part_marks">अंदरूनी डेटा</string>
     <string name="backup_part_settings">सेटिंग</string>
@@ -698,6 +699,7 @@
     <string name="settings_reset_notice">सेटिंग्स फ़ाइल खराब हो गई थी, इसलिए सेटिंग्स डिफ़ॉल्ट पर लौट आईं। आपका इतिहास सुरक्षित है। कृपया सेटिंग्स में रिमाइंडर और पोमोडोरो जाँच लें।</string>
     <string name="pomodoro_noise_in_breaks">ब्रेक में भी</string>
     <string name="pomodoro_noise_yielded">किसी दूसरे ऐप में आवाज़ चलने लगी, इसलिए नॉइज़ बंद हो गया.</string>
+    <string name="pomodoro_noise_unplugged">हेडफ़ोन डिसकनेक्ट हो गए, इसलिए नॉइज़ बंद हो गया.</string>
     <string name="pomodoro_noise_resume">नॉइज़ फिर से चालू करें</string>
     <string name="pomodoro_noise">फ़ोकस के समय नॉइज़</string>
     <string name="pomodoro_noise_help">नॉइज़ फ़ोकस सेशन के दौरान चलता है (बॉक्स पर सही का निशान लगाएं, तो ब्रेक में भी) और पॉज़ करने पर रुक जाता है, ऐप बंद होने पर भी. अगर किसी दूसरे ऐप में आवाज़ चलने लगे, तो नॉइज़ बंद हो जाता है; उसे पोमोडोरो स्क्रीन से फिर चालू करें. आवाज़ फ़ोन के वॉल्यूम बटन से कम-ज़्यादा करें. व्हाइट सरसराता है, पिंक उससे नरम है, ब्राउन गहरी गूंज जैसा है; ब्लू व्हाइट से तीखा है, वायलेट लगभग सीटी जैसा; ग्रे एक-सा सुनाई देता है; ग्रीन बीच का है, जंगल जैसा; बारिश में बूंदें रुक-रुककर गिरती हैं; हवा झोंकों में आती है.</string>
@@ -713,7 +715,7 @@
     <string name="pomodoro_noise_wind">हवा</string>
     <string name="pomodoro_section_focus_mode">फ़ोकस मोड</string>
     <string name="pomodoro_strict_mode">सख्त मोड</string>
-    <string name="pomodoro_strict_mode_help">पूरा ध्यान: फ़ोकस के दौरान पॉज़ नहीं कर सकते. किसी दूसरे ऐप पर जाने पर लौटने के लिए 10 सेकंड मिलते हैं, नहीं तो सेशन रद्द हो जाता है. स्क्रीन बंद या लॉक करना भी ऐप छोड़ना माना जाता है, इसलिए फ़ोकस के दौरान स्क्रीन अपने-आप बंद नहीं होती.</string>
+    <string name="pomodoro_strict_mode_help">पूरा ध्यान: फ़ोकस के दौरान पॉज़ नहीं कर सकते. किसी दूसरे ऐप पर जाने पर लौटने के लिए 10 सेकंड मिलते हैं, नहीं तो सेशन रद्द हो जाता है. स्क्रीन बंद या लॉक करना भी ऐप छोड़ना माना जाता है, इसलिए फ़ोकस के दौरान और उस ब्रेक में, जिसके बाद फ़ोकस अपने-आप शुरू होता है, स्क्रीन अपने-आप बंद नहीं होती.</string>
     <string name="pomodoro_strict_warning_title">फ़ोकस पर लौट आइए</string>
     <string name="pomodoro_strict_warning_text">सख्त मोड: %1$d\u00A0सेकंड में सेशन रद्द हो जाएगा</string>
     <string name="pomodoro_strict_cancelled_title">सेशन रद्द हुआ</string>

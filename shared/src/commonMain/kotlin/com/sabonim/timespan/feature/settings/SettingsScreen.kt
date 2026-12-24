@@ -110,15 +110,23 @@ fun SettingsRoute(
             onNoPicker = { container.messages.inform(Res.string.error_backup_no_picker) },
         ),
         onOpenPage = { url ->
-            // Страница сайта — в Safari, это уход из приложения, а не своё окно
+            // Страницу и почту открыло само приложение — строгий фокус не отменяется, как на Android
+            container.foreground.leavingForOwnScreen()
             try {
                 uri.openUri(url)
             } catch (e: IllegalArgumentException) {
                 Log.w("Timespan", "page not opened", e)
+                container.foreground.stayedInApp()
                 container.messages.inform(Res.string.error_open_page_failed)
             }
         },
-        onContact = { email -> openEmail(email) { container.messages.inform(Res.string.error_open_page_failed) } },
+        onContact = { email ->
+            container.foreground.leavingForOwnScreen()
+            openEmail(email) {
+                container.foreground.stayedInApp()
+                container.messages.inform(Res.string.error_open_page_failed)
+            }
+        },
     )
 }
 

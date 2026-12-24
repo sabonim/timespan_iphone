@@ -31,7 +31,7 @@ data class PomodoroPromptState(
     val summary: PomodoroSummary? = null,
     /** Серия закончилась сама, похвалу ещё не видели. */
     val seriesPraise: SeriesPraise? = null,
-    /** Помодоро идёт и включено «держать экран включённым» — или это фокус в строгом режиме (погасший экран считался бы уходом). */
+    /** Помодоро идёт и включено «держать экран включённым» — или того требует строгий режим ([StrictRules.keepsScreenOn]). */
     val keepScreenOn: Boolean = false,
 )
 
@@ -60,7 +60,7 @@ class PomodoroPromptViewModel(
             awaiting = (pomodoro as? PomodoroState.Awaiting).takeIf { screens == 0 && it?.finished?.id != dismissed },
             settings = s.pomodoro,
             summary = summary,
-            keepScreenOn = (pomodoro is PomodoroState.Active && s.pomodoro[PomodoroSwitch.KEEP_SCREEN_ON]) || StrictRules.guarded(pomodoro, s.pomodoro) != null,
+            keepScreenOn = (pomodoro is PomodoroState.Active && s.pomodoro[PomodoroSwitch.KEEP_SCREEN_ON]) || StrictRules.keepsScreenOn(pomodoro, s.pomodoro),
         )
     }
         .combine(seriesPraise) { state, praise -> state.copy(seriesPraise = praise) }

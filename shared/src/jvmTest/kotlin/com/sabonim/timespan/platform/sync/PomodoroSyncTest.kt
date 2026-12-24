@@ -50,6 +50,8 @@ class PomodoroSyncTest {
             delivered += item
         }
 
+        override suspend fun delivered() = delivered.map { it.id }
+
         override suspend fun removeDelivered(remove: (String) -> Boolean) {
             delivered.removeAll { remove(it.id) }
         }
@@ -140,6 +142,32 @@ class PomodoroSyncTest {
         assertEquals(PomodoroState.Idle, app.pomodoro.current())
         assertEquals(Res.string.pomodoro_strict_cancelled_text, awaitReal { app.messages.messages.first() }.text)
         assertNull(app.notificationState.strictAwaySince())
+    }
+
+    @Test
+    fun `put to sleep before the leaving was written - still cancelled at its time`() = runTest {
+        back()
+        app.settings.setPomodoroSwitch(PomodoroSwitch.STRICT_MODE, true)
+        app.pomodoro.start()
+        env.clock.advance(1.minutes)
+        // Синхронизации между уходом и возвращением не было: приложение спало
+        app.scope.cancel()
+        app.foreground.setVisible(false)
+        env.clock.advance(5.minutes)
+        back()
+        assertEquals(PomodoroState.Idle, app.pomodoro.current())
+        assertNull(app.notificationState.strictAwaySince())
+    }
+
+    @Test
+    fun `in the background only the last phase notification stays`() = runTest {
+        app.pomodoro.start()
+        val segment = assertIs<PomodoroState.Active>(app.pomodoro.current()).segment.id
+        listOf(NotificationIds.phaseEnd(segment, 9), NotificationIds.phaseEnd(segment, 10), NotificationIds.phaseEnd(segment - 1, 11)).forEach {
+            notifications.delivered += ScheduledNotification(it, null, "", "")
+        }
+        app.systemSync.syncNow()
+        assertEquals(listOf(NotificationIds.phaseEnd(segment, 10)), notifications.delivered.map { it.id })
     }
 
     @Test

@@ -229,11 +229,12 @@ class BackupRepository(
         return sessions.dropLast(1) + open.copy(endMs = end) + free
     }
 
-    /** Идущий отрезок помодоро — остановлен в момент сохранения, серия закончена. */
+    /** Идущий отрезок помодоро — остановлен в момент сохранения; серия закончена, даже если ждала кнопки. */
     private fun stopAtExport(segments: List<PomodoroSegmentEntity>, exportedAt: Long, now: Long): List<PomodoroSegmentEntity> {
         if (now <= exportedAt) return segments
+        val lastId = segments.maxOfOrNull { it.id }
         return segments.map { segment ->
-            if (segment.endMs != null) return@map segment
+            if (segment.endMs != null) return@map if (segment.id == lastId) segment.copy(closesRun = true) else segment
             val end = maxOf(exportedAt, segment.startMs)
             val paused = segment.pausedMs + (segment.pausedAtMs?.let { (end - it).coerceAtLeast(0) } ?: 0)
             segment.copy(endMs = end, status = SegmentStatus.STOPPED, closesRun = true, pausedAtMs = null, pausedMs = paused)

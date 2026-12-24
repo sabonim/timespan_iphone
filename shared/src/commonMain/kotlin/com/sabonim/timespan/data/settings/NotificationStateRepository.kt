@@ -87,6 +87,18 @@ class NotificationStateRepository(
         if (praisedUpTo != null) p[PRAISED_FOCUS] = praisedUpTo
     }
 
+    /** Восстановление из файла началось и ещё не закончено — переживает выгрузку процесса. */
+    suspend fun setRestoreUnfinished(unfinished: Boolean) = store.edit { p ->
+        if (unfinished) p[RESTORE_UNFINISHED] = true else p.remove(RESTORE_UNFINISHED)
+    }
+
+    /** Прошлое восстановление оборвалось вместе с приложением; true — один раз. */
+    suspend fun takeRestoreUnfinished(): Boolean {
+        val unfinished = data.first()[RESTORE_UNFINISHED] ?: false
+        if (unfinished) setRestoreUnfinished(false)
+        return unfinished
+    }
+
     suspend fun setReminderAnchor(at: Instant) = store.edit { it[REMINDER_ANCHOR_MS] = at.toEpochMilliseconds() }
 
     suspend fun setDoNotDisturb(dnd: DoNotDisturb?) = store.edit {
@@ -111,6 +123,7 @@ class NotificationStateRepository(
         val BANNER_DISMISSED = booleanPreferencesKey("notification_banner_dismissed")
         private val STRICT_LEFT_AT_MS = longPreferencesKey("strict_left_at_ms")
         private val STRICT_CANCELLED = booleanPreferencesKey("strict_cancelled_pending")
+        private val RESTORE_UNFINISHED = booleanPreferencesKey("restore_unfinished")
         private val PRAISED_FOCUS = longPreferencesKey("praised_series_focus")
         private val EVENING_SUMMARY_SLEEP = longPreferencesKey("evening_summary_sleep")
     }

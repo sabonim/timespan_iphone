@@ -29,6 +29,17 @@ object StrictRules {
         return segment.id.takeIf { segment.phase == PomodoroPhase.FOCUS && segment.pausedAt == null }
     }
 
+    /**
+     * Не гасить экран: строгий фокус и короткий перерыв, за которым фокус начнётся сам, — иначе экран
+     * погас бы в перерыве, а новый фокус отменился через [GRACE] (решение пользователя 24.12.2026).
+     */
+    fun keepsScreenOn(state: PomodoroState, settings: PomodoroSettings): Boolean {
+        if (guarded(state, settings) != null) return true
+        val segment = (state as? PomodoroState.Active)?.segment ?: return false
+        return settings[PomodoroSwitch.STRICT_MODE] && settings[PomodoroSwitch.AUTO_START_FOCUS] &&
+            segment.phase == PomodoroPhase.SHORT_BREAK && segment.pausedAt == null
+    }
+
     /** С какого момента человека нет в этом фокусе: ушёл посреди него или фокус начался без него. */
     fun awayFrom(segment: PomodoroSegment, awaySince: Instant): Instant = maxOf(awaySince, segment.start)
 

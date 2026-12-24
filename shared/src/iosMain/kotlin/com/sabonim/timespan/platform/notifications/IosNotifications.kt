@@ -86,25 +86,43 @@ class IosNotifications : NotificationSystem {
         center.addNotificationRequest(request) { _ -> cont.resume(Unit) }
     }
 
-    override suspend fun removeDelivered(remove: (String) -> Boolean) {
-        val delivered = suspendCancellableCoroutine { cont ->
-            center.getDeliveredNotificationsWithCompletionHandler { list ->
-                cont.resume(list.orEmpty().mapNotNull { (it as? UNNotification)?.request?.identifier })
-            }
+    private suspend fun deliveredRequests(): List<UNNotificationRequest> = suspendCancellableCoroutine { cont ->
+        center.getDeliveredNotificationsWithCompletionHandler { list ->
+            cont.resume(list.orEmpty().mapNotNull { (it as? UNNotification)?.request })
         }
-        val ids = delivered.filter(remove)
+    }
+
+    override suspend fun delivered(): List<String> = deliveredRequests().map { it.identifier }
+
+    override suspend fun removeDelivered(remove: (String) -> Boolean) {
+        val ids = delivered().filter(remove)
         if (ids.isNotEmpty()) center.removeDeliveredNotificationsWithIdentifiers(ids)
     }
 
-    /** Категории — по одной на набор кнопок; прежние тоже остаются: у пришедших уведомлений кнопки не пропадут. */
-    private fun registerCategories(list: List<ScheduledNotification>) {
+    /**
+     * Категории — по одной на набор кнопок; прежние тоже остаются: у пришедших уведомлений кнопки не пропадут.
+     * setNotificationCategories «заменяет все прежние», поэтому в новом процессе сначала берём из системы те,
+     * чьи уведомления ещё в списке (…/unusernotificationcenter/getnotificationcategories(completionhandler:),
+     * прочитано 24.12.2026).
+     */
+    private suspend fun registerCategories(list: List<ScheduledNotification>) {
+        if (!categoriesLoaded) {
+            val used = deliveredRequests().map { it.content.categoryIdentifier }.toSet()
+            registered().filter { it.identifier in used }.forEach { categories[it.identifier] = it }
+            categoriesLoaded = true
+        }
         for (item in list) {
             if (item.buttons.isNotEmpty()) categories[categoryId(item.buttons)] = category(item.buttons)
         }
         center.setNotificationCategories(categories.values.toSet())
     }
 
+    private suspend fun registered(): List<UNNotificationCategory> = suspendCancellableCoroutine { cont ->
+        center.getNotificationCategoriesWithCompletionHandler { set -> cont.resume(set.orEmpty().mapNotNull { it as? UNNotificationCategory }) }
+    }
+
     private val categories = mutableMapOf<String, UNNotificationCategory>()
+    private var categoriesLoaded = false
 
     private fun category(buttons: List<NotificationButton>): UNNotificationCategory = UNNotificationCategory.categoryWithIdentifier(
         identifier = categoryId(buttons),

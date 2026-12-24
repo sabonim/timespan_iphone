@@ -535,6 +535,7 @@
         <item quantity="other">%1$d voci hanno un fuso orario che questo telefono non riconosce: viene usato quello del telefono.</item>
     </plurals>
     <string name="backup_restored_partial">Lo storico è stato ripristinato, ma qualcosa non è andato a buon fine: %1$s. Prova di nuovo a ripristinare.</string>
+    <string name="backup_restore_interrupted">Il ripristino dal file è stato interrotto. Ripristina di nuovo i dati dal file.</string>
     <string name="backup_part_icons">immagini</string>
     <string name="backup_part_marks">dati interni</string>
     <string name="backup_part_settings">impostazioni</string>
@@ -698,6 +699,7 @@
     <string name="settings_reset_notice">Il file delle impostazioni era danneggiato, quindi le impostazioni sono state ripristinate. La cronologia è al sicuro. Controlla promemoria e pomodoro nelle Impostazioni.</string>
     <string name="pomodoro_noise_in_breaks">Anche durante le pause</string>
     <string name="pomodoro_noise_yielded">Il rumore si è fermato perché un’altra app ha iniziato a riprodurre audio.</string>
+    <string name="pomodoro_noise_unplugged">Il rumore si è fermato perché le cuffie sono state scollegate.</string>
     <string name="pomodoro_noise_resume">Riattiva il rumore</string>
     <string name="pomodoro_noise">Rumore durante la concentrazione</string>
     <string name="pomodoro_noise_help">Il rumore suona durante le sessioni di concentrazione (e anche nelle pause, se spunti la casella) e si mette in pausa quando metti in pausa, anche con l’app chiusa. Se un’altra app inizia a riprodurre audio, il rumore si ferma; riattivalo dalla schermata del pomodoro. Regola il volume con i tasti del telefono. Il bianco fruscia, il rosa è più morbido e il marrone è un ronzio profondo; il blu è più brillante del bianco e il viola quasi fischia; il grigio suona uniforme; il verde sta nel mezzo, come un bosco; la pioggia ha gocce sparse e il vento arriva a raffiche.</string>
@@ -713,7 +715,7 @@
     <string name="pomodoro_noise_wind">Vento</string>
     <string name="pomodoro_section_focus_mode">Modalità concentrazione</string>
     <string name="pomodoro_strict_mode">Modalità rigorosa</string>
-    <string name="pomodoro_strict_mode_help">Impegno totale: durante la concentrazione non si può mettere in pausa. Se passi a un’altra app, hai 10 secondi per tornare, altrimenti la sessione viene annullata. Anche spegnere o bloccare lo schermo conta come uscita, perciò durante la concentrazione lo schermo resta acceso.</string>
+    <string name="pomodoro_strict_mode_help">Impegno totale: durante la concentrazione non si può mettere in pausa. Se passi a un’altra app, hai 10 secondi per tornare, altrimenti la sessione viene annullata. Anche spegnere o bloccare lo schermo conta come uscita, perciò lo schermo resta acceso durante la concentrazione e nelle pause dopo le quali la concentrazione inizia da sola.</string>
     <string name="pomodoro_strict_warning_title">Torna a concentrarti</string>
     <string name="pomodoro_strict_warning_text">Modalità rigorosa: la sessione verrà annullata tra %1$d\u00A0s</string>
     <string name="pomodoro_strict_cancelled_title">Sessione annullata</string>

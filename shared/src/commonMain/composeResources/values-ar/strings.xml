@@ -564,6 +564,7 @@
         <item quantity="other">%1$d سجلّ بمنطقة زمنية لا يعرفها هذا الهاتف، فاستُخدمت المنطقة الزمنية للهاتف.</item>
     </plurals>
     <string name="backup_restored_partial">تمت استعادة السجلّ، لكن حدث خطأ في: %1$s. يُرجى محاولة الاستعادة مرة أخرى.</string>
+    <string name="backup_restore_interrupted">انقطعت الاستعادة من الملف. يُرجى استعادة البيانات من الملف مرة أخرى.</string>
     <string name="backup_part_icons">الصور</string>
     <string name="backup_part_marks">البيانات الداخلية</string>
     <string name="backup_part_settings">الإعدادات</string>
@@ -710,6 +711,7 @@
     <string name="settings_reset_notice">تلف ملف الإعدادات، فأُعيدت الإعدادات إلى الوضع الافتراضي. سجلّك سليم. يُرجى مراجعة التذكيرات والبومودورو في الإعدادات.</string>
     <string name="pomodoro_noise_in_breaks">أثناء الاستراحات أيضًا</string>
     <string name="pomodoro_noise_yielded">توقفت الضوضاء لأن تطبيقًا آخر بدأ تشغيل الصوت.</string>
+    <string name="pomodoro_noise_unplugged">توقفت الضوضاء لأن سماعات الرأس انفصلت.</string>
     <string name="pomodoro_noise_resume">إعادة تشغيل الضوضاء</string>
     <string name="pomodoro_noise">الضوضاء أثناء التركيز</string>
     <string name="pomodoro_noise_help">تعمل الضوضاء أثناء جلسات التركيز (وأثناء الاستراحات أيضًا عند تحديد هذا الخيار)، وتتوقف عند الإيقاف المؤقت، حتى عندما يكون التطبيق مغلقًا. إذا بدأ تطبيق آخر تشغيل الصوت، تتوقف الضوضاء، ويمكن إعادة تشغيلها من شاشة البومودورو. يُضبط مستوى الصوت بأزرار الصوت في الهاتف. البيضاء تشبه الهسهسة، والوردية أنعم، والبنية همهمة عميقة؛ والزرقاء أكثر حدّة من البيضاء، والبنفسجية تكاد تصفر؛ والرمادية متوازنة، والخضراء في المنتصف كأصوات الغابة؛ والمطر قطرات متفرقة، والرياح هبّات متقطعة.</string>
@@ -725,7 +727,7 @@
     <string name="pomodoro_noise_wind">رياح</string>
     <string name="pomodoro_section_focus_mode">وضع التركيز</string>
     <string name="pomodoro_strict_mode">الوضع الصارم</string>
-    <string name="pomodoro_strict_mode_help">التزام كامل: لا إيقاف مؤقت أثناء التركيز. عند الانتقال إلى تطبيق آخر، تتوفّر ١٠ ثوانٍ للعودة، وإلا تُلغى الجلسة. إطفاء الشاشة أو قفلها يُعدّ خروجًا أيضًا، لذلك تبقى الشاشة مضاءة أثناء التركيز.</string>
+    <string name="pomodoro_strict_mode_help">التزام كامل: لا إيقاف مؤقت أثناء التركيز. عند الانتقال إلى تطبيق آخر، تتوفّر ١٠ ثوانٍ للعودة، وإلا تُلغى الجلسة. إطفاء الشاشة أو قفلها يُعدّ خروجًا أيضًا، لذلك تبقى الشاشة مضاءة أثناء التركيز، وكذلك أثناء الاستراحة التي يبدأ بعدها التركيز تلقائيًا.</string>
     <string name="pomodoro_strict_warning_title">العودة إلى التركيز!</string>
     <string name="pomodoro_strict_warning_text">الوضع الصارم: ستُلغى الجلسة خلال %1$d ث</string>
     <string name="pomodoro_strict_cancelled_title">أُلغيت الجلسة</string>

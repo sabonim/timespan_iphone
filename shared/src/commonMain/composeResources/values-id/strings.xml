@@ -514,6 +514,7 @@
         <item quantity="other">%1$d catatan memiliki zona waktu yang tidak dikenal ponsel ini — zona waktu ponsel yang digunakan.</item>
     </plurals>
     <string name="backup_restored_partial">Riwayat dipulihkan, tetapi bagian ini gagal: %1$s. Coba pulihkan lagi.</string>
+    <string name="backup_restore_interrupted">Pemulihan dari file terhenti. Pulihkan lagi data dari file.</string>
     <string name="backup_part_icons">gambar</string>
     <string name="backup_part_marks">data internal</string>
     <string name="backup_part_settings">setelan</string>
@@ -666,6 +667,7 @@
     <string name="settings_reset_notice">File pengaturan rusak, jadi pengaturan dikembalikan ke bawaan. Riwayat Anda aman. Periksa pengingat dan pomodoro di Pengaturan.</string>
     <string name="pomodoro_noise_in_breaks">Juga saat istirahat</string>
     <string name="pomodoro_noise_yielded">Derau berhenti karena aplikasi lain mulai memutar suara.</string>
+    <string name="pomodoro_noise_unplugged">Derau berhenti karena headphone terputus.</string>
     <string name="pomodoro_noise_resume">Nyalakan lagi derau</string>
     <string name="pomodoro_noise">Derau saat fokus</string>
     <string name="pomodoro_noise_help">Derau diputar selama sesi fokus (dan juga saat istirahat, jika opsi itu dicentang) dan ikut berhenti saat Anda menjeda, bahkan saat aplikasi ditutup. Jika aplikasi lain mulai memutar suara, derau berhenti; nyalakan lagi dari layar pomodoro. Atur volume dengan tombol volume ponsel. Putih berdesis, merah muda lebih lembut, cokelat berdengung dalam; biru lebih tajam dari putih, ungu hampir seperti siulan; abu-abu terdengar rata; hijau di tengah-tengah, seperti hutan; hujan berupa tetesan jarang; angin datang berembus-embus.</string>
@@ -681,7 +683,7 @@
     <string name="pomodoro_noise_wind">Angin</string>
     <string name="pomodoro_section_focus_mode">Mode fokus</string>
     <string name="pomodoro_strict_mode">Mode ketat</string>
-    <string name="pomodoro_strict_mode_help">Komitmen penuh: tidak bisa menjeda selama fokus. Jika pindah ke aplikasi lain, Anda punya 10 detik untuk kembali — kalau tidak, sesi dibatalkan. Mematikan atau mengunci layar juga dihitung keluar, jadi layar tetap menyala selama fokus.</string>
+    <string name="pomodoro_strict_mode_help">Komitmen penuh: tidak bisa menjeda selama fokus. Jika pindah ke aplikasi lain, Anda punya 10 detik untuk kembali — kalau tidak, sesi dibatalkan. Mematikan atau mengunci layar juga dihitung keluar, jadi layar tetap menyala selama fokus, juga saat istirahat jika fokus berikutnya dimulai sendiri.</string>
     <string name="pomodoro_strict_warning_title">Kembali fokus</string>
     <string name="pomodoro_strict_warning_text">Mode ketat: sesi akan dibatalkan dalam %1$ddtk</string>
     <string name="pomodoro_strict_cancelled_title">Sesi dibatalkan</string>

@@ -535,6 +535,7 @@
         <item quantity="other">%1$d bản ghi có múi giờ mà điện thoại này không nhận ra — sẽ dùng múi giờ của điện thoại.</item>
     </plurals>
     <string name="backup_restored_partial">Đã khôi phục lịch sử, nhưng có lỗi ở phần %1$s. Hãy thử khôi phục lại.</string>
+    <string name="backup_restore_interrupted">Việc khôi phục từ tệp đã bị gián đoạn. Hãy khôi phục lại dữ liệu từ tệp.</string>
     <string name="backup_part_icons">hình ảnh</string>
     <string name="backup_part_marks">dữ liệu nội bộ</string>
     <string name="backup_part_settings">cài đặt</string>
@@ -693,6 +694,7 @@
     <string name="settings_reset_notice">Tệp cài đặt bị hỏng nên cài đặt đã được đặt lại về mặc định. Lịch sử của bạn vẫn an toàn. Hãy kiểm tra lời nhắc và pomodoro trong Cài đặt.</string>
     <string name="pomodoro_noise_in_breaks">Cả trong giờ nghỉ</string>
     <string name="pomodoro_noise_yielded">Tiếng ồn đã dừng vì một ứng dụng khác bắt đầu phát âm thanh.</string>
+    <string name="pomodoro_noise_unplugged">Tiếng ồn đã dừng vì tai nghe bị ngắt kết nối.</string>
     <string name="pomodoro_noise_resume">Bật lại tiếng ồn</string>
     <string name="pomodoro_noise">Tiếng ồn khi tập trung</string>
     <string name="pomodoro_noise_help">Tiếng ồn phát trong các phiên tập trung (và cả giờ nghỉ, nếu bạn đánh dấu ô đó), tạm dừng khi bạn tạm dừng, kể cả khi ứng dụng đã đóng. Nếu ứng dụng khác bắt đầu phát âm thanh, tiếng ồn sẽ dừng; bạn có thể bật lại trên màn hình Pomodoro. Chỉnh âm lượng bằng nút âm lượng của điện thoại. Trắng nghe như tiếng xì, hồng êm hơn, nâu là tiếng ù trầm; xanh dương trong hơn trắng, tím gần như tiếng huýt; xám nghe đều; xanh lá ở giữa, như tiếng rừng; mưa là những giọt thưa; gió thổi từng cơn.</string>
@@ -708,7 +710,7 @@
     <string name="pomodoro_noise_wind">Gió</string>
     <string name="pomodoro_section_focus_mode">Chế độ tập trung</string>
     <string name="pomodoro_strict_mode">Chế độ nghiêm ngặt</string>
-    <string name="pomodoro_strict_mode_help">Dốc toàn lực: không thể tạm dừng khi đang tập trung. Nếu bạn chuyển sang ứng dụng khác, bạn có 10\u00A0giây để quay lại, nếu không phiên sẽ bị hủy. Tắt hoặc khóa màn hình cũng tính là rời đi, nên màn hình luôn sáng khi đang tập trung.</string>
+    <string name="pomodoro_strict_mode_help">Dốc toàn lực: không thể tạm dừng khi đang tập trung. Nếu bạn chuyển sang ứng dụng khác, bạn có 10\u00A0giây để quay lại, nếu không phiên sẽ bị hủy. Tắt hoặc khóa màn hình cũng tính là rời đi, nên màn hình luôn sáng khi đang tập trung và cả trong giờ nghỉ nếu phiên tập trung tiếp theo tự bắt đầu.</string>
     <string name="pomodoro_strict_warning_title">Quay lại tập trung nào</string>
     <string name="pomodoro_strict_warning_text">Chế độ nghiêm ngặt: phiên sẽ bị hủy sau %1$d\u00A0giây</string>
     <string name="pomodoro_strict_cancelled_title">Đã hủy phiên</string>

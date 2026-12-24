@@ -553,6 +553,7 @@
         <item quantity="other">%1$d records have a time zone this phone does not know — the phone's zone is used.</item>
     </plurals>
     <string name="backup_restored_partial">History restored, but this failed: %1$s. Try restoring again.</string>
+    <string name="backup_restore_interrupted">Restoring from the file was interrupted. Please restore from the file again.</string>
     <string name="backup_part_icons">pictures</string>
     <string name="backup_part_marks">internal data</string>
     <string name="backup_part_settings">settings</string>
@@ -706,6 +707,7 @@
     <string name="settings_reset_notice">The settings file was damaged, so settings were reset to defaults. Your history is safe. Please check reminders and pomodoro in Settings.</string>
     <string name="pomodoro_noise_in_breaks">During breaks too</string>
     <string name="pomodoro_noise_yielded">The noise stopped because another app started playing sound.</string>
+    <string name="pomodoro_noise_unplugged">The noise stopped because the headphones were disconnected.</string>
     <string name="pomodoro_noise_resume">Turn noise back on</string>
     <string name="pomodoro_noise">Noise during focus</string>
     <string name="pomodoro_noise_help">The noise plays during focus sessions (and during breaks too, if you tick that box) and pauses when you pause, even when the app is closed. If another app starts playing sound, the noise stops; turn it back on from the pomodoro screen. Change the volume with the phone's volume buttons. White hisses, pink is softer, brown is a deep hum; blue is brighter than white, violet almost whistles; grey sounds even; green is the middle, like a forest; rain has sparse drops; wind comes in gusts.</string>
@@ -721,7 +723,7 @@
     <string name="pomodoro_noise_wind">Wind</string>
     <string name="pomodoro_section_focus_mode">Focus mode</string>
     <string name="pomodoro_strict_mode">Strict mode</string>
-    <string name="pomodoro_strict_mode_help">Full commitment: no pausing during focus. If you switch to another app, you have 10 seconds to come back, otherwise the session is cancelled. Turning off or locking the screen counts as leaving too, so the screen stays on during focus.</string>
+    <string name="pomodoro_strict_mode_help">Full commitment: no pausing during focus. If you switch to another app, you have 10 seconds to come back, otherwise the session is cancelled. Turning off or locking the screen counts as leaving too, so the screen stays on during focus – and during a break when the next focus starts by itself.</string>
     <string name="pomodoro_strict_warning_title">Come back to focus</string>
     <string name="pomodoro_strict_warning_text">Strict mode: the session will be cancelled in %1$d s</string>
     <string name="pomodoro_strict_cancelled_title">Session cancelled</string>

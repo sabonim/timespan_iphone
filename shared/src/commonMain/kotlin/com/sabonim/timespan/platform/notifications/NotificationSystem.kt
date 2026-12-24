@@ -54,6 +54,9 @@ interface NotificationSystem {
     /** Показать сейчас, не трогая поставленные заранее; с тем же id — вместо прежнего. */
     suspend fun showNow(item: ScheduledNotification)
 
+    /** Имена уже пришедших уведомлений, которые ещё в списке. */
+    suspend fun delivered(): List<String>
+
     /** Убрать из списка уведомлений уже пришедшие, для [id] которых [remove] — true. */
     suspend fun removeDelivered(remove: (String) -> Boolean)
 }
@@ -65,6 +68,7 @@ object NoNotifications : NotificationSystem {
     override suspend fun openSettings() = false
     override suspend fun replacePending(list: List<ScheduledNotification>) = Unit
     override suspend fun showNow(item: ScheduledNotification) = Unit
+    override suspend fun delivered() = emptyList<String>()
     override suspend fun removeDelivered(remove: (String) -> Boolean) = Unit
 }
 
@@ -103,6 +107,12 @@ object NotificationIds {
     fun phaseEnd(segmentId: Long, index: Int) = "$POMODORO$segmentId.$index"
 
     fun isPhaseEnd(id: String) = id.startsWith(POMODORO)
+
+    /** Порядок уведомлений о фазах по времени: номера отрезков растут, в цепочке растёт номер события. */
+    val PHASE_ORDER: Comparator<String> = compareBy(
+        { it.removePrefix(POMODORO).substringBefore('.').toLongOrNull() ?: 0 },
+        { it.substringAfterLast('.').toIntOrNull() ?: 0 },
+    )
 
     fun isStrict(id: String) = id.startsWith(STRICT)
 

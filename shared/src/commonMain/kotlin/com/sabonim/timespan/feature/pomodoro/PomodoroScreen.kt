@@ -1,5 +1,6 @@
 package com.sabonim.timespan.feature.pomodoro
 
+import com.sabonim.timespan.platform.noise.NoiseSilence
 import com.sabonim.timespan.resources.*
 import org.jetbrains.compose.resources.*
 import kotlin.time.Duration
@@ -225,8 +226,9 @@ private fun Key(icon: DrawableResource, label: StringResource, onClick: () -> Un
 /** Просьбы, если нужны: вернуть шум, включить уведомления. */
 @Composable
 private fun Hints(state: PomodoroUiState, actions: PomodoroActions) {
-    if (state.noiseYielded) {
-        Hint(stringResource(Res.string.pomodoro_noise_yielded), stringResource(Res.string.pomodoro_noise_resume), actions.onResumeNoise)
+    state.noiseSilence?.let { silence ->
+        val why = if (silence == NoiseSilence.UNPLUGGED) Res.string.pomodoro_noise_unplugged else Res.string.pomodoro_noise_yielded
+        Hint(stringResource(why), stringResource(Res.string.pomodoro_noise_resume), actions.onResumeNoise)
     }
     if (state.notificationsOff) {
         Hint(stringResource(Res.string.pomodoro_notifications_off_text), stringResource(Res.string.notifications_banner_enable), actions.onEnableNotifications)

@@ -99,7 +99,7 @@ class PomodoroPromptViewModelTest {
     }
 
     @Test
-    fun `strict focus keeps the screen on by itself - a break does not`() = runTest {
+    fun `strict focus keeps the screen on - a break only when the next focus starts by itself`() = runTest {
         env.settings.setPomodoroSwitch(PomodoroSwitch.STRICT_MODE, true)
         env.pomodoro.start()
         assertTrue(awaitReal { vm.state.first { it.keepScreenOn } }.keepScreenOn)
@@ -107,5 +107,7 @@ class PomodoroPromptViewModelTest {
         env.clock.advance(25.minutes)
         env.pomodoro.start()
         awaitReal { vm.state.first { !it.keepScreenOn } }
+        env.settings.setPomodoroSwitch(PomodoroSwitch.AUTO_START_FOCUS, true)
+        awaitReal { vm.state.first { it.keepScreenOn } }
     }
 }

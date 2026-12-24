@@ -516,6 +516,7 @@
         <item quantity="other">%1$d件の記録に、このスマートフォンが認識できないタイムゾーンがあるため、スマートフォンのタイムゾーンを使用します。</item>
     </plurals>
     <string name="backup_restored_partial">履歴は復元しましたが、一部（%1$s）を復元できませんでした。もう一度復元してください。</string>
+    <string name="backup_restore_interrupted">ファイルからの復元が中断されました。もう一度ファイルから復元してください。</string>
     <string name="backup_part_icons">画像</string>
     <string name="backup_part_marks">内部データ</string>
     <string name="backup_part_settings">設定</string>
@@ -674,6 +675,7 @@
     <string name="settings_reset_notice">設定ファイルが破損していたため、設定を初期状態に戻しました。履歴は無事です。設定でリマインダーとポモドーロを確認してください。</string>
     <string name="pomodoro_noise_in_breaks">休憩中も再生</string>
     <string name="pomodoro_noise_yielded">別のアプリが音声の再生を始めたため、ノイズを停止しました。</string>
+    <string name="pomodoro_noise_unplugged">ヘッドホンの接続が切れたため、ノイズを停止しました。</string>
     <string name="pomodoro_noise_resume">ノイズを再開</string>
     <string name="pomodoro_noise">集中中のノイズ</string>
     <string name="pomodoro_noise_help">ノイズは集中中に再生され（チェックを入れると休憩中も）、一時停止すると止まります。アプリを閉じていても同じです。別のアプリが音声の再生を始めるとノイズは止まるので、ポモドーロの画面から再開してください。音量はスマートフォンの音量ボタンで調整します。ホワイトは「サー」という音、ピンクはそれより柔らかく、ブラウンは低いうなり。ブルーはホワイトより明るく、バイオレットは口笛に近い音。グレーは均一に聞こえ、グリーンは森のような中音域。雨はまばらな雨粒、風は吹いては止む音です。</string>
@@ -689,7 +691,7 @@
     <string name="pomodoro_noise_wind">風</string>
     <string name="pomodoro_section_focus_mode">集中モード</string>
     <string name="pomodoro_strict_mode">厳格モード</string>
-    <string name="pomodoro_strict_mode_help">本気で集中するためのモードです。集中中は一時停止できません。別のアプリに切り替えた場合、10秒以内に戻らないとセッションは中止されます。画面を消したりロックしたりするのもアプリを離れたとみなされるため、集中中は画面が自動で消えません。</string>
+    <string name="pomodoro_strict_mode_help">本気で集中するためのモードです。集中中は一時停止できません。別のアプリに切り替えた場合、10秒以内に戻らないとセッションは中止されます。画面を消したりロックしたりするのもアプリを離れたとみなされるため、集中中と、次の集中が自動で始まる休憩中は、画面が自動で消えません。</string>
     <string name="pomodoro_strict_warning_title">集中に戻りましょう</string>
     <string name="pomodoro_strict_warning_text">厳格モード：あと%1$d秒でセッションが中止されます</string>
     <string name="pomodoro_strict_cancelled_title">セッションが中止されました</string>

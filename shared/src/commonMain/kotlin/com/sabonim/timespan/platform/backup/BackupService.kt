@@ -15,6 +15,7 @@ import com.sabonim.timespan.data.backup.BackupRepository
 import com.sabonim.timespan.data.backup.Export
 import com.sabonim.timespan.data.backup.RestoreReport
 import com.sabonim.timespan.data.files.systemFileSystem
+import com.sabonim.timespan.data.settings.NotificationStateRepository
 import com.sabonim.timespan.domain.tracking.TrackingService
 import com.sabonim.timespan.platform.sync.BackgroundTime
 import com.sabonim.timespan.platform.sync.SystemSync
@@ -54,6 +55,7 @@ class BackupService(
     /** Своя папка для готового файла: перед каждым сохранением очищается. */
     private val outDir: Path,
     private val repository: BackupRepository,
+    private val state: NotificationStateRepository,
     private val tracking: TrackingService,
     private val sync: SystemSync,
     private val messages: UserMessages,
@@ -162,14 +164,17 @@ class BackupService(
             messages.reportError(Res.string.error_backup_unreadable, e)
             return
         }
+        markUnfinished(true)
         val report = try {
             repository.restore(prepared)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            markUnfinished(false)
             messages.reportError(Res.string.error_backup_restore_failed, e)
             return
         }
+        sync.historyReplaced()
         val failed = report.failed.toMutableSet()
         // Логический день — по границе дня из восстановленных настроек (одно правило — DayAssigner)
         try {
@@ -196,8 +201,19 @@ class BackupService(
             Log.w(TAG, "language not restored", e)
             failed += RestoreReport.Step.LANGUAGE
         }
+        markUnfinished(false)
         sync.syncNowReporting()
         tell(report.copy(failed = failed))
+    }
+
+    /** Приложение могут закрыть посреди восстановления — тогда об этом скажет следующий запуск (AppContainer). */
+    private suspend fun markUnfinished(unfinished: Boolean) {
+        try {
+            state.setRestoreUnfinished(unfinished)
+        } catch (e: IOException) {
+            // Отметка — только для сообщения, восстановлению не мешает
+            Log.w(TAG, "restore mark not written", e)
+        }
     }
 
     /** Не больше [MAX_BYTES]: выбрали по ошибке видео — отказ, а не нехватка памяти и падение. */

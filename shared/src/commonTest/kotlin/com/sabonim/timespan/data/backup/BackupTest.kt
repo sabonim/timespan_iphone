@@ -241,6 +241,17 @@ class BackupTest {
     }
 
     @Test
+    fun `restored a week later - a phase that waited for a tap does not come back`() = runTest {
+        env.pomodoro.start()
+        env.clock.advance(25.minutes)
+        assertTrue(env.pomodoro.current() is PomodoroState.Awaiting)
+        val file = roundTrip()
+        env.clock.advance(7.days)
+        restore(file)
+        assertEquals(PomodoroState.Idle, env.pomodoro.current())
+    }
+
+    @Test
     fun `a time zone this phone does not know - the phone's zone - and the person is told`() = runTest {
         val good = roundTrip()
         val report = restore(good.copy(sessions = good.sessions.map { it.copy(zoneId = "Mars/Olympus") }))

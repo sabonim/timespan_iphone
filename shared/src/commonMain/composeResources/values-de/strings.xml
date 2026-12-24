@@ -524,6 +524,7 @@
         <item quantity="other">%1$d Einträge haben eine Zeitzone, die dieses Smartphone nicht kennt – stattdessen wird die Zeitzone des Smartphones verwendet.</item>
     </plurals>
     <string name="backup_restored_partial">Der Verlauf wurde wiederhergestellt, Folgendes ist jedoch fehlgeschlagen: %1$s. Versuchen Sie die Wiederherstellung noch einmal.</string>
+    <string name="backup_restore_interrupted">Die Wiederherstellung aus der Datei wurde unterbrochen. Bitte stellen Sie die Daten noch einmal aus der Datei wieder her.</string>
     <string name="backup_part_icons">Bilder</string>
     <string name="backup_part_marks">interne Daten</string>
     <string name="backup_part_settings">Einstellungen</string>
@@ -678,6 +679,7 @@
     <string name="settings_reset_notice">Die Einstellungsdatei war beschädigt, daher wurden die Einstellungen zurückgesetzt. Ihr Verlauf ist sicher. Bitte prüfen Sie Erinnerungen und Pomodoro in den Einstellungen.</string>
     <string name="pomodoro_noise_in_breaks">Auch in Pausen</string>
     <string name="pomodoro_noise_yielded">Das Rauschen wurde gestoppt, weil eine andere App Ton abspielt.</string>
+    <string name="pomodoro_noise_unplugged">Das Rauschen wurde gestoppt, weil die Kopfhörer getrennt wurden.</string>
     <string name="pomodoro_noise_resume">Rauschen wieder einschalten</string>
     <string name="pomodoro_noise">Rauschen beim Fokus</string>
     <string name="pomodoro_noise_help">Das Rauschen läuft während der Fokuszeit (und auch in den Pausen, wenn Sie das Häkchen setzen) und pausiert mit Ihnen – auch bei geschlossener App. Spielt eine andere App Ton ab, stoppt das Rauschen; einschalten können Sie es wieder auf dem Pomodoro-Bildschirm. Die Lautstärke regeln Sie mit den Lautstärketasten des Smartphones. Weiß zischt, Rosa ist weicher, Braun ein tiefes Brummen; Blau ist heller als Weiß, Violett pfeift fast; Grau klingt gleichmäßig; Grün liegt in der Mitte, wie ein Wald; Regen hat vereinzelte Tropfen; Wind kommt in Böen.</string>
@@ -693,7 +695,7 @@
     <string name="pomodoro_noise_wind">Wind</string>
     <string name="pomodoro_section_focus_mode">Fokusmodus</string>
     <string name="pomodoro_strict_mode">Strenger Modus</string>
-    <string name="pomodoro_strict_mode_help">Volle Konzentration: Während der Fokuszeit lässt sich der Timer nicht pausieren. Wechseln Sie zu einer anderen App, haben Sie 10\u00A0Sekunden, um zurückzukehren – sonst wird die Einheit abgebrochen. Den Bildschirm auszuschalten oder zu sperren zählt auch als Verlassen, deshalb bleibt er während der Fokuszeit an.</string>
+    <string name="pomodoro_strict_mode_help">Volle Konzentration: Während der Fokuszeit lässt sich der Timer nicht pausieren. Wechseln Sie zu einer anderen App, haben Sie 10\u00A0Sekunden, um zurückzukehren – sonst wird die Einheit abgebrochen. Den Bildschirm auszuschalten oder zu sperren zählt auch als Verlassen, deshalb bleibt er während der Fokuszeit an – ebenso in einer Pause, nach der die Fokuszeit von selbst beginnt.</string>
     <string name="pomodoro_strict_warning_title">Zurück zum Fokus</string>
     <string name="pomodoro_strict_warning_text">Strenger Modus: Die Einheit wird in %1$d\u00A0s abgebrochen</string>
     <string name="pomodoro_strict_cancelled_title">Einheit abgebrochen</string>

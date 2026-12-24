@@ -23,6 +23,7 @@ import com.sabonim.timespan.platform.audio.PomodoroMelody
 import com.sabonim.timespan.resources.Res
 import com.sabonim.timespan.resources.backup_note_sounds_and_noise
 import com.sabonim.timespan.resources.backup_not_backup
+import com.sabonim.timespan.resources.backup_restore_interrupted
 import com.sabonim.timespan.resources.backup_restored
 import com.sabonim.timespan.resources.backup_restored_notes
 import com.sabonim.timespan.resources.backup_saved
@@ -94,6 +95,7 @@ class BackupServiceTest {
         app.backup.restore(copy)
         assertEquals(Res.string.backup_restored, told().text)
         assertEquals(before, rows())
+        assertFalse(app.notificationState.takeRestoreUnfinished(), "finished")
         assertFalse(fs.exists(copy))
         awaitReal { while (fs.exists(saved.path)) kotlinx.coroutines.delay(10) }
         awaitReal { app.backup.busy.first { !it } }
@@ -101,6 +103,14 @@ class BackupServiceTest {
         app.backup.restore(picked("""{"hello":1}"""))
         assertEquals(Res.string.backup_not_backup, told().text)
         assertEquals(before, rows())
+    }
+
+    @Test
+    fun `the app was killed in the middle of restoring - the next start says so once`() = runTest {
+        app.notificationState.setRestoreUnfinished(true)
+        app.start()
+        assertEquals(Res.string.backup_restore_interrupted, told().text)
+        assertFalse(app.notificationState.takeRestoreUnfinished())
     }
 
     @Test

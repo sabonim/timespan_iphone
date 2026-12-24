@@ -97,7 +97,7 @@ enum class PomodoroMelody(val key: String, val title: StringResource) {
 
 /** Звук телефона (на iPhone — AVFAudio, iosMain). Что и когда играть, решают [NoiseController] и PomodoroAlerts. */
 interface PhoneAudio {
-    /** Короткий сигнал при открытом приложении; громкость и беззвучный режим — как у телефона. */
+    /** Короткий сигнал при открытом приложении; громкость и беззвучный режим — как у телефона. Шум на это время смолкает. */
     suspend fun playMelody(melody: PomodoroMelody)
 
     suspend fun vibrate()
@@ -105,8 +105,12 @@ interface PhoneAudio {
     /** Играть файл [path] по кругу вместо прежнего. Файл не звук — [SoundUnreadable], система не дала играть — [SoundRefused]. */
     suspend fun loop(path: Path, volume: Float)
 
+    /** Продолжить прерванный шум с того же места; false — продолжать нечего. Не дали играть — [SoundRefused]. */
+    suspend fun resumeLoop(volume: Float): Boolean
+
     suspend fun setLoopVolume(volume: Float)
 
+    /** Шум играет или ждёт, пока доиграет мелодия. */
     suspend fun isLooping(): Boolean
 
     suspend fun stopLoop()
@@ -127,6 +131,9 @@ class SoundRefused(val code: String) : Exception("sound refused: $code")
 interface AudioInterruptions {
     fun interrupted()
 
+    /** Отключились наушники или колонка. */
+    fun unplugged()
+
     /** Приложение усыпляли, и звук погас вместе с ним; чужого звука не было. */
     fun wokenUp()
 
@@ -139,6 +146,7 @@ object NoAudio : PhoneAudio {
     override suspend fun playMelody(melody: PomodoroMelody) = Unit
     override suspend fun vibrate() = Unit
     override suspend fun loop(path: Path, volume: Float) = Unit
+    override suspend fun resumeLoop(volume: Float) = false
     override suspend fun setLoopVolume(volume: Float) = Unit
     override suspend fun isLooping() = false
     override suspend fun stopLoop() = Unit

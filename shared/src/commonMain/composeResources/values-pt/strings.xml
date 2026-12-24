@@ -534,6 +534,7 @@
         <item quantity="other">%1$d registros têm um fuso horário que este telefone não conhece — é usado o fuso do telefone.</item>
     </plurals>
     <string name="backup_restored_partial">O histórico foi restaurado, mas isto falhou: %1$s. Tente restaurar de novo.</string>
+    <string name="backup_restore_interrupted">A restauração do arquivo foi interrompida. Restaure os dados do arquivo de novo.</string>
     <string name="backup_part_icons">imagens</string>
     <string name="backup_part_marks">dados internos</string>
     <string name="backup_part_settings">ajustes</string>
@@ -688,6 +689,7 @@
     <string name="settings_reset_notice">O arquivo de configurações estava danificado, então as configurações voltaram ao padrão. Seu histórico está seguro. Confira os lembretes e o pomodoro em Configurações.</string>
     <string name="pomodoro_noise_in_breaks">Também nas pausas</string>
     <string name="pomodoro_noise_yielded">O ruído parou porque outro app começou a tocar som.</string>
+    <string name="pomodoro_noise_unplugged">O ruído parou porque os fones de ouvido foram desconectados.</string>
     <string name="pomodoro_noise_resume">Ligar o ruído de novo</string>
     <string name="pomodoro_noise">Ruído durante o foco</string>
     <string name="pomodoro_noise_help">O ruído toca durante as sessões de foco (e também nas pausas, se você marcar essa opção) e pausa quando você pausa, mesmo com o app fechado. Se outro app começar a tocar som, o ruído para; ligue de novo na tela do pomodoro. Ajuste o volume com os botões de volume do telefone. O branco chia, o rosa é mais suave, o marrom é um zumbido grave; o azul é mais agudo que o branco, o violeta quase assobia; o cinza soa uniforme; o verde fica no meio, como uma floresta; a chuva tem gotas espaçadas; o vento vem em rajadas.</string>
@@ -703,7 +705,7 @@
     <string name="pomodoro_noise_wind">Vento</string>
     <string name="pomodoro_section_focus_mode">Modo foco</string>
     <string name="pomodoro_strict_mode">Modo rigoroso</string>
-    <string name="pomodoro_strict_mode_help">Compromisso total: sem pausas durante o foco. Se você mudar para outro app, tem 10 segundos para voltar, senão a sessão é cancelada. Desligar ou bloquear a tela também conta como sair, por isso a tela fica ligada durante o foco.</string>
+    <string name="pomodoro_strict_mode_help">Compromisso total: sem pausas durante o foco. Se você mudar para outro app, tem 10 segundos para voltar, senão a sessão é cancelada. Desligar ou bloquear a tela também conta como sair, por isso a tela fica ligada durante o foco e também na pausa depois da qual o foco começa sozinho.</string>
     <string name="pomodoro_strict_warning_title">Volte ao foco</string>
     <string name="pomodoro_strict_warning_text">Modo rigoroso: a sessão será cancelada em %1$d\u00A0s</string>
     <string name="pomodoro_strict_cancelled_title">Sessão cancelada</string>

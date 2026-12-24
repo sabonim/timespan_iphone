@@ -534,6 +534,7 @@
         <item quantity="other">%1$d entrées ont un fuseau horaire inconnu de ce téléphone\u00A0: celui du téléphone est utilisé.</item>
     </plurals>
     <string name="backup_restored_partial">Historique restauré, mais un élément a échoué\u00A0: %1$s. Relancez la restauration.</string>
+    <string name="backup_restore_interrupted">La restauration depuis le fichier a été interrompue. Veuillez restaurer à nouveau les données depuis le fichier.</string>
     <string name="backup_part_icons">images</string>
     <string name="backup_part_marks">données internes</string>
     <string name="backup_part_settings">réglages</string>
@@ -681,6 +682,7 @@
     <string name="settings_reset_notice">Le fichier des réglages était endommagé : les réglages ont été réinitialisés. Votre historique est intact. Vérifiez les rappels et le pomodoro dans les Réglages.</string>
     <string name="pomodoro_noise_in_breaks">Pendant les pauses aussi</string>
     <string name="pomodoro_noise_yielded">Le bruit s’est arrêté, car une autre application diffuse du son.</string>
+    <string name="pomodoro_noise_unplugged">Le bruit s’est arrêté, car les écouteurs ont été déconnectés.</string>
     <string name="pomodoro_noise_resume">Relancer le bruit</string>
     <string name="pomodoro_noise">Bruit pendant la concentration</string>
     <string name="pomodoro_noise_help">Le bruit est diffusé pendant les sessions de concentration (et aussi pendant les pauses, si vous cochez la case) et se met en pause avec vous, même quand l’application est fermée. Si une autre application diffuse du son, le bruit s’arrête\u00A0; relancez-le depuis l’écran du pomodoro. Réglez le volume avec les boutons du téléphone. Le blanc chuinte, le rose est plus doux, le brun est un grondement grave\u00A0; le bleu est plus clair que le blanc, le violet siffle presque\u00A0; le gris est régulier\u00A0; le vert, entre les deux, rappelle la forêt\u00A0; la pluie tombe en gouttes éparses\u00A0; le vent souffle en rafales.</string>
@@ -696,7 +698,7 @@
     <string name="pomodoro_noise_wind">Vent</string>
     <string name="pomodoro_section_focus_mode">Mode concentration</string>
     <string name="pomodoro_strict_mode">Mode strict</string>
-    <string name="pomodoro_strict_mode_help">Engagement total\u00A0: pas de pause pendant la concentration. Si vous passez à une autre application, vous avez 10\u00A0secondes pour revenir, sinon la session est annulée. Éteindre ou verrouiller l’écran compte aussi comme une sortie\u00A0: l’écran reste donc allumé pendant la concentration.</string>
+    <string name="pomodoro_strict_mode_help">Engagement total\u00A0: pas de pause pendant la concentration. Si vous passez à une autre application, vous avez 10\u00A0secondes pour revenir, sinon la session est annulée. Éteindre ou verrouiller l’écran compte aussi comme une sortie\u00A0: l’écran reste donc allumé pendant la concentration, ainsi que pendant une pause après laquelle la concentration démarre toute seule.</string>
     <string name="pomodoro_strict_warning_title">Revenez vous concentrer</string>
     <string name="pomodoro_strict_warning_text">Mode strict\u00A0: la session sera annulée dans %1$d\u00A0s</string>
     <string name="pomodoro_strict_cancelled_title">Session annulée</string>

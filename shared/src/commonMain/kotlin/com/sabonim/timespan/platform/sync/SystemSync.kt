@@ -41,6 +41,7 @@ import com.sabonim.timespan.resources.error_pomodoro_failed
 import com.sabonim.timespan.resources.pomodoro_strict_cancelled_text
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
@@ -49,6 +50,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlin.concurrent.Volatile
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -99,6 +101,32 @@ class SystemSync(
     /** Ждёт ближайшей смены фазы, пока процесс жив (на экране или играет шум). */
     private var ticker: Job? = null
 
+    /** Человек ушёл с экрана (не на «свой экран»), а синхронизация этого ещё не записала. */
+    @Volatile
+    private var leftAt: Instant? = null
+
+    init {
+        foreground.onHidden = ::hidden
+    }
+
+    /**
+     * Ушли с экрана: момент ухода — сразу, а не когда дойдёт очередь, и просьба не усыплять, пока уход не
+     * записан и уведомления не поставлены. «Зовите до начала работы, не ждите ухода в фон» —
+     * developer.apple.com/documentation/uikit/extending-your-app-s-background-execution-time (прочитано
+     * 24.12.2026); раньше ON_STOP звать незачем, поэтому — прямо в нём, без перехода на другой поток.
+     */
+    private fun hidden() {
+        if (!foreground.ownScreen.value) leftAt = clock.instant()
+        scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            val release = background.hold()
+            try {
+                syncNowReporting()
+            } finally {
+                release()
+            }
+        }
+    }
+
     /**
      * Наблюдатель: смена сессии, активностей, настроек, состояния напоминаний, языка, выход
      * приложения на экран (там же iOS даёт запустить живой таймер заново) и включение уведомлений.
@@ -146,6 +174,9 @@ class SystemSync(
         applyAll(now)
     }
 
+    /** История заменена файлом: у пришедших уведомлений кнопки прежних дел — нажатие включило бы не то дело. */
+    suspend fun historyReplaced() = mutex.withLock { notifications.removeDelivered { true } }
+
     private suspend fun input(now: Instant): NotificationInput {
         val today = now.toDate(clock.zone)
         return NotificationInput(
@@ -177,7 +208,7 @@ class SystemSync(
         cleanDelivered(input.current, plan, phase?.state)
         if (phase != null) {
             scheduleTick(phase, now)
-            noise.apply(NoiseRules.command(phase.state, phase.settings))
+            noise.apply(NoiseRules.command(phase.state, phase.settings), ongoing = phase.state != PomodoroState.Idle)
         }
     }
 
@@ -193,7 +224,11 @@ class SystemSync(
         val visible = foreground.visible.value
         // «Настройки», открытые самим приложением, — не уход; видимость ещё не известна — не пугаем
         val left = !visible && foreground.known.value && !foreground.ownScreen.value && pomodoroSettings[PomodoroSwitch.STRICT_MODE]
-        if (left && state.strictAwaySince() == null) state.setStrictAwaySince(now)
+        // Уход записывается, даже если уже вернулись: приложение могли усыпить раньше, чем он записался
+        val leftAt = this.leftAt
+        val away = leftAt?.takeIf { pomodoroSettings[PomodoroSwitch.STRICT_MODE] } ?: now.takeIf { left }
+        if (away != null && state.strictAwaySince() == null) state.setStrictAwaySince(away)
+        if (this.leftAt == leftAt) this.leftAt = null
         val current = try {
             // Сначала закрыть, потом забыть уход: иначе отменённый фокус ожил бы
             pomodoro.current()
@@ -322,7 +357,8 @@ class SystemSync(
     /**
      * Пришедшие, но устаревшие: напоминания о прошлых сессиях (и все — пока приложение на экране,
      * как на Android), «Новый день!», когда дело уже выбрано, помодоро — когда приложение открыли
-     * или помодоро кончилось. [phase] = null — помодоро не прочиталось, его не трогаем.
+     * или помодоро кончилось; в фоне из уведомлений о фазах остаётся последнее. [phase] = null —
+     * помодоро не прочиталось, его не трогаем.
      */
     private suspend fun cleanDelivered(current: CurrentSession?, plan: NotificationPlan, phase: PomodoroState?) {
         val visible = foreground.visible.value
@@ -330,10 +366,11 @@ class SystemSync(
         val keepSession = current?.session?.id.takeUnless { visible }
         val restful = current != null && (current.activity.isSleep || current.activity.isFreedom)
         val morningLive = plan.ongoing is OngoingContent.Morning || restful
+        val lastPhaseEnd = notifications.delivered().filter(NotificationIds::isPhaseEnd).maxWithOrNull(NotificationIds.PHASE_ORDER)
         notifications.removeDelivered { id ->
             (NotificationIds.isReminder(id) && NotificationIds.reminderSession(id) != keepSession) ||
                 (id == NotificationIds.MORNING && !morningLive) ||
-                (NotificationIds.isPhaseEnd(id) && (visible || phase == PomodoroState.Idle)) ||
+                (NotificationIds.isPhaseEnd(id) && (visible || phase == PomodoroState.Idle || id != lastPhaseEnd)) ||
                 (NotificationIds.isStrict(id) && visible) ||
                 (NotificationIds.isQuestion(id) && (visible || (phase != null && id != running?.let(NotificationIds::question))))
         }

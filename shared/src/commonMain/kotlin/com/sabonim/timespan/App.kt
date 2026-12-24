@@ -63,6 +63,13 @@ fun App(container: AppContainer) {
         onDispose { stopListening() }
     }
     val language by LanguageController.language.collectAsStateWithLifecycle()
+    // Сообщения — вне языка: смена языка пересоздаёт экран, и сообщение, пришедшее в этот миг, пропало бы.
+    // Слушаем с самого начала, ещё до загрузки настроек
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    ObserveEvents(container.messages.messages) { message ->
+        scope.launch { snackbar.showSnackbar(getString(message.text, *message.args.toTypedArray())) }
+    }
     // Язык меняется — весь экран перерисовывается на новом (Language.kt)
     LocalAppLocale.Provider(language.tag.ifEmpty { null }) {
         key(language) {
@@ -72,20 +79,14 @@ fun App(container: AppContainer) {
                 LocalIconsDir provides container.iconStore.dir,
                 LocalLayoutDirection provides appLayoutDirection(),
             ) {
-                Root(container)
+                Root(container, snackbar)
             }
         }
     }
 }
 
 @Composable
-private fun Root(container: AppContainer) {
-    val snackbar = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
-    // Слушаем сообщения с самого начала, ещё до загрузки настроек
-    ObserveEvents(container.messages.messages) { message ->
-        scope.launch { snackbar.showSnackbar(getString(message.text, *message.args.toTypedArray())) }
-    }
+private fun Root(container: AppContainer, snackbar: SnackbarHostState) {
     val stateFlow = remember(container) {
         combine(container.settings.settings, container.activities.observeHasAny()) { s, hasAny -> RootState(s.themeMode, hasAny) }
             // Не смогли прочитать БД — всё равно показываем приложение; сбой уже на экране

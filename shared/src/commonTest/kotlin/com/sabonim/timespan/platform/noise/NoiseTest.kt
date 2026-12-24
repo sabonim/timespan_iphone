@@ -83,18 +83,18 @@ class NoiseTest {
         val pink = NoiseRules.Command(PomodoroNoise.PINK, audible = true)
         controller.apply(pink)
         audio.takenAway()
-        assertTrue(controller.yielded.value)
+        assertEquals(NoiseSilence.OTHER_APP, controller.yielded.value)
         // Новая фаза чужой звук не перебивает
         controller.apply(pink.copy(audible = false))
         controller.apply(pink)
-        assertEquals(1, audio.loops.size)
+        assertFalse(audio.isLooping())
 
         controller.resume()
-        awaitReal { while (audio.loops.size < 2) kotlinx.coroutines.delay(5) }
-        assertFalse(controller.yielded.value)
+        awaitReal { while (!audio.isLooping()) kotlinx.coroutines.delay(5) }
+        assertNull(controller.yielded.value)
         audio.takenAway()
         controller.apply(null)
-        assertFalse(controller.yielded.value, "the pomodoro ended - nothing to turn back on")
+        assertNull(controller.yielded.value, "the pomodoro ended - nothing to turn back on")
     }
 
     @Test
@@ -109,7 +109,57 @@ class NoiseTest {
         controller.apply(rain)
         assertTrue(audio.isLooping())
         assertEquals(1f, audio.volume)
-        assertFalse(controller.yielded.value)
+        assertNull(controller.yielded.value)
+    }
+
+    @Test
+    fun `yielded - a pause does not forget it while the music plays - forgets when it is over`() = runTest {
+        val rain = NoiseRules.Command(PomodoroNoise.RAIN, audible = true)
+        controller.apply(rain)
+        audio.takenAway()
+        controller.apply(null, ongoing = true)
+        controller.apply(rain)
+        assertFalse(audio.isLooping(), "the music is not cut off")
+        assertEquals(NoiseSilence.OTHER_APP, controller.yielded.value)
+
+        controller.apply(null, ongoing = true)
+        audio.othersStopped()
+        controller.apply(rain)
+        assertTrue(audio.isLooping())
+    }
+
+    @Test
+    fun `headphones unplugged - quiet until asked - a new focus does not play aloud`() = runTest {
+        val rain = NoiseRules.Command(PomodoroNoise.RAIN, audible = true)
+        controller.apply(rain)
+        audio.unplug()
+        assertEquals(NoiseSilence.UNPLUGGED, controller.yielded.value)
+        controller.apply(rain.copy(audible = false))
+        controller.apply(rain)
+        audio.giveBack()
+        assertFalse(audio.isLooping())
+        controller.resume()
+        awaitReal { while (!audio.isLooping()) kotlinx.coroutines.delay(5) }
+    }
+
+    @Test
+    fun `after a call the recording goes on from the same place`() = runTest {
+        controller.apply(NoiseRules.Command(PomodoroNoise.RAIN, audible = true))
+        audio.takenAway()
+        audio.refusals = 1
+        audio.giveBack()
+        awaitReal { while (!audio.isLooping()) kotlinx.coroutines.delay(5) }
+        assertEquals(1, audio.loops.size, "not from the beginning")
+        assertEquals(1, audio.resumes)
+    }
+
+    @Test
+    fun `many syncs in a row do not burn the attempts`() = runTest {
+        audio.refusals = 2
+        repeat(5) { controller.apply(NoiseRules.Command(PomodoroNoise.RAIN, audible = true)) }
+        assertEquals(1, audio.refusals, "one try, the rest wait")
+        awaitReal { while (!audio.isLooping()) kotlinx.coroutines.delay(5) }
+        assertNull(withTimeoutOrNull(50) { messages.messages.first() })
     }
 
     @Test

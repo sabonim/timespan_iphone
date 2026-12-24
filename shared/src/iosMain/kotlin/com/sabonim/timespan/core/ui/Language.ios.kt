@@ -21,6 +21,9 @@ actual object LanguageStore {
             defaults.removeObjectForKey(LANG_KEY)
         } else {
             defaults.setObject(tag, CHOICE_KEY)
+            // Сразу, а не при перерисовке экрана ([LocalAppLocale.Provider]): уведомления берут тексты раньше,
+            // а в фоне экран не перерисовывается вовсе
+            defaults.setObject(arrayListOf(tag), LANG_KEY)
         }
     }
 }
