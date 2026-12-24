@@ -76,7 +76,7 @@ class PomodoroSettingsViewModel(
     fun setNoise(kind: PomodoroNoise) = launchReporting(messages, Res.string.error_save_failed) {
         settings.setPomodoroNoise(kind)
         // «Выкл» — не просьба о звуке: иначе шум на миг отнял бы звук у чужой музыки
-        if (kind != PomodoroNoise.OFF) noise.resume()
+        if (kind != PomodoroNoise.OFF) noise.chosen(kind, settings.current().pomodoro.noiseFile.takeIf { kind == PomodoroNoise.FILE })
     }
 
     fun setFace(face: PomodoroFace) = launchReporting(messages, Res.string.error_save_failed) { settings.setPomodoroFace(face) }
@@ -97,9 +97,9 @@ class PomodoroSettingsViewModel(
             noiseFiles.release(file)
             throw e
         }
-        previous?.takeIf { it != file }?.let { noiseFiles.release(it) }
         // Выбор файла — тоже просьба о звуке, как и выбор вида шума
-        noise.resume()
+        noise.chosen(PomodoroNoise.FILE, file)
+        previous?.takeIf { it != file }?.let { noiseFiles.release(it) }
     }
 
     /** Своя картинка помодоро из галереи: копия у приложения, прежняя своя — удаляется. */

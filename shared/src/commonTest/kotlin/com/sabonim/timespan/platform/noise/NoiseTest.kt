@@ -98,6 +98,45 @@ class NoiseTest {
     }
 
     @Test
+    fun `a video watched in the quiet break is over - the next focus sounds by itself`() = runTest {
+        val rain = NoiseRules.Command(PomodoroNoise.RAIN, audible = true)
+        controller.apply(rain)
+        controller.apply(rain.copy(audible = false))
+        audio.takenAway()
+        audio.othersStopped()
+        controller.apply(rain.copy(audible = false))
+        assertEquals(1, audio.loops.size, "the break is quiet anyway")
+        controller.apply(rain)
+        assertTrue(audio.isLooping())
+        assertEquals(1f, audio.volume)
+        assertFalse(controller.yielded.value)
+    }
+
+    @Test
+    fun `the system refused at first - tried again without a message`() = runTest {
+        audio.refusals = 2
+        controller.apply(NoiseRules.Command(PomodoroNoise.RAIN, audible = true))
+        assertFalse(audio.isLooping())
+        awaitReal { while (!audio.isLooping()) kotlinx.coroutines.delay(5) }
+        assertNull(withTimeoutOrNull(50) { messages.messages.first() })
+    }
+
+    @Test
+    fun `another own file is chosen - the deleted old one is not reported`() = runTest {
+        val old = NoiseRules.Command(PomodoroNoise.FILE, audible = true, file = "own-old.mp3")
+        foreground.setVisible(false)
+        controller.apply(old)
+        foreground.setVisible(true)
+        val picked = env.dir / "sea.mp3"
+        systemFileSystem.write(picked) { writeUtf8("sound") }
+        val name = files.keep(picked)
+        controller.chosen(PomodoroNoise.FILE, name)
+        controller.apply(old.copy(file = name))
+        assertTrue(audio.isLooping())
+        assertNull(withTimeoutOrNull(50) { messages.messages.first() })
+    }
+
+    @Test
     fun `a failure in the background is silent and retried on screen - then said once`() = runTest {
         val own = NoiseRules.Command(PomodoroNoise.FILE, audible = true, file = "own-gone.mp3")
         foreground.setVisible(false)

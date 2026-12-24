@@ -33,6 +33,7 @@ SOUNDS = {
     "magic": ("Magic Creation 23", 0, 6),
     "coins": ("Ting Coins", 0, 6),
     "church_bells": ("04 Church Bells", 5, 9),
+    "frog": ("Animal Frog Echo Short Squished Frequency Formant 03", 0, 6),
 }
 
 

@@ -23,6 +23,7 @@ import platform.AVFAudio.AVAudioSessionInterruptionTypeBegan
 import platform.AVFAudio.AVAudioSessionInterruptionTypeKey
 import platform.AVFAudio.AVAudioSessionInterruptionWasSuspendedKey
 import platform.AVFAudio.AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation
+import platform.AVFAudio.secondaryAudioShouldBeSilencedHint
 import platform.AVFAudio.setActive
 import platform.AudioToolbox.AudioServicesPlaySystemSound
 import platform.AudioToolbox.kSystemSoundID_Vibrate
@@ -78,7 +79,7 @@ class IosAudio : PhoneAudio {
         val player = player(NSURL.fileURLWithPath(path.toString()))
         player.numberOfLoops = -1
         player.volume = volume
-        check(player.play()) { "noise not started" }
+        if (!player.play()) throw SoundRefused("play")
         loop = player
     }
 
@@ -86,6 +87,9 @@ class IosAudio : PhoneAudio {
         loop?.volume = volume
         Unit
     }
+
+    /** «Другое приложение с несмешиваемой сессией играет» (…/avaudiosession/secondaryaudioshouldbesilencedhint, прочитано 24.12.2026). */
+    override suspend fun othersPlaying(): Boolean = withContext(Dispatchers.Main) { session.secondaryAudioShouldBeSilencedHint }
 
     override suspend fun isLooping(): Boolean = withContext(Dispatchers.Main) { loop?.playing == true }
 
@@ -106,8 +110,10 @@ class IosAudio : PhoneAudio {
             val info = notification?.userInfo ?: return@addObserverForName
             fun number(key: String?) = (info[key] as? NSNumber)?.unsignedLongValue
             if (number(AVAudioSessionInterruptionTypeKey) == AVAudioSessionInterruptionTypeBegan) {
-                // Приложение усыпили, и сессия погасла вместе с ним — это не чужой звук: шум вернёт синхронизация
-                if ((info[AVAudioSessionInterruptionWasSuspendedKey] as? NSNumber)?.boolValue != true) listener.interrupted()
+                // Приложение усыпили, и сессия погасла вместе с ним — это не чужой звук. Приходит с опозданием,
+                // когда приложение проснулось (interruptionNotification, прочитано 24.12.2026)
+                val slept = (info[AVAudioSessionInterruptionWasSuspendedKey] as? NSNumber)?.boolValue == true
+                if (slept) listener.wokenUp() else listener.interrupted()
             } else if (((number(AVAudioSessionInterruptionOptionKey) ?: 0uL) and AVAudioSessionInterruptionOptionShouldResume) != 0uL) {
                 listener.mayResume()
             }
@@ -116,14 +122,20 @@ class IosAudio : PhoneAudio {
 
     private fun player(url: NSURL): AVAudioPlayer = memScoped {
         val error = alloc<ObjCObjectVar<NSError?>>()
-        val player = AVAudioPlayer(contentsOfURL = url, error = error.ptr)
-        error.value?.let { throw IllegalStateException("sound not opened: ${it.code}") }
+        // Судим по проигрывателю, а не по ошибке: «nil, если ошибка» (…/avaudioplayer/init(contentsof:), прочитано
+        // 24.12.2026). nil из конструктора Kotlin превращает в NullPointerException
+        val player = try {
+            AVAudioPlayer(contentsOfURL = url, error = error.ptr)
+        } catch (_: NullPointerException) {
+            null
+        }
+        if (player == null || player.duration <= 0.0) throw SoundUnreadable("${error.value?.code ?: "empty"}")
         player
     }
 
     private fun check(what: String, call: (CPointer<ObjCObjectVar<NSError?>>) -> Boolean) = memScoped {
         val error = alloc<ObjCObjectVar<NSError?>>()
-        if (!call(error.ptr)) throw IllegalStateException("$what failed: ${error.value?.code}")
+        if (!call(error.ptr)) throw SoundRefused("$what ${error.value?.code}")
     }
 }
 
